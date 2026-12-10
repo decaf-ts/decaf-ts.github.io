@@ -2,20 +2,18 @@ import { Routes } from '@angular/router';
 
 /**
  * @module app/app.routes
- * @description Manual lazy routes for the site pages, hosted by the shared layout.
+ * @description Route table of the rev-4 site: every page is a standalone
+ * component lazy-loaded under the {@link WebAppLayoutComponent} shell.
  */
 
 /**
- * @const routes
- * @description Route table of the web-page app.
- * @summary A single host route (`''`) lazily loading the `WebAppLayoutComponent` with
- * lazy child routes for the index, modules, features, tutorials, examples,
- * documentation, showcase, apps and community pages, all handled by the shared
- * `SitePageComponent` (except the per-highlight showcase detail route, which is
- * handled by `ShowcaseDetailComponent`). Unmatched paths redirect home.
- * @example
- * import { provideRouter } from '@angular/router';
- * await provideRouter(routes);
+ * @description The application route table.
+ * @summary All routes are children of the single `WebAppLayoutComponent` shell, so
+ * the navigation and footer persist across navigation. Each page is loaded lazily
+ * via `loadComponent`; the aliases `docs`/`pricing` redirect to `documentation`/
+ * `license`, and the final wildcard renders `NotFoundPageComponent`.
+ * @constant
+ * @type {Routes}
  * @memberOf module:app/app.routes
  */
 export const routes: Routes = [
@@ -26,62 +24,68 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
-      },
-      {
-        path: 'modules',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/home-page.component').then((m) => m.HomePageComponent),
       },
       {
         path: 'features',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/features-page.component').then((m) => m.FeaturesPageComponent),
       },
       {
-        path: 'tutorials',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        path: 'modules',
+        loadComponent: () => import('./pages/modules-page.component').then((m) => m.ModulesPageComponent),
       },
       {
-        path: 'examples',
+        path: 'modules/:name',
         loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+          import('./pages/module-detail-page.component').then((m) => m.ModuleDetailPageComponent),
+      },
+      {
+        path: 'plugins',
+        loadComponent: () => import('./pages/plugins-page.component').then((m) => m.PluginsPageComponent),
       },
       {
         path: 'documentation',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/docs-page.component').then((m) => m.DocsPageComponent),
       },
+      { path: 'docs', redirectTo: 'documentation' },
       {
         path: 'showcase',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/showcase-page.component').then((m) => m.ShowcasePageComponent),
       },
       {
-        path: 'showcase/:id',
+        path: 'user-stories',
         loadComponent: () =>
-          import('./components/showcase-detail/showcase-detail.component').then(
-            (m) => m.ShowcaseDetailComponent
-          ),
+          import('./pages/user-stories-page.component').then((m) => m.UserStoriesPageComponent),
       },
       {
-        path: 'apps',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        path: 'license',
+        loadComponent: () => import('./pages/license-page.component').then((m) => m.LicensePageComponent),
+      },
+      { path: 'pricing', redirectTo: 'license' },
+      {
+        path: 'enterprise',
+        loadComponent: () => import('./pages/enterprise-page.component').then((m) => m.EnterprisePageComponent),
       },
       {
         path: 'news',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/news-page.component').then((m) => m.NewsPageComponent),
       },
       {
         path: 'community',
-        loadComponent: () =>
-          import('./components/site-page/site-page.component').then((m) => m.SitePageComponent),
+        loadComponent: () => import('./pages/community-page.component').then((m) => m.CommunityPageComponent),
+      },
+      {
+        path: 'apps',
+        loadComponent: () => import('./pages/apps-page.component').then((m) => m.AppsPageComponent),
+      },
+      {
+        path: 'faq',
+        loadComponent: () => import('./pages/faq-page.component').then((m) => m.FaqPageComponent),
+      },
+      {
+        path: '**',
+        loadComponent: () => import('./pages/not-found-page.component').then((m) => m.NotFoundPageComponent),
       },
     ],
   },
-  { path: '**', redirectTo: '' },
 ];

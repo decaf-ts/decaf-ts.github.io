@@ -1,0 +1,63 @@
+{
+  "issue": "SAA-3395",
+  "captureIssue": "SAA-3399",
+  "verifiedAt": "2026-12-10T16:45:00Z",
+  "verifiedBy": "CTO (SAA-3395)",
+  "directive": "SAA-3395 comment 510b9374 — make sure you have the latest possible decaf dependencies",
+  "evidenceRevisionPin": "5d237cdefad18ffa7d6779c9125081374c4044ee",
+  "workspaceRevisionAtFinalization": "ff01869816f3e663cc3ceb587eb8e08bfd3a28fc",
+  "workspaceNote": "Only change between the capture pin 5d237cd and finalization HEAD ff01869 is the umbrella submodule-pointer/docs commit 'DECAF-895 updates'; the for-angular and harness submodule pointers are identical (dc0af14 / 18cdf33), so the captured surfaces are unchanged.",
+  "pipelines": {
+    "A-harness-studio-client": {
+      "captures": ["01-chat-rich.png", "02-workspace-picker.png", "03-sessions-workspaces.png", "04-plugins.png", "05-settings.png", "06-terminal.png", "07-chat-mobile.png"],
+      "source": "Built @decaf-ts/harness Studio client bundle served statically; REST/SSE responses replaced with deterministic Playwright fixtures (live API boot was broken).",
+      "clientSource": {
+        "repo": "harness",
+        "head": "18cdf33891df1f4594cc4619fb3d9f9d7e5f75f3",
+        "lastClientCommit": "982d6ec",
+        "lastClientCommitDate": "2026-12-09T18:41:37Z",
+        "note": "The bundle contains the M5 surfaces added in 982d6ec (extensions marketplace, creator console, inbox/audit); no later commit touches src/client up to HEAD 18cdf33."
+      },
+      "dependencies": {
+        "@decaf-ts/core": { "version": "1.1.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/core/-/core-1.1.0.tgz", "localHeadVersion": "1.1.0", "localHeadSha": "4c156417b119131665e2725936c1aaa1ebe94b74", "latest": true },
+        "@decaf-ts/for-angular": { "version": "1.4.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/for-angular/-/for-angular-1.4.0.tgz", "localHeadVersion": "1.4.0", "localHeadSha": "dc0af1423a525972b5c651027ecc8d544dfd695d", "latest": true },
+        "@decaf-ts/ui-decorators": { "version": "1.6.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/ui-decorators/-/ui-decorators-1.6.0.tgz", "localHeadVersion": "1.6.0", "localHeadSha": "b6368c25c8f8d6f6359d1f862e357ba7d0ff446b", "latest": true },
+        "@decaf-ts/integrations": { "version": "1.6.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/integrations/-/integrations-1.6.0.tgz", "localHeadVersion": "1.6.0", "localHeadSha": "583c217c248303981521860bf264fcb9185eb230", "latest": true },
+        "@decaf-ts/as-graph": { "version": "0.13.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/as-graph/-/as-graph-0.13.0.tgz", "localHeadVersion": "0.13.0", "localHeadSha": "78e57d5a6155f943dfe85c02813e613384d61e29", "latest": true },
+        "@decaf-ts/as-zod": { "version": "1.18.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/as-zod/-/as-zod-1.18.0.tgz", "localHeadVersion": "1.18.0", "localHeadSha": "23e87d8beec2e71088d028bce63cde9226628a36", "latest": true }
+      },
+      "result": "Latest available decaf versions; matches every local HEAD version."
+    },
+    "B-harness-ui-preview": {
+      "captures": ["08-kanban-mobile.png", "09-kanban-board.png", "10-kanban-assign.png", "11-agent-library.png", "12-agent-editor.png", "13-workflow-canvas.png", "14-node-config.png", "15-node-io.png", "16-workspaces.png"],
+      "source": "Throwaway Angular preview app rendering the real @decaf-ts/for-angular/harness-ui components and GraphIoViewerComponent; FakeHarnessApi returns RxJS of() fixtures; no fixture HTML.",
+      "framework": {
+        "package": "@decaf-ts/for-angular",
+        "resolved": "local workspace dist (for-angular/dist/lib), built 2026-12-09T19:58:44Z",
+        "builtFromCommit": "3bfaa6ae",
+        "localHeadSha": "dc0af1423a525972b5c651027ecc8d544dfd695d",
+        "equivalenceNote": "dc0af14 changes only package.json/package-lock.json (version 1.3.0 -> 1.4.0); git diff 3bfaa6ae..dc0af14 -- src is empty. The dist package.json still labels 1.3.0 because it was built before the version-bump commit, but the component source is code-identical to HEAD."
+      },
+      "dependencies": {
+        "@decaf-ts/core": { "version": "1.1.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/core/-/core-1.1.0.tgz", "localHeadVersion": "1.1.0", "localHeadSha": "4c156417b119131665e2725936c1aaa1ebe94b74", "latest": true },
+        "@decaf-ts/as-graph": { "version": "0.13.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/as-graph/-/as-graph-0.13.0.tgz", "localHeadVersion": "0.13.0", "localHeadSha": "78e57d5a6155f943dfe85c02813e613384d61e29", "latest": true },
+        "@decaf-ts/as-zod": { "version": "1.18.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/as-zod/-/as-zod-1.18.0.tgz", "localHeadVersion": "1.18.0", "localHeadSha": "23e87d8beec2e71088d028bce63cde9226628a36", "latest": true },
+        "@decaf-ts/ui-decorators": { "version": "1.5.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/ui-decorators/-/ui-decorators-1.5.0.tgz", "localHeadVersion": "1.6.0", "localHeadSha": "b6368c25c8f8d6f6359d1f862e357ba7d0ff446b", "latest": false },
+        "@decaf-ts/integrations": { "version": "1.4.0", "source": "registry", "resolved": "https://registry.npmjs.org/@decaf-ts/integrations/-/integrations-1.4.0.tgz", "localHeadVersion": "1.6.0", "localHeadSha": "583c217c248303981521860bf264fcb9185eb230", "latest": false }
+      },
+      "lagAssessment": {
+        "ui-decorators": "git diff v1.5.0..v1.6.0 is confined to src/plugin/{index,registry,types}.ts plus package/lock/junit. None of the captured harness-ui components consume the plugin contribution registry, so rendering is unaffected.",
+        "integrations": "git diff v1.4.0..HEAD changes the plugin SDK (catalog, contributions, mock-context, templates), calendar service, and utils re-export. None of the captured board/agent/workflow/workspaces/graph-IO components consume these; rendering is unaffected.",
+        "verdict": "Non-material lag for the captured surfaces; recorded rather than treated as a capture gap. Re-capture with 1.6.0/1.6.0 is not required to make the report truthful; a later capture refresh should use the then-current local HEAD."
+      },
+      "result": "Latest for for-angular source, core, as-graph, as-zod; ui-decorators 1.5.0 and integrations 1.4.0 at preview build, with a verified plugin-only/SDK-only delta."
+    }
+  },
+  "outOfScope": {
+    "web-page": {
+      "lock": { "@decaf-ts/core": "1.0.0", "@decaf-ts/for-angular": "1.0.0", "@decaf-ts/ui-decorators": "1.1.0" },
+      "status": "stale",
+      "action": "Required upgrade in the parent SAA-3358 implementation phase before any site build. No site implementation in this rev-4 phase; web-page was not modified."
+    }
+  }
+}

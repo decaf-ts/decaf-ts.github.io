@@ -1,0 +1,60 @@
+{
+  "title": {
+    "en": "Works with the stack you already run",
+    "pt": "Funciona com a stack que já usa"
+  },
+  "items": [
+    {
+      "name": "Angular",
+      "icon": "assets/brand/supports/angular.svg"
+    },
+    {
+      "name": "React",
+      "icon": "assets/brand/supports/react.svg"
+    },
+    {
+      "name": "Next.js",
+      "icon": "assets/brand/supports/nextjs.svg"
+    },
+    {
+      "name": "NestJS",
+      "icon": "assets/brand/supports/nestjs.svg"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "assets/brand/supports/typescript.svg"
+    },
+    {
+      "name": "Node.js",
+      "icon": "assets/brand/supports/nodejs.svg"
+    },
+    {
+      "name": "CouchDB",
+      "icon": "assets/brand/supports/couchdb.svg"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "assets/brand/supports/postgresql.svg"
+    },
+    {
+      "name": "MySQL",
+      "icon": "assets/brand/supports/mysql.svg"
+    },
+    {
+      "name": "SQLite",
+      "icon": "assets/brand/supports/sqlite.svg"
+    },
+    {
+      "name": "Drizzle",
+      "icon": "assets/brand/supports/drizzle.svg"
+    },
+    {
+      "name": "Keycloak",
+      "icon": "assets/brand/supports/keycloak.svg"
+    },
+    {
+      "name": "Docker",
+      "icon": "assets/brand/supports/docker.svg"
+    }
+  ]
+}

@@ -28,6 +28,37 @@ function escapeHtml(value: string): string {
 }
 
 /**
+ * @description Validates a link target emitted into the trusted HTML.
+ * @summary Fails closed: only `https:`, `mailto:` and relative targets are
+ * accepted. Any other scheme (`javascript:`, `data:`, `vbscript:`, …),
+ * protocol-relative or control-character-laden value returns `null`, so the
+ * caller renders the link text instead of a link.
+ * @function isSafeLinkTarget
+ * @param {string} raw - The candidate `href` value.
+ * @returns {string|null} The accepted target, or `null` to drop the link.
+ * @memberOf module:app/components/MarkdownPipe
+ */
+function isSafeLinkTarget(raw: string): string | null {
+  const value = raw.trim();
+  if (!value) return null;
+  for (let index = 0; index < value.length; index++) {
+    const code = value.charCodeAt(index);
+    if (code <= 0x20 || code === 0x7f) return null;
+  }
+  if (value.startsWith('//')) return null;
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(value)) {
+    let url: URL;
+    try {
+      url = new URL(value);
+    } catch {
+      return null;
+    }
+    return url.protocol === 'https:' || url.protocol === 'mailto:' ? value : null;
+  }
+  return value;
+}
+
+/**
  * @description Replaces every known `@decorator` token of an inline run with a
  * link to its documentation page.
  * @summary Consumes the authored `assets/data/decorator-links.json` registry (loaded
@@ -43,8 +74,10 @@ function linkDecorators(value: string): string {
   return value.replace(/@[A-Za-z][A-Za-z0-9_]*/g, (token) => {
     const link = resolveDecoratorLink(token);
     if (!link || !link.url) return token;
+    const href = isSafeLinkTarget(link.url);
+    if (!href) return token;
     const title = escapeHtml(link.en || token);
-    return `<a class="md-decorator" href="${link.url}" target="_blank" rel="noopener noreferrer" title="${title}">${token}</a>`;
+    return `<a class="md-decorator" href="${href}" target="_blank" rel="noopener noreferrer" title="${title}">${token}</a>`;
   });
 }
 
@@ -59,10 +92,11 @@ function linkDecorators(value: string): string {
 function renderInline(value: string): string {
   const withCode = escapeHtml(value).replace(/`([^`]+)`/g, '<code>$1</code>');
   const withBold = withCode.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-  const withLinks = withBold.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-  );
+  const withLinks = withBold.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, text: string, target: string) => {
+    const href = isSafeLinkTarget(target);
+    if (!href) return text;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+  });
   return linkDecorators(withLinks);
 }
 

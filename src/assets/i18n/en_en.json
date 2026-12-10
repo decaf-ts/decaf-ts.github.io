@@ -1,18 +1,25 @@
 {
-  "document": {
-    "title": "Decaf - Hero Section"
+  "meta": {
+    "site_title": "decaf-ts — Define once. Ship everywhere.",
+    "site_description": "The model-driven TypeScript framework. Turn one decorated domain model into persistence, validation, APIs, authorization and UI. Free and open source, with an optional proprietary AI suite.",
+    "og_site_name": "decaf-ts",
+    "keywords": "decaf-ts, TypeScript framework, model-driven, full-stack TypeScript, CRUD generator alternative, NestJS, Angular, multi-tenant, Keycloak, semantic compression"
   },
-  "modules": {
-    "document_title": "Decaf - Modules",
-    "title": "Explore Modules",
-    "subtitle": "Browse all Decaf modules and learn how to use them with examples extracted from their documentation.",
-    "kicker": "Module",
-    "see_examples": "See Examples",
-    "demo_label": "Module Examples",
-    "no_examples": "No examples available yet.",
-    "demo_icon": "<svg width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" class=\"text-red-300\"><path d=\"M9 12L11 14L15 10\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>",
-    "read_more": "Read the full description",
-    "see_tutorials": "See Tutorials"
+  "document": {
+    "home": "decaf-ts — Model-driven TypeScript framework",
+    "modules": "Modules — decaf-ts",
+    "module": "{module} — decaf-ts",
+    "features": "Features — decaf-ts",
+    "showcase": "Showcase — decaf-ts",
+    "apps": "Apps — decaf-ts",
+    "documentation": "Documentation — decaf-ts",
+    "tutorials": "Tutorials — decaf-ts",
+    "examples": "Examples — decaf-ts",
+    "community": "Community — decaf-ts",
+    "news": "News — decaf-ts",
+    "pricing": "Pricing & Licensing — decaf-ts",
+    "enterprise": "Enterprise — decaf-ts",
+    "not_found": "Page not found — decaf-ts"
   },
   "nav": {
     "modules": "Modules",
@@ -20,13 +27,30 @@
     "showcase": "Showcase",
     "apps": "Apps",
     "documentation": "Documentation",
-    "community": "Community"
+    "community": "Community",
+    "pricing": "Pricing",
+    "get_started": "Get started"
   },
   "cta": {
-    "get_started": "Get Started"
+    "start_building": "Start building",
+    "explore_modules": "Explore modules",
+    "see_docs": "Read the docs",
+    "run_demo": "Run the demo",
+    "see_code": "See the code",
+    "view_repo": "View on GitHub",
+    "star": "Star on GitHub",
+    "join_discord": "Join Discord",
+    "talk_to_us": "Talk to us",
+    "book_pilot": "Book a pilot",
+    "request_access": "Request with-ai access",
+    "copy_install": "Copy install command",
+    "view_license": "Read the license",
+    "read_more": "Read more",
+    "subscribe": "Subscribe",
+    "back_home": "Back home"
   },
   "banner": {
-    "latest_news": "Latest news from Decaf v0.2",
+    "latest_news": "Latest news from decaf-ts",
     "slogans": [
       "Build boldly. Brewed for developers.",
       "Modular by design. Productive by default.",
@@ -35,391 +59,467 @@
     ]
   },
   "hero": {
-    "title": "Brewed for Builders.",
-    "subtitle": "As a suite for TypeScript development, Decaf simplifies full-stack and cross-platform development: lightweight, adaptable, and built to meet your needs ✨",
-    "preview_label": "Application Preview",
-    "cta": {
-      "explore_modules": "Explore Modules",
-      "documentation": "Documentation"
+    "eyebrow": "The model-driven TypeScript framework",
+    "title": "Define it once. Ship it everywhere.",
+    "subtitle": "decaf-ts turns one decorated domain model into your persistence, validation, API, authorization and UI — so your team writes the business, not the boilerplate.",
+    "proof": "Free & open source (MPL-2.0) · 33 modules · Angular, React, Nest, Couch & SQL",
+    "primary_cta": "Start building",
+    "secondary_cta": "Explore modules",
+    "visual_alt": "One domain model projecting into database, API, form and mobile views"
+  },
+  "value": {
+    "kicker": "Why decaf-ts",
+    "title": "One model. Every layer. Any stack.",
+    "description": "Stop repeating the same business concept across your database, API and UI. Define it once and project it everywhere.",
+    "pillars": [
+      {
+        "key": "standardize",
+        "title": "Standardize",
+        "description": "One source of truth for validation, authorization and UI semantics — the same rules on every surface.",
+        "points": [
+          "One decorated model, many consistent surfaces",
+          "Shared validation, auth and CRUD rules",
+          "Fewer cross-layer defects and review cycles"
+        ]
+      },
+      {
+        "key": "speed",
+        "title": "Speed",
+        "description": "Fewer artifacts to write, review, test and migrate. Ship the business logic, not the glue.",
+        "points": [
+          "Model-driven CRUD, forms, lists and detail views",
+          "Auto-generated controllers and endpoints",
+          "Faster onboarding and cheaper change"
+        ]
+      },
+      {
+        "key": "security",
+        "title": "Security",
+        "description": "Secure by default: declarative validation, scoped tenancy, auth-aware routes and encrypted fields.",
+        "points": [
+          "Roles, namespaces and organizations are separate concepts",
+          "Auth context carried through the request pipeline",
+          "Encryption, secrets and correlated logging"
+        ]
+      }
+    ],
+    "portability_title": "Portable by design",
+    "portability_description": "The same domain model renders in Angular, React, React Native or Next.js, and persists to Couch, SQL or Fabric. Change the stack, keep the domain."
+  },
+  "positioning": {
+    "category": "The model-driven TypeScript framework for full-stack, multi-tenant, portable applications.",
+    "thesis": "Write code for what is unique to the business. Let the framework execute what is repeated.",
+    "one_liner": "Define the business once. Let the framework handle the rest.",
+    "statement": "For TypeScript teams building large, data-centric, long-lived applications, decaf-ts turns a decorated domain model into a consistent full stack — so teams ship faster, standardize security, and keep the freedom to change tools."
+  },
+  "personas": {
+    "kicker": "Built for the whole team",
+    "title": "From first commit to enterprise scale",
+    "description": "decaf-ts meets developers, tech leads, architects and security reviewers where they are.",
+    "developers": {
+      "title": "Developers",
+      "description": "Write the model once and get a working repository, API and UI. Spend your time on the business logic.",
+      "points": [
+        "One decorated class replaces DTOs, validators and glue",
+        "Live demos and copy-paste examples",
+        "Works with your stack, not against it"
+      ]
+    },
+    "tech_leads": {
+      "title": "Tech leads",
+      "description": "Make the convention the runtime. Keep teams consistent without policing every PR.",
+      "points": [
+        "Shared validation, auth and rendering conventions",
+        "Customize by subclass, override and register",
+        "Fewer files touched per change"
+      ]
+    },
+    "enterprise": {
+      "title": "Architects & CTOs",
+      "description": "Reduce change amplification and platform glue without surrendering source ownership.",
+      "points": [
+        "Vertical and horizontal compression",
+        "Portability across UI and persistence stacks",
+        "A measured pilot, not a leap of faith"
+      ]
+    },
+    "security": {
+      "title": "Security & procurement",
+      "description": "An open, auditable runtime with clear licensing and scoped authorization.",
+      "points": [
+        "Free framework under MPL-2.0",
+        "Roles, namespaces and organization separated",
+        "Optional, separately licensed AI suite"
+      ]
     }
   },
-  "logo_cloud": {
-    "title": "Trusted around the world",
-    "description": "Leading renowned brands uniting for relentless innovation and exceptional excellence, forging truly groundbreaking digital solutions."
+  "free_paid": {
+    "kicker": "Free and open source",
+    "title": "Free framework. Optional AI.",
+    "description": "Every decaf-ts module is free and open source under MPL-2.0. The with-ai suite is optional and proprietary — it makes AI-assisted development faster, safer and cheaper.",
+    "free_label": "Free & open source",
+    "free_title": "The complete framework",
+    "free_description": "Core, adapters, UI engines, transport, integrations and tooling. Use it in production at any scale, under MPL-2.0.",
+    "ai_label": "Optional proprietary AI",
+    "ai_title": "with-ai",
+    "ai_description": "Decaf-specific skills, agents, MCP tooling and a private evaluation corpus that supercharge AI development. Not required to build with decaf-ts.",
+    "cta_free": "Start building",
+    "cta_ai": "Request access"
+  },
+  "plans": {
+    "kicker": "Plans & licensing",
+    "title": "Start free. Add AI when it pays off.",
+    "subtitle": "The framework is free forever. The AI suite is optional and commercial. Your application code stays yours.",
+    "free": {
+      "name": "Open framework",
+      "price": "Free",
+      "period": "forever · MPL-2.0",
+      "description": "Everything you need to build and ship decaf-ts applications.",
+      "features": [
+        "All 33 framework modules",
+        "All persistence adapters and UI engines",
+        "Enterprise integrations (Keycloak, namespaces, flags, secrets, blob)",
+        "CLI, tooling and reference apps",
+        "Community support"
+      ],
+      "cta": "Start building"
+    },
+    "with_ai": {
+      "name": "with-ai",
+      "price": "Commercial",
+      "period": "contact us",
+      "description": "The optional AI acceleration suite for teams that develop with AI.",
+      "features": [
+        "Decaf-specific skills and agents catalogue",
+        "MCP server and CLI tooling",
+        "Private evaluation and repair corpus",
+        "Faster, safer, cheaper AI-assisted development"
+      ],
+      "cta": "Request access"
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "Custom",
+      "period": "contact us",
+      "description": "Assurance and deployment options for regulated and large organizations.",
+      "features": [
+        "Commercial support and LTS",
+        "On-prem and private-cloud AI",
+        "Security and compliance review",
+        "Migration and pilot support"
+      ],
+      "cta": "Talk to us"
+    },
+    "disclaimer": "Availability and commercial terms for with-ai and Enterprise are being finalized. Contact us for current details; the framework itself is always free under MPL-2.0.",
+    "comparison_title": "What is free, what is commercial",
+    "comparison_note": "Every framework capability is free. Only the optional AI acceleration suite is commercial.",
+    "comparison": [
+      {
+        "capability": "Core, persistence, validation, API and UI modules",
+        "free": "Included",
+        "ai": "Included"
+      },
+      {
+        "capability": "Angular, React, React Native, Next.js engines",
+        "free": "Included",
+        "ai": "Included"
+      },
+      {
+        "capability": "Keycloak, namespaces, flags, secrets, blob",
+        "free": "Included",
+        "ai": "Included"
+      },
+      {
+        "capability": "Decaf-specific AI skills and agents",
+        "free": "—",
+        "ai": "Included"
+      },
+      {
+        "capability": "Private evaluation and repair corpus",
+        "free": "—",
+        "ai": "Included"
+      },
+      {
+        "capability": "Commercial support, LTS and on-prem",
+        "free": "Community",
+        "ai": "Available"
+      }
+    ]
   },
   "features": {
-    "kicker": "Power Meets Flexibility",
-    "title": "Discover the Power of Modules",
-    "description": "Decaf offers a suite of modules to streamline your development. Each module enhances functionality while keeping your workflow efficient.",
-    "tutorials": {
-      "document_title": "Decaf - Tutorials",
-      "title": "Tutorials — {module}",
-      "subtitle": "High-value, real-life examples and recipes for using {module} in your projects."
+    "kicker": "How it works",
+    "title": "Three kinds of compression",
+    "description": "decaf-ts compresses repetition vertically, horizontally and across stacks — so your application gets smaller as it gets bigger.",
+    "vertical": {
+      "title": "Vertical compression",
+      "description": "One domain model projected through persistence, validation, API and UI.",
+      "points": [
+        "No duplicated DTOs or validators",
+        "One CRUD contract per model",
+        "Forms, lists and details from the same metadata"
+      ]
     },
-    "document_title": "Decaf - Features"
+    "horizontal": {
+      "title": "Horizontal compression",
+      "description": "Identity, tenancy, feature flags, secrets, storage and logging reused across applications.",
+      "points": [
+        "Shared Keycloak and namespace model",
+        "Reusable secrets and blob contracts",
+        "Consistent request context and logging"
+      ]
+    },
+    "portability": {
+      "title": "Portability",
+      "description": "Keep the domain when the UI engine or database changes.",
+      "points": [
+        "Angular, React, React Native, Next.js",
+        "Couch, Pouch, Nano, TypeORM, Drizzle, Fabric",
+        "Normal TypeScript escape hatches"
+      ]
+    },
+    "escape_title": "No low-code ceiling",
+    "escape_description": "Standard behaviour is the default; exceptional behaviour is an ordinary component you subclass, override and register. You keep your design system and your source."
   },
-  "cta2": {
-    "title": "Code Smarter, Build Faster.",
-    "description": "Streamline your development workflow with Decaf and bring efficiency to every project, effortlessly.",
-    "get_started": "Get Started",
-    "see_docs": "See Documentation"
+  "modules": {
+    "document_title": "Modules — decaf-ts",
+    "kicker": "Modules",
+    "title": "Explore modules",
+    "subtitle": "33 focused packages across core, persistence, UI, transport, integrations and tooling. Pick only what you need.",
+    "search": "Search modules",
+    "all": "All",
+    "free_badge": "Free · MPL-2.0",
+    "ai_badge": "Commercial",
+    "see_examples": "See examples",
+    "read_more": "Read the full description",
+    "see_tutorials": "See tutorials",
+    "view_repo": "View repository",
+    "view_docs": "Open JSDoc",
+    "no_examples": "No examples available yet.",
+    "demo_label": "Module examples",
+    "detail_features": "Capabilities",
+    "detail_examples": "Examples",
+    "detail_tutorials": "Tutorials",
+    "detail_related": "Related modules",
+    "detail_install": "Install",
+    "detail_package": "Package",
+    "detail_version": "Version",
+    "detail_license": "License"
+  },
+  "showcase": {
+    "kicker": "Showcasing innovation",
+    "title": "What decaf does, in code",
+    "subtitle": "Real capabilities with real snippets and live demos — not marketing screenshots.",
+    "see_how": "See how it works",
+    "see_code": "See the code",
+    "modules_used": "Modules used",
+    "run_demo": "Run the demo",
+    "task": "Manage a dynamic task list.",
+    "task_description": "Add, view and remove tasks using model methods, then see the result update live.",
+    "not_found": "That showcase highlight does not exist.",
+    "back": "Back to showcase"
+  },
+  "apps": {
+    "document_title": "Apps — decaf-ts",
+    "kicker": "Built with decaf",
+    "title": "Apps built with decaf-ts",
+    "subtitle": "Reference applications on the decaf-ts stack — showcased as they stabilize.",
+    "coming_soon": "Reference apps are being stabilized. Their walkthroughs and screenshots will appear here as they are ready.",
+    "built_with": "Built with",
+    "visit": "Visit",
+    "view_code": "View code",
+    "highlights": "Highlights",
+    "more_title": "See the stack in action",
+    "more_description": "Find the source of flipbored, harness and docaf in the repository; app walkthroughs are published as they stabilize."
+  },
+  "documentation": {
+    "document_title": "Documentation — decaf-ts",
+    "kicker": "Documentation",
+    "title": "Documentation hub",
+    "subtitle": "Official docs for every module — APIs, guides and reference material, generated from source.",
+    "open_docs": "Open docs",
+    "repo": "Repository",
+    "empty": "No documentation is available yet."
+  },
+  "community": {
+    "document_title": "Community — decaf-ts",
+    "kicker": "Join in",
+    "title": "Build decaf with us",
+    "subtitle": "Connect with other decaf-ts developers, contribute, and learn together.",
+    "discover": "Discover ways to get involved",
+    "discover_subtitle": "We love contributions — from code and documentation to helping others in chat.",
+    "discord": {
+      "title": "Discord",
+      "description": "Ask questions, share ideas and meet fellow decaf developers."
+    },
+    "github": {
+      "title": "GitHub",
+      "description": "Explore the monorepo, open issues, send pull requests and follow the roadmap."
+    },
+    "tutorials": {
+      "title": "Tutorials",
+      "description": "Step-by-step guides and contribution handbooks to get you productive."
+    }
+  },
+  "tutorials": {
+    "document_title": "Tutorials — decaf-ts",
+    "title": "Tutorials",
+    "subtitle": "High-value, real-world recipes for using @decaf-ts modules.",
+    "default_hint": "Pick a module to see its tutorials, or browse every tutorial below."
   },
   "examples": {
-    "document_title": "Decaf - Examples",
+    "document_title": "Examples — decaf-ts",
     "title": "Examples for {module}",
     "default_hint": "Pick a module to see its examples, or browse every example below.",
     "no_description": "No description available.",
     "code": "Code",
-    "example_title": "Example {n} · {lang}",
-    "example_how_when": "When to use: apply this snippet in typical setups where this module integrates in your app or scripts.",
+    "copy": "Copy",
+    "copied": "Copied",
     "errors": {
       "no_module": "No module specified. Append ?module=<name> to the URL.",
       "not_found": "Module not found.",
       "no_examples": "No examples found for this module.",
       "load_failed": "Failed to load examples data."
-    },
-    "modules": {
-      "fallback": {
-        "title": "Examples for {module}",
-        "summary": "Usage examples and best practices for {module}."
-      },
-      "utils": {
-        "title": "Utils",
-        "summary": "General purpose utilities for Decaf projects."
-      },
-      "logging": {
-        "title": "Logging",
-        "summary": "Structured logging utilities and integrations."
-      },
-      "testing": {
-        "title": "Testing",
-        "summary": "Test reporting and shared test utilities."
-      },
-      "decoration": {
-        "title": "Decoration",
-        "summary": "Decorators and metadata helpers for TypeScript."
-      },
-      "decorator-validation": {
-        "title": "Decorator Validation",
-        "summary": "Validation patterns powered by decorators."
-      },
-      "injectable-decorators": {
-        "title": "Injectable Decorators",
-        "summary": "Dependency injection friendly decorators."
-      },
-      "as-zod": {
-        "title": "As Zod",
-        "summary": "Zod-related helpers and schema bridges."
-      },
-      "db-decorators": {
-        "title": "DB Decorators",
-        "summary": "Database mapping and access via decorators."
-      },
-      "transactional-decorators": {
-        "title": "Transactional Decorators",
-        "summary": "Transaction handling with decorators."
-      },
-      "core": {
-        "title": "Core",
-        "summary": "Core shared primitives across Decaf modules."
-      },
-      "crypto": {
-        "title": "Crypto",
-        "summary": "Field encryption, JWT and crypto services."
-      },
-      "for-http": {
-        "title": "For HTTP",
-        "summary": "HTTP client/server integrations and helpers."
-      },
-      "ui-decorators": {
-        "title": "UI Decorators",
-        "summary": "UI patterns enabled by decorators."
-      },
-      "cli": {
-        "title": "CLI",
-        "summary": "Command line tools and helpers."
-      },
-      "for-couchdb": {
-        "title": "For CouchDB",
-        "summary": "CouchDB helpers and integrations."
-      },
-      "for-nano": {
-        "title": "For Nano",
-        "summary": "Nano-based database helpers."
-      },
-      "for-pouch": {
-        "title": "For Pouch",
-        "summary": "PouchDB helpers and integrations."
-      },
-      "for-typeorm": {
-        "title": "For TypeORM",
-        "summary": "TypeORM helpers and patterns."
-      },
-      "for-fabric": {
-        "title": "For Fabric",
-        "summary": "Hyperledger Fabric tooling and examples."
-      },
-      "for-nest": {
-        "title": "For Nest",
-        "summary": "NestJS integrations and decorators."
-      },
-      "styles": {
-        "title": "Styles",
-        "summary": "Shared styles and tokens for UI."
-      },
-      "integrations": {
-        "title": "Integrations",
-        "summary": "Keycloak, blobs, flags, secrets and more."
-      },
-      "for-angular": {
-        "title": "For Angular",
-        "summary": "Angular integrations and helpers."
-      },
-      "for-react-native": {
-        "title": "For React Native",
-        "summary": "React Native integrations and helpers."
-      },
-      "demo": {
-        "title": "Demo",
-        "summary": "Demonstration module."
-      },
-      "for-drizzle": {
-        "title": "For Drizzle",
-        "summary": "Drizzle ORM helpers and patterns."
-      },
-      "weaver": {
-        "title": "Weaver",
-        "summary": "Cross-repository workspace orchestration."
-      },
-      "with-ai": {
-        "title": "With AI",
-        "summary": "Skills and agents for AI-assisted development."
-      },
-      "reusable-actions": {
-        "title": "Reusable Actions",
-        "summary": "Shared GitHub Actions workflows."
-      },
-      "for-nextjs": {
-        "title": "For Next.js",
-        "summary": "Next.js integrations and helpers."
-      },
-      "for-react": {
-        "title": "For React",
-        "summary": "React integrations and helpers."
-      },
-      "as-infra": {
-        "title": "As Infra",
-        "summary": "Infrastructure scaffolding and tooling."
-      },
-      "as-graph": {
-        "title": "As Graph",
-        "summary": "Graph data structures and execution."
-      }
-    }
-  },
-  "showcase": {
-    "kicker": "Showcasing Innovation",
-    "task": {
-      "title": "Manage a dynamic task list.",
-      "description": "Add, view, and remove tasks effortlessly. Use the class methods addTask and removeTask to manage your task list dynamically and display the results.",
-      "demo_label": "Task Management Demo"
-    },
-    "grade": {
-      "demo_label": "Grade Tracking Demo"
-    },
-    "see_how": "See How It Works",
-    "title": "What Decaf Does, In Code",
-    "subtitle": "Twelve capabilities that define the suite — each with real snippets and a live demo.",
-    "see_code": "See the code",
-    "modules_used": "Modules used",
-    "run_demo": "Run the demo",
-    "demo": {
-      "allow": "allow",
-      "block": "block",
-      "valid": "valid",
-      "invalid": "invalid",
-      "on": "on",
-      "off": "off",
-      "plain": "plain",
-      "cipher": "cipher"
-    },
-    "not_found": "That showcase highlight does not exist.",
-    "back": "Back to showcase",
-    "model": {
-      "id": {
-        "label": "User id",
-        "placeholder": "1"
-      },
-      "name": {
-        "label": "Full name",
-        "placeholder": "Ada Lovelace"
-      },
-      "email": {
-        "label": "Email",
-        "placeholder": "ada@example.com"
-      },
-      "website": {
-        "label": "Website",
-        "placeholder": "https://decaf-ts.dev"
-      },
-      "password": {
-        "label": "Password",
-        "placeholder": "••••••••"
-      },
-      "gender": {
-        "label": "Gender",
-        "options": {
-          "male": "Male",
-          "female": "Female"
-        }
-      },
-      "contact": {
-        "label": "Preferred contact",
-        "options": {
-          "morning": "Morning",
-          "afternoon": "Afternoon",
-          "evening": "Evening"
-        }
-      },
-      "birthdate": {
-        "label": "Birthdate"
-      },
-      "agree": {
-        "label": "I accept the terms"
-      }
-    },
-    "cross_ui": {
-      "name": {
-        "label": "Name",
-        "placeholder": "Graph engine"
-      },
-      "summary": {
-        "label": "Summary",
-        "placeholder": "What this capability does"
-      },
-      "category": {
-        "label": "Category",
-        "options": {
-          "core": "Core",
-          "ui": "UI",
-          "backend": "Backend"
-        }
-      }
-    },
-    "validation": {
-      "name": {
-        "label": "Name",
-        "placeholder": "At least 5 characters"
-      },
-      "email": {
-        "label": "Email",
-        "placeholder": "you@example.com"
-      },
-      "password": {
-        "label": "Password",
-        "placeholder": "••••••••"
-      },
-      "age": {
-        "label": "Age",
-        "placeholder": "18"
-      }
-    }
-  },
-  "faq": {
-    "kicker": "Answers at Your Fingertips",
-    "title": "Frequently Asked Questions",
-    "description": "Explore our FAQs to learn more about how our platform works, its features, and how it can help you build and manage content with ease."
-  },
-  "footer": {
-    "description": "A Suite for Typescript \nDevelopment",
-    "col": {
-      "product": "Product",
-      "contact": "Contact Us",
-      "legal": "Legal Information"
-    },
-    "product": {
-      "documentation": "Documentation",
-      "api": "API Reference",
-      "blog": "Blog Posts",
-      "support": "Support Center"
-    },
-    "contact": {
-      "email": "Email Us",
-      "chat": "Live Chat",
-      "feedback": "Feedback",
-      "help": "Help Center"
-    },
-    "legal": {
-      "terms": "Terms of Service",
-      "privacy": "Privacy Policy",
-      "cookie": "Cookie Policy",
-      "gdpr": "GDPR Compliance"
-    },
-    "copyright": "© 2025 Decaf. All rights reserved."
-  },
-  "common": {
-    "logo_alt": "Decaf Logo",
-    "brand_alt": "Brand"
-  },
-  "tutorials": {
-    "document_title": "Decaf - Tutorials",
-    "title": "Tutorials",
-    "subtitle": "High-value, real-life examples and recipes for using @decaf-ts modules.",
-    "default_hint": "Pick a module to see its tutorials, or browse every tutorial below."
-  },
-  "community": {
-    "document_title": "Decaf - Community",
-    "title": "Community",
-    "subtitle": "Connect with other Decaf developers, contribute to the project, and learn together.",
-    "kicker": "Join In",
-    "discover": "Discover ways to get involved",
-    "discover_subtitle": "We love contributions — from code and documentation to helping others in chat.",
-    "discord": {
-      "title": "Discord",
-      "description": "Join the community chat to ask questions, share ideas and meet fellow Decaf developers."
-    },
-    "github": {
-      "title": "GitHub",
-      "description": "Explore the monorepo, open issues, contribute pull requests and review the roadmap."
-    },
-    "tutorials": {
-      "title": "Tutorials",
-      "description": "Step-by-step guides and contribution handbooks to get you productive with Decaf."
-    }
-  },
-  "apps": {
-    "document_title": "Decaf - Apps",
-    "kicker": "Built with Decaf",
-    "title": "Apps Built with Decaf",
-    "subtitle": "Real applications shipping on the Decaf stack.",
-    "built_with": "Built with",
-    "visit": "Visit",
-    "view_code": "View code",
-    "highlights": "Highlights"
-  },
-  "documentation": {
-    "document_title": "Decaf - Documentation",
-    "kicker": "Documentation",
-    "title": "Documentation Hub",
-    "subtitle": "Jump into the official docs of every Decaf module — APIs, guides and reference material.",
-    "open_docs": "Open docs",
-    "repo": "Repository",
-    "empty": "No documentation is available yet."
-  },
-  "locale": {
-    "names": {
-      "en_en": "English",
-      "en_us": "English (US)",
-      "pt_br": "Portuguese (Brazil)",
-      "pt_pt": "Portuguese (Portugal)"
     }
   },
   "news": {
-    "document_title": "News",
-    "title": "Latest Releases",
+    "document_title": "News — decaf-ts",
+    "title": "Latest releases",
     "subtitle": "What changed across the decaf suite, straight from the changelogs.",
     "empty": "No releases yet. Check back soon.",
     "no_notes": "No release notes for this version.",
     "view_release": "View release"
+  },
+  "enterprise": {
+    "kicker": "For organizations",
+    "title": "Enterprise-grade, without the lock-in",
+    "subtitle": "Reduce platform glue and change amplification while keeping your source, your design system and your freedom to change tools.",
+    "value_title": "Why enterprises choose decaf-ts",
+    "values": [
+      {
+        "title": "Lower total cost of ownership",
+        "description": "Fewer artifacts and less change amplification across the lifetime of the system."
+      },
+      {
+        "title": "Standardized security",
+        "description": "Separate roles, namespaces and organizations with auth-aware routes and encrypted fields."
+      },
+      {
+        "title": "No platform lock-in",
+        "description": "Open runtime, MPL-2.0, normal TypeScript, and portability across UI and persistence stacks."
+      },
+      {
+        "title": "AI that respects your IP",
+        "description": "The framework is free; the optional AI suite is separately licensed and can run privately."
+      }
+    ],
+    "pilot_title": "Start with a measured pilot",
+    "pilot_description": "Pick 20–50 models and one representative module. Measure artifacts, change cost, bundle, latency and security isolation against your current stack. Then decide with evidence.",
+    "pilot_steps": [
+      "Scope a bounded domain with enough complexity to matter",
+      "Establish model, renderer and security standards",
+      "Measure code, change amplification, bundle and latency",
+      "Test a second renderer to prove portability",
+      "Make the platform decision from data"
+    ],
+    "contact_title": "Talk to us",
+    "contact_description": "Tell us about your stack, your scale and what a successful pilot would have to prove. We will send a one-page plan.",
+    "contact_cta": "Book a pilot"
+  },
+  "faq": {
+    "kicker": "Answers at your fingertips",
+    "title": "Frequently asked questions",
+    "description": "The short answers to the questions teams ask before they adopt decaf-ts.",
+    "items": [
+      {
+        "q": "What is decaf-ts?",
+        "a": "A modular TypeScript framework that turns one decorated domain model into persistence, validation, APIs, authorization and UI. It is model-driven, full-stack and portable across UI engines and databases."
+      },
+      {
+        "q": "Is decaf-ts free?",
+        "a": "Yes. The framework is free and open source under MPL-2.0 — all modules, adapters, UI engines, integrations and tooling. Your application code stays under your own license."
+      },
+      {
+        "q": "What is with-ai, and is it free?",
+        "a": "with-ai is the optional commercial AI suite: decaf-specific skills, agents, MCP tooling and a private evaluation corpus. It is not free and not required — the framework works fully without it."
+      },
+      {
+        "q": "Will decaf-ts lock us into Angular?",
+        "a": "No. The domain model is engine-agnostic. Angular, React, React Native and Next.js are rendering engines, and you can customize with ordinary components via subclass, override and register."
+      },
+      {
+        "q": "Can I use my own design system?",
+        "a": "Yes. Standard behaviour is model-driven; exceptional behaviour is an ordinary component you subclass, override and register. Model-driven defaults do not create a low-code ceiling."
+      },
+      {
+        "q": "Is it production-ready?",
+        "a": "The core framework is mature and versioned. Reference applications are being stabilized and will be showcased as they are ready. For large systems we recommend a measured pilot so the decision is based on your numbers, not ours."
+      },
+      {
+        "q": "How does decaf-ts make development more secure?",
+        "a": "Validation is declarative at the model boundary, roles, namespaces and organizations are separate, auth context flows through the request pipeline, and crypto, secrets and correlated logging are built in."
+      },
+      {
+        "q": "How do I get started?",
+        "a": "Pick the modules you need, install them with npm, decorate your first model and let the framework project it into a repository, an API and a UI. The quickstart and examples get you to a working screen fast."
+      }
+    ]
+  },
+  "footer": {
+    "description": "A modular TypeScript framework for full-stack, multi-tenant, portable applications.",
+    "free_note": "Framework free & open source (MPL-2.0). with-ai is optional and commercial.",
+    "col": {
+      "product": "Product",
+      "resources": "Resources",
+      "company": "Company",
+      "legal": "Legal"
+    },
+    "product": {
+      "modules": "Modules",
+      "features": "Features",
+      "showcase": "Showcase",
+      "apps": "Apps",
+      "pricing": "Pricing & licensing"
+    },
+    "resources": {
+      "documentation": "Documentation",
+      "tutorials": "Tutorials",
+      "examples": "Examples",
+      "news": "News",
+      "community": "Community"
+    },
+    "company": {
+      "enterprise": "Enterprise",
+      "contact": "Contact",
+      "github": "GitHub"
+    },
+    "legal": {
+      "terms": "Terms of service",
+      "privacy": "Privacy policy",
+      "cookies": "Cookie policy",
+      "gdpr": "GDPR compliance",
+      "license": "License"
+    },
+    "copyright": "© 2026 decaf-ts. All rights reserved."
+  },
+  "common": {
+    "logo_alt": "decaf-ts logo",
+    "brand_alt": "decaf-ts",
+    "language": "Language",
+    "theme": "Theme",
+    "loading": "Loading…",
+    "error": "Something went wrong.",
+    "retry": "Retry",
+    "back_home": "Back home"
+  },
+  "locale": {
+    "names": {
+      "en": "English",
+      "pt": "English"
+    }
+  },
+  "not_found": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "cta": "Back home"
   }
 }

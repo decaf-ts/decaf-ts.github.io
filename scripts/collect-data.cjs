@@ -1,25 +1,22 @@
 #!/usr/bin/env node
-/* Build-time data collector.
- *
- * Responsibilities:
- *  1. resolve the installed @decaf-ts packages reachable from this workspace and
- *     emit the per-module slogan catalog (assets/data/slogans.json) and the
- *     resolved package versions (assets/data/module-versions.json);
- *  2. reconcile the authored module roster (assets/data/modules.json) against the
- *     umbrella repo `.gitmodules`, which is the SOLE source of truth for the
- *     roster and its order:
- *       - prune every module that is not in `.gitmodules`;
- *       - reorder the records to match `.gitmodules`;
- *       - fill in the authored records for modules the content team has not
- *         described yet (assets/data/modules.auto.json);
- *       - drop `links.githubPages` when it duplicates `links.docs`;
- *       - make sure every feature exposes at least one real code example and the
- *         module description carries markdown structure (headings + lists);
- *  3. write the merged, ordered roster back to assets/data/modules.json.
- *
- * The pipeline is idempotent: running it twice produces the same assets.
+/**
+ * @module scripts/collect-data
+ * @description Build-time data collector for the rev-4 site assets.
+ * @summary Resolves the installed `@decaf-ts` packages reachable from this
+ * workspace and emits the per-module slogan catalog (`assets/data/slogans.json`) and
+ * the resolved package versions (`assets/data/module-versions.json`); reconciles
+ * the authored module roster (`assets/data/modules.json`) against the umbrella
+ * repo `.gitmodules`, which is the SOLE source of truth for the roster and its
+ * order (prune non-roster modules, reorder, fill authored `modules.auto.json`
+ * records, dedupe `links.githubPages`, attach a real example to every feature and
+ * give every description markdown structure); and collects the latest GitHub
+ * releases into `assets/data/news.json`. The pipeline is idempotent: running it
+ * twice produces the same assets.
  */
 'use strict';
+
+/* eslint-disable @typescript-eslint/no-require-imports */
+/* global require, __dirname, process */
 
 const fs = require('fs');
 const path = require('path');
@@ -61,7 +58,35 @@ const newsRules = { ...NEWS_COPY_DEFAULTS, ...((newsCopy && newsCopy.editorialRu
 // Workspace-only repos that are not published documentation modules: the site
 // itself, the template/tooling, and the untracked company app. The roster is
 // `.gitmodules` minus these.
-const EXCLUDED_MODULES = new Set(['web-page', 'ts-template', 'ts-workspace', 'flipbored']);
+// Excluded from every visible site surface. The first four are the approved
+// exclusion registry (scheduler, web-page, demo, as-infra); the rest are the
+// template/tooling and reference apps that are not framework modules.
+const EXCLUDED_MODULES = new Set([
+  'scheduler', 'web-page', 'demo', 'as-infra',
+  'harness', 'docaf', 'ts-template', 'ts-workspace', 'flipbored',
+]);
+
+// Canonical npm package names where the directory name differs.
+const MODULE_PACKAGES = {
+  testing: '@decaf-ts/for-testing',
+  weaver: '@decaf-ts/fabric-weaver',
+  'reusable-actions': 'decaf-ts/reusable-actions',
+};
+
+// Site catalogue grouping (display labels live in assets/data/site.json).
+const MODULE_CATEGORIES = {
+  utils: 'tooling', logging: 'tooling', testing: 'tooling', cli: 'tooling',
+  decoration: 'core', 'decorator-validation': 'core', 'injectable-decorators': 'core',
+  'as-zod': 'core', 'db-decorators': 'core', 'transactional-decorators': 'core',
+  core: 'core', crypto: 'core', 'as-graph': 'core',
+  'for-http': 'transport', 'for-nest': 'transport', 'for-express': 'transport',
+  'for-couchdb': 'persistence', 'for-nano': 'persistence', 'for-pouch': 'persistence',
+  'for-typeorm': 'persistence', 'for-fabric': 'persistence', 'for-drizzle': 'persistence',
+  'ui-decorators': 'ui', 'for-angular': 'ui', 'for-react': 'ui',
+  'for-react-native': 'ui', 'for-nextjs': 'ui', styles: 'ui',
+  integrations: 'integrations', 'with-ai': 'integrations',
+  'reusable-actions': 'tooling', 'for-os': 'integrations',
+};
 
 // Verified GitHub Pages docs bases (the deployed `decaf-ts.github.io/<repo>/` sites).
 const GITHUB_PAGES = new Set([
@@ -336,6 +361,13 @@ const AUTHORED_MODULES = {
   },
 };
 
+/**
+ * @description Normalizes a `.gitmodules` URL into a clean HTTPS repository URL.
+ * @summary Rewrites an SSH `git@github.com:` prefix to HTTPS, strips a trailing
+ * `.git`, and removes any embedded credentials.
+ * @param {string} url - The raw URL from `.gitmodules`.
+ * @returns {string} The cleaned repository URL.
+ */
 function cleanRepoUrl(url) {
   let repo = url
     .trim()
@@ -346,6 +378,12 @@ function cleanRepoUrl(url) {
   return repo;
 }
 
+/**
+ * @description Reads and parses a JSON file, returning a fallback on any error.
+ * @param {string} file - The absolute file path.
+ * @param {*} fallback - The value returned when the file is missing or invalid.
+ * @returns {*} The parsed JSON, or `fallback`.
+ */
 function readJson(file, fallback) {
   try {
     return JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -379,6 +417,13 @@ function readGitmodules() {
   return modules;
 }
 
+/**
+ * @description Reads the versions of the sibling workspace packages.
+ * @summary Scans the umbrella workspace directory for non-excluded folders that
+ * carry a `package.json` with a `version` field, so the site can show the local
+ * workspace version of a module even before it is published.
+ * @returns {Object.<string, string>} A map of directory name to package version.
+ */
 function readWorkspaceVersions() {
   const versions = {};
   try {
@@ -395,6 +440,16 @@ function readWorkspaceVersions() {
   return versions;
 }
 
+/**
+ * @description Harvests up to four real code examples from a module's docs.
+ * @summary Reads `workdocs/5-HowToUse.md`, `workdocs/4-Description.md` and
+ * `README.md` from the installed package, extracts fenced code blocks, filters out
+ * config/package fragments and one-line imports, and returns the first four as
+ * localized example objects.
+ * @param {string} name - The installed package directory name under `@decaf-ts`.
+ * @returns {{title: Object, context: Object, lang: string, code: string}[]} The
+ * harvested examples.
+ */
 function extractExamples(name) {
   const base = path.join(scopeDir, name);
   const files = [
@@ -497,6 +552,12 @@ function dedupeLinks(entry) {
   }
 }
 
+/**
+ * @description De-duplicates a slogan list by its slogan text.
+ * @param {Array<{Slogan?: string, text?: string}>} list - The slogans to filter.
+ * @returns {Array<{Slogan?: string, text?: string}>} The first occurrence of each
+ * non-empty slogan.
+ */
 function dedupeSlogans(list) {
   const seen = new Set();
   const out = [];
@@ -509,6 +570,16 @@ function dedupeSlogans(list) {
   return out;
 }
 
+/**
+ * @description Builds a minimal module record for a roster entry the content team
+ * has not described yet.
+ * @summary Derives the docs link from the GitHub Pages allow-list (falling back to
+ * the repo `#readme`), attaches any known storyboard link, and harvests examples
+ * from the installed package so the stub still renders real content.
+ * @param {string} name - The roster module name.
+ * @param {string} url - The cleaned repository URL.
+ * @returns {Object} A complete module record stub.
+ */
 function autoStub(name, url) {
   const repoName = url.split('/').pop();
   const docs = GITHUB_PAGES.has(repoName)
@@ -614,11 +685,23 @@ const orderedModules = roster
     dedupeLinks(entry);
     attachFeatureExamples(entry);
     formatDescription(entry);
+    const repoName = entry.links && entry.links.repo ? repoNameOf(entry.links.repo) : entry.name;
+    entry.package = entry.package || MODULE_PACKAGES[entry.name] || `@decaf-ts/${entry.name}`;
+    entry.license = entry.name === 'with-ai' ? 'Proprietary' : 'MPL-2.0';
+    entry.category = MODULE_CATEGORIES[entry.name] || 'tooling';
+    entry.links = entry.links || {};
+    entry.links.repo = entry.links.repo || `https://github.com/decaf-ts/${repoName}`;
+    entry.links.docs =
+      entry.links.docs ||
+      (GITHUB_PAGES.has(repoName)
+        ? `https://decaf-ts.github.io/${repoName}/`
+        : `https://decaf-ts.github.io/${repoName}/`);
     return entry;
   });
 
 const authoredNames = new Set(orderedModules.map((m) => m.name));
 const autoModules = roster
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   .map(({ name, url }) => name)
   .filter((name) => !authoredNames.has(name))
   .map((name) => autoStub(name, discovered[name]));

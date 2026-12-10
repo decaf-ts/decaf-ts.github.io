@@ -1,0 +1,266 @@
+{
+  "personas": [
+    {
+      "name": {
+        "en": "Developer",
+        "pt": "Programador"
+      },
+      "detail": {
+        "en": "Code agents, review agents, CI workflows; repo checkout and terminal.",
+        "pt": "Agentes de código, revisão e workflows de CI; checkout do repo e terminal."
+      }
+    },
+    {
+      "name": {
+        "en": "Graphic designer",
+        "pt": "Designer gráfico"
+      },
+      "detail": {
+        "en": "Brand agent, asset workflow, review agent; asset folders and brand docs.",
+        "pt": "Agente de marca, workflow de assets, agente de revisão; pastas de assets e docs de marca."
+      }
+    },
+    {
+      "name": {
+        "en": "Accountant",
+        "pt": "Contabilista"
+      },
+      "detail": {
+        "en": "Ledger reconciliation agent, month-close workflow; ledgers and policy docs.",
+        "pt": "Agente de reconciliação, workflow de fecho mensal; livros e documentos de políticas."
+      }
+    },
+    {
+      "name": {
+        "en": "HR",
+        "pt": "RH"
+      },
+      "detail": {
+        "en": "Onboarding agent, policy-QA agent; handbook and templates.",
+        "pt": "Agente de onboarding, agente de Q&A de políticas; handbook e templates."
+      }
+    }
+  ],
+  "seamless": [
+    {
+      "en": "A session is the unit of continuity: Chat, Agent, Workflow and Board open into it.",
+      "pt": "Uma sessão é a unidade de continuidade: Chat, Agente, Workflow e Board abrem nela."
+    },
+    {
+      "en": "A workspace is the unit of context: changing it re-binds files, knowledge and terminal.",
+      "pt": "Um workspace é a unidade de contexto: mudá-lo re-liga ficheiros, conhecimento e terminal."
+    },
+    {
+      "en": "An agent is a participant; it can answer in Chat, own a board task or be a workflow node.",
+      "pt": "Um agente é um participante; pode responder no Chat, ser dono de uma tarefa ou um nó de workflow."
+    },
+    {
+      "en": "A workflow is a repeatable run with evidence: cost, I/O and approvals attach to the session.",
+      "pt": "Um workflow é uma execução repetível com evidência: custo, I/O e aprovações ficam ligados à sessão."
+    },
+    {
+      "en": "The board is the inbox of intent; a task becomes a session and the outcome updates the task.",
+      "pt": "O board é a caixa de entrada da intenção; uma tarefa torna-se numa sessão e o resultado atualiza a tarefa."
+    }
+  ],
+  "stories": [
+    {
+      "id": "4a",
+      "status": "partial",
+      "title": {
+        "en": "Assign a task from Kanban to an agent or workflow",
+        "pt": "Atribuir uma tarefa do Kanban a um agente ou workflow"
+      },
+      "summary": {
+        "en": "The board is real: five columns, imported work, selection and Start. The assignment affordance is missing.",
+        "pt": "O board é real: cinco colunas, trabalho importado, seleção e Start. A atribuição está em falta."
+      },
+      "does": [
+        {
+          "en": "Open Board: Backlog, To Do, In Progress, In Review, Done, with priority/source chips.",
+          "pt": "Abrir Board: Backlog, To Do, In Progress, In Review, Done, com chips de prioridade/fonte."
+        },
+        {
+          "en": "Select a card: the selection bar shows title, status and Start/Close.",
+          "pt": "Selecionar um cartão: a barra de seleção mostra título, estado e Start/Close."
+        },
+        {
+          "en": "Start opens a session seeded from the task.",
+          "pt": "Start abre uma sessão semeada a partir da tarefa."
+        }
+      ],
+      "gap": {
+        "en": "No assignee picker; TaskView.assignee exists in the model but is not rendered.",
+        "pt": "Não há seletor de responsável; TaskView.assignee existe no modelo mas não é renderizado."
+      },
+      "next": {
+        "en": "Add one Assignee field (agents/workflows) and create the bound session on Start.",
+        "pt": "Adicionar um campo Assignee (agentes/workflows) e criar a sessão ligada no Start."
+      },
+      "captures": [
+        "09-kanban-board.png",
+        "10-kanban-assign.png",
+        "08-kanban-mobile.png"
+      ]
+    },
+    {
+      "id": "4b",
+      "status": "partial",
+      "title": {
+        "en": "Manage concurrent sessions, each with its own workspace",
+        "pt": "Gerir sessões concorrentes, cada uma com o seu workspace"
+      },
+      "summary": {
+        "en": "Sessions, the workspace picker and workspaces are real; the per-session workspace label is missing.",
+        "pt": "Sessões, o seletor de workspace e os workspaces são reais; a etiqueta de workspace por sessão está em falta."
+      },
+      "does": [
+        {
+          "en": "The session rail lists durable sessions and highlights the active one.",
+          "pt": "A barra de sessões lista sessões duráveis e destaca a ativa."
+        },
+        {
+          "en": "The workspace picker lists real paths with row actions.",
+          "pt": "O seletor de workspace lista paths reais com ações por linha."
+        },
+        {
+          "en": "Chat, tools and the workspace file tree share one window; mobile holds at 390 px.",
+          "pt": "Chat, ferramentas e a árvore de ficheiros partilham uma janela; mobile mantém-se a 390 px."
+        }
+      ],
+      "gap": {
+        "en": "The rail meta shows the model, not the workspace; there is no workspace chip.",
+        "pt": "A meta da barra mostra o modelo, não o workspace; não há chip de workspace."
+      },
+      "next": {
+        "en": "Add a small workspace chip to each rail item, with a tooltip.",
+        "pt": "Adicionar um pequeno chip de workspace a cada item, com tooltip."
+      },
+      "captures": [
+        "03-sessions-workspaces.png",
+        "02-workspace-picker.png",
+        "16-workspaces.png",
+        "01-chat-rich.png",
+        "07-chat-mobile.png"
+      ]
+    },
+    {
+      "id": "4c",
+      "status": "real",
+      "title": {
+        "en": "Create a new agent for agentic mode",
+        "pt": "Criar um novo agente para o modo agêntico"
+      },
+      "summary": {
+        "en": "The Agent Studio is the strongest real story: identity, prompt, models, tools, memory, handoff and a test bench before publishing.",
+        "pt": "O Agent Studio é a história real mais forte: identidade, prompt, modelos, ferramentas, memória, handoff e test bench antes de publicar."
+      },
+      "does": [
+        {
+          "en": "Agent library lists agents and published versions, with New agent.",
+          "pt": "A biblioteca de agentes lista agentes e versões publicadas, com New agent."
+        },
+        {
+          "en": "The editor sets persona, provider/model, cheap/fallback models, tools, memory and handoff.",
+          "pt": "O editor define persona, provider/modelo, modelos cheap/fallback, ferramentas, memória e handoff."
+        },
+        {
+          "en": "The test bench shows provider, cost, tokens and output before Save/Publish.",
+          "pt": "O test bench mostra provider, custo, tokens e output antes de Save/Publish."
+        }
+      ],
+      "gap": {
+        "en": "The published agent is not yet wired into the Board assignee picker.",
+        "pt": "O agente publicado ainda não está ligado ao seletor de responsável do Board."
+      },
+      "next": {
+        "en": "Wire published agents into Board assignment (see 4a).",
+        "pt": "Ligar agentes publicados à atribuição do Board (ver 4a)."
+      },
+      "captures": [
+        "11-agent-library.png",
+        "12-agent-editor.png"
+      ]
+    },
+    {
+      "id": "4d",
+      "status": "illustrative",
+      "title": {
+        "en": "SharePoint → RAG → expose a model → query it",
+        "pt": "SharePoint → RAG → expor um modelo → consultá-lo"
+      },
+      "summary": {
+        "en": "An illustrative walkthrough over real node-config and node-I/O screens. The connectors are not implemented.",
+        "pt": "Um percurso ilustrativo sobre ecrãs reais de configuração de nó e I/O. Os conectores não estão implementados."
+      },
+      "does": [
+        {
+          "en": "Workflow canvas shows a typed pipeline: trigger → parse → embed → retrieve → answer.",
+          "pt": "O canvas de workflow mostra um pipeline tipado: trigger → parse → embed → retrieve → answer."
+        },
+        {
+          "en": "Selecting a node opens the inspector with kind, label, prompt, model and agent.",
+          "pt": "Selecionar um nó abre o inspector com kind, label, prompt, modelo e agente."
+        },
+        {
+          "en": "The split I/O view shows question/workspaceId/topK/filters and answer/citations/tokens/latency.",
+          "pt": "A vista I/O dividida mostra question/workspaceId/topK/filters e answer/citations/tokens/latency."
+        }
+      ],
+      "gap": {
+        "en": "No SharePoint connector, no ingestion/RAG product pipeline and no expose-model screen. Flow data is illustrative, not shipped.",
+        "pt": "Não há conector SharePoint, pipeline de ingestão/RAG nem ecrã expose-model. Os dados do fluxo são ilustrativos, não shipped."
+      },
+      "next": {
+        "en": "Decide connector auth, parse/chunk, embedding provider, vector store and expose-model shape before the build makes it real.",
+        "pt": "Decidir auth do conector, parse/chunk, provider de embeddings, vector store e forma do expose-model antes de o build o tornar real."
+      },
+      "captures": [
+        "13-workflow-canvas.png",
+        "14-node-config.png",
+        "15-node-io.png"
+      ]
+    },
+    {
+      "id": "4e",
+      "status": "real",
+      "title": {
+        "en": "Move seamlessly between sessions, workspaces and modes",
+        "pt": "Mover-se sem interrupção entre sessões, workspaces e modos"
+      },
+      "summary": {
+        "en": "The shell is real across all 16 captures. Workflow, board and agent mounting into the client is the remaining partial.",
+        "pt": "A shell é real em todas as 16 capturas. A montagem de workflow, board e agente no cliente é a parte restante."
+      },
+      "does": [
+        {
+          "en": "Arrive, bind a workspace, chat or run an agent, build a workflow, assign a task, extend with plugins, return.",
+          "pt": "Chegar, ligar um workspace, conversar ou correr um agente, construir um workflow, atribuir uma tarefa, estender com plugins, voltar."
+        },
+        {
+          "en": "Switching modes keeps the session, workspace and files.",
+          "pt": "Trocar de modo mantém a sessão, o workspace e os ficheiros."
+        },
+        {
+          "en": "Personas change the exposed agents/workflows and workspace contents, not the UI.",
+          "pt": "As personas mudam os agentes/workflows expostos e o conteúdo do workspace, não a UI."
+        }
+      ],
+      "gap": {
+        "en": "Workflow canvas and board/agent surfaces are real components but are not mounted into the Harness client; the client boot was broken at capture time.",
+        "pt": "O canvas de workflow e as superfícies board/agent são componentes reais mas não estão montados no cliente Harness; o boot do cliente estava quebrado na captura."
+      },
+      "next": {
+        "en": "Mount the registered plugin client bundles and re-capture 01–07 live.",
+        "pt": "Montar os bundles de cliente dos plugins registados e recapturar 01–07 ao vivo."
+      },
+      "captures": [
+        "01-chat-rich.png",
+        "04-plugins.png",
+        "06-terminal.png",
+        "05-settings.png",
+        "16-workspaces.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+{
+  "brand": {
+    "name": "decaf",
+    "wordmark": "decaf",
+    "mark": "assets/logo_gradient.svg"
+  },
+  "nav": [
+    {
+      "key": "product",
+      "label": {
+        "en": "Product",
+        "pt": "Produto"
+      },
+      "href": "/features"
+    },
+    {
+      "key": "modules",
+      "label": {
+        "en": "Modules",
+        "pt": "Módulos"
+      },
+      "href": "/modules"
+    },
+    {
+      "key": "plugins",
+      "label": {
+        "en": "Plugins",
+        "pt": "Plugins"
+      },
+      "href": "/plugins"
+    },
+    {
+      "key": "docs",
+      "label": {
+        "en": "Docs",
+        "pt": "Docs"
+      },
+      "href": "/documentation"
+    },
+    {
+      "key": "showcase",
+      "label": {
+        "en": "Showcase",
+        "pt": "Demonstrações"
+      },
+      "href": "/showcase"
+    },
+    {
+      "key": "license",
+      "label": {
+        "en": "License",
+        "pt": "Licença"
+      },
+      "href": "/license"
+    }
+  ],
+  "cta": {
+    "label": {
+      "en": "Start building",
+      "pt": "Começar a construir"
+    },
+    "href": "/documentation"
+  },
+  "github": {
+    "url": "https://github.com/decaf-ts",
+    "label": "GitHub",
+    "api": "https://api.github.com/repos/decaf-ts/core"
+  },
+  "discord": {
+    "url": "https://discord.gg/decaf-ts"
+  },
+  "contact": {
+    "email": "hello@decaf-ts.dev",
+    "endpoint": null,
+    "repo": "https://github.com/decaf-ts/core/issues/new"
+  },
+  "exclusions": [
+    "scheduler",
+    "web-page",
+    "demo",
+    "as-infra"
+  ],
+  "rosterExclusions": [
+    "harness",
+    "docaf",
+    "ts-template",
+    "ts-workspace",
+    "flipbored"
+  ],
+  "moduleCount": 33,
+  "packageCount": 39,
+  "featuredModules": [
+    "core",
+    "for-angular",
+    "for-nest"
+  ],
+  "demoModules": [
+    "ui-decorators",
+    "integrations"
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "label": {
+        "en": "All",
+        "pt": "Todos"
+      }
+    },
+    {
+      "id": "core",
+      "label": {
+        "en": "Core",
+        "pt": "Núcleo"
+      }
+    },
+    {
+      "id": "persistence",
+      "label": {
+        "en": "Persistence",
+        "pt": "Persistência"
+      }
+    },
+    {
+      "id": "transport",
+      "label": {
+        "en": "Transport",
+        "pt": "Transporte"
+      }
+    },
+    {
+      "id": "ui",
+      "label": {
+        "en": "UI",
+        "pt": "UI"
+      }
+    },
+    {
+      "id": "integrations",
+      "label": {
+        "en": "Integrations",
+        "pt": "Integrações"
+      }
+    },
+    {
+      "id": "tooling",
+      "label": {
+        "en": "Tooling",
+        "pt": "Ferramentas"
+      }
+    }
+  ],
+  "stories": {
+    "repo": "https://github.com/decaf-ts/core/tree/master"
+  },
+  "release": {
+    "version": "1.1.0"
+  },
+  "moduleCountNote": {
+    "en": "33 modules",
+    "pt": "33 módulos"
+  },
+  "packageCountNote": {
+    "en": "~39 packages in the umbrella",
+    "pt": "~39 pacotes no umbrella"
+  },
+  "searchPlaceholder": {
+    "en": "Search modules",
+    "pt": "Pesquisar módulos"
+  },
+  "labels": {
+    "commercial": {
+      "en": "Commercial",
+      "pt": "Comercial"
+    },
+    "emptyModules": {
+      "en": "No modules match this filter.",
+      "pt": "Nenhum módulo corresponde a este filtro."
+    },
+    "status": {
+      "real": {
+        "en": "Real",
+        "pt": "Real"
+      },
+      "partial": {
+        "en": "Partial",
+        "pt": "Parcial"
+      },
+      "illustrative": {
+        "en": "Illustrative",
+        "pt": "Ilustrativo"
+      },
+      "gap": {
+        "en": "Gap",
+        "pt": "Lacuna"
+      }
+    },
+    "captures": {
+      "en": "Captures",
+      "pt": "Capturas"
+    },
+    "openDemo": {
+      "en": "Open demo",
+      "pt": "Abrir demonstração"
+    },
+    "staticPreview": {
+      "en": "Static preview",
+      "pt": "Pré-visualização estática"
+    },
+    "embedFailed": {
+      "en": "The live demo could not load. Showing the static preview instead.",
+      "pt": "A demonstração ao vivo não carregou. A mostrar a pré-visualização estática."
+    },
+    "copy": {
+      "en": "Copy",
+      "pt": "Copiar"
+    },
+    "copied": {
+      "en": "Copied",
+      "pt": "Copiado"
+    },
+    "install": {
+      "en": "Install",
+      "pt": "Instalar"
+    },
+    "license": {
+      "en": "License",
+      "pt": "Licença"
+    },
+    "version": {
+      "en": "Version",
+      "pt": "Versão"
+    },
+    "package": {
+      "en": "Package",
+      "pt": "Pacote"
+    },
+    "related": {
+      "en": "Related modules",
+      "pt": "Módulos relacionados"
+    },
+    "features": {
+      "en": "Capabilities",
+      "pt": "Capacidades"
+    },
+    "examples": {
+      "en": "Examples",
+      "pt": "Exemplos"
+    },
+    "tutorials": {
+      "en": "Tutorials",
+      "pt": "Tutoriais"
+    },
+    "pluginsSection": {
+      "en": "Plugin packages",
+      "pt": "Pacotes de plugins"
+    },
+    "generatedFromSource": {
+      "en": "Generated from source. Links open each module's published JSDoc.",
+      "pt": "Gerado a partir do código. Os links abrem o JSDoc publicado de cada módulo."
+    },
+    "onHold": {
+      "en": "On hold — coming soon",
+      "pt": "Em espera — em breve"
+    },
+    "readStory": {
+      "en": "Read the story",
+      "pt": "Ler a história"
+    },
+    "viewCaptures": {
+      "en": "View captures",
+      "pt": "Ver capturas"
+    },
+    "labels": {
+      "en": "Labels",
+      "pt": "Etiquetas"
+    },
+    "storyStatus": {
+      "en": "Status",
+      "pt": "Estado"
+    },
+    "menu": {
+      "en": "Menu",
+      "pt": "Menu"
+    }
+  },
+  "uiText": {
+    "pluginsTitle": {
+      "en": "Plugins",
+      "pt": "Plugins"
+    },
+    "pluginsSubtitle": {
+      "en": "Extend the shell, pages, themes and locales with a versioned contract — without changing the host.",
+      "pt": "Estenda a shell, as páginas, os temas e os locales com um contrato versionado — sem alterar o host."
+    },
+    "contributionKinds": {
+      "en": "Contribution kinds",
+      "pt": "Tipos de contribuição"
+    },
+    "decoratorsTitle": {
+      "en": "Decorators and manifests",
+      "pt": "Decorators e manifestos"
+    },
+    "decoratorsBody": {
+      "en": "The manifest is validated against API v2 and a fixed capability list. Contributions can be declared with decorators.",
+      "pt": "O manifesto é validado contra a API v2 e uma lista fixa de capacidades. As contribuições podem ser declaradas com decorators."
+    },
+    "capabilities": {
+      "en": "Capabilities",
+      "pt": "Capacidades"
+    },
+    "examplesTitle": {
+      "en": "Examples",
+      "pt": "Exemplos"
+    },
+    "docsGenerated": {
+      "en": "Generated from source. Links open each module's published JSDoc.",
+      "pt": "Gerado a partir do código. Os links abrem o JSDoc publicado de cada módulo."
+    },
+    "showcaseLive": {
+      "en": "Live demos",
+      "pt": "Demonstrações ao vivo"
+    },
+    "showcaseCode": {
+      "en": "Code demos",
+      "pt": "Demonstrações de código"
+    },
+    "iframeNote": {
+      "en": "Each embed is rendered inside a sandboxed iframe from a registry entry. A static preview is shown until it loads.",
+      "pt": "Cada embed é renderizado num iframe em sandbox a partir de um registo. Uma pré-visualização estática é mostrada até carregar."
+    },
+    "reactSwap": {
+      "en": "React swap path",
+      "pt": "Caminho de troca para React"
+    },
+    "reactSwapBody": {
+      "en": "The registry is renderer-agnostic. A record with renderer \"react\" swaps the embed without changing the page; no React demo is published yet.",
+      "pt": "O registo é agnóstico ao renderer. Um registo com renderer \"react\" troca o embed sem alterar a página; ainda não há demo React publicada."
+    },
+    "storiesTitle": {
+      "en": "User stories",
+      "pt": "Histórias de utilizador"
+    },
+    "storiesSubtitle": {
+      "en": "Five stories told against the actual application. Status labels are part of the evidence, not decoration.",
+      "pt": "Cinco histórias contadas contra a aplicação real. As etiquetas de estado fazem parte da evidência, não são decoração."
+    },
+    "personasTitle": {
+      "en": "Four personas, one shell",
+      "pt": "Quatro personas, uma shell"
+    },
+    "personasBody": {
+      "en": "What changes by role is which agents and workflows are exposed and what lives in the workspace — not the UI.",
+      "pt": "O que muda por função são os agentes e workflows expostos e o que vive no workspace — não a UI."
+    },
+    "seamlessTitle": {
+      "en": "Seamless mode model",
+      "pt": "Modelo de modos contínuo"
+    },
+    "capturesTitle": {
+      "en": "Captures",
+      "pt": "Capturas"
+    },
+    "storyGap": {
+      "en": "Gap",
+      "pt": "Lacuna"
+    },
+    "licenseTitle": {
+      "en": "License & access",
+      "pt": "Licença e acesso"
+    },
+    "licenseFacts": {
+      "en": "License facts",
+      "pt": "Factos de licença"
+    },
+    "terms": {
+      "en": "Terms",
+      "pt": "Termos"
+    },
+    "termsBody": {
+      "en": "Terms, privacy and commercial availability are being finalized. Nothing on this page publishes a price or package name.",
+      "pt": "Os termos, a privacidade e a disponibilidade comercial estão a ser finalizados. Nada nesta página publica um preço ou nome de pacote."
+    },
+    "enterpriseForm": {
+      "en": "Tell us about your pilot",
+      "pt": "Fale-nos do seu piloto"
+    },
+    "name": {
+      "en": "Name",
+      "pt": "Nome"
+    },
+    "email": {
+      "en": "Email",
+      "pt": "Email"
+    },
+    "company": {
+      "en": "Company",
+      "pt": "Empresa"
+    },
+    "message": {
+      "en": "What should a successful pilot prove?",
+      "pt": "O que deve um piloto bem-sucedido provar?"
+    },
+    "send": {
+      "en": "Send request",
+      "pt": "Enviar pedido"
+    },
+    "mailtoFallback": {
+      "en": "The form opens your mail client. No data is sent to a server.",
+      "pt": "O formulário abre o seu cliente de email. Nenhum dado é enviado para um servidor."
+    },
+    "newsTitle": {
+      "en": "Latest releases",
+      "pt": "Últimos lançamentos"
+    },
+    "communityTitle": {
+      "en": "Community",
+      "pt": "Comunidade"
+    },
+    "appsTitle": {
+      "en": "Apps",
+      "pt": "Aplicações"
+    },
+    "featuresTitle": {
+      "en": "Product",
+      "pt": "Produto"
+    },
+    "notFoundTitle": {
+      "en": "Page not found",
+      "pt": "Página não encontrada"
+    },
+    "loadDemo": {
+      "en": "Load live demo",
+      "pt": "Carregar demonstração"
+    },
+    "storyDoes": {
+      "en": "What the actual app does",
+      "pt": "O que a aplicação real faz"
+    },
+    "storyGapTitle": {
+      "en": "Missing",
+      "pt": "Em falta"
+    },
+    "storyNext": {
+      "en": "To close it",
+      "pt": "Para fechar"
+    }
+  },
+  "captureCaptions": {
+    "01-chat-rich.png": {
+      "en": "Rich chat conversation",
+      "pt": "Conversa rica no chat"
+    },
+    "02-workspace-picker.png": {
+      "en": "Workspace picker open",
+      "pt": "Seletor de workspace aberto"
+    },
+    "03-sessions-workspaces.png": {
+      "en": "Four concurrent sessions and the workspace sidebar",
+      "pt": "Quatro sessões concorrentes e a barra de workspaces"
+    },
+    "04-plugins.png": {
+      "en": "Plugins / extensions",
+      "pt": "Plugins / extensões"
+    },
+    "05-settings.png": {
+      "en": "Settings",
+      "pt": "Definições"
+    },
+    "06-terminal.png": {
+      "en": "Terminal and shell approval",
+      "pt": "Terminal e aprovação de shell"
+    },
+    "07-chat-mobile.png": {
+      "en": "Chat at 390 px",
+      "pt": "Chat a 390 px"
+    },
+    "08-kanban-mobile.png": {
+      "en": "Board at 390 px",
+      "pt": "Board a 390 px"
+    },
+    "09-kanban-board.png": {
+      "en": "Five-column task board",
+      "pt": "Board de tarefas com cinco colunas"
+    },
+    "10-kanban-assign.png": {
+      "en": "Board with a task selected",
+      "pt": "Board com uma tarefa selecionada"
+    },
+    "11-agent-library.png": {
+      "en": "Agent library and versions",
+      "pt": "Biblioteca de agentes e versões"
+    },
+    "12-agent-editor.png": {
+      "en": "Agent editor and test bench",
+      "pt": "Editor de agente e test bench"
+    },
+    "13-workflow-canvas.png": {
+      "en": "Workflow canvas",
+      "pt": "Canvas de workflow"
+    },
+    "14-node-config.png": {
+      "en": "Node configuration",
+      "pt": "Configuração de nó"
+    },
+    "15-node-io.png": {
+      "en": "Node inputs and outputs",
+      "pt": "Entradas e saídas do nó"
+    },
+    "16-workspaces.png": {
+      "en": "Workspace definition",
+      "pt": "Definição de workspace"
+    }
+  },
+  "snippets": {
+    "oneModel": "@table(\"products\")\nexport class Product extends Model {\n  @id()\n  id!: string;\n\n  @required()\n  name!: string;\n\n  @min(0)\n  price!: number;\n}\n// one model -> repository, API, form and UI"
+  }
+}

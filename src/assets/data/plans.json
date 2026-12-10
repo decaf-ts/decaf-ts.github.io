@@ -1,0 +1,124 @@
+{
+  "title": {
+    "en": "License & access",
+    "pt": "Licença e acesso"
+  },
+  "intro": {
+    "en": "The framework is open source. The optional AI suite is commercial. Availability and commercial terms are being finalized.",
+    "pt": "O framework é open source. A suite de IA opcional é comercial. A disponibilidade e os termos comerciais estão a ser finalizados."
+  },
+  "tracks": [
+    {
+      "id": "framework",
+      "name": {
+        "en": "Framework",
+        "pt": "Framework"
+      },
+      "license": "MPL-2.0",
+      "label": {
+        "en": "Free & open source",
+        "pt": "Gratuito e open source"
+      },
+      "description": {
+        "en": "Every public package is MPL-2.0 at the platform level. Your application code stays under your own license.",
+        "pt": "Todos os pacotes públicos são MPL-2.0 ao nível da plataforma. O código da sua aplicação fica sob a sua própria licença."
+      },
+      "cta": {
+        "en": "Start building",
+        "pt": "Começar a construir"
+      },
+      "href": "/documentation"
+    },
+    {
+      "id": "with-ai",
+      "name": {
+        "en": "with-ai",
+        "pt": "with-ai"
+      },
+      "license": {
+        "en": "Proprietary / commercial",
+        "pt": "Proprietário / comercial"
+      },
+      "label": {
+        "en": "Optional AI suite",
+        "pt": "Suite de IA opcional"
+      },
+      "description": {
+        "en": "Decaf-specific skills, agents, MCP tooling and a private evaluation corpus. Not open source.",
+        "pt": "Skills, agentes, ferramentas MCP específicos de decaf e um corpus privado de avaliação. Não é open source."
+      },
+      "cta": {
+        "en": "Request access",
+        "pt": "Pedir acesso"
+      },
+      "href": "/enterprise"
+    },
+    {
+      "id": "enterprise",
+      "name": {
+        "en": "Enterprise",
+        "pt": "Enterprise"
+      },
+      "license": {
+        "en": "Custom agreement",
+        "pt": "Acordo personalizado"
+      },
+      "label": {
+        "en": "Support & deployment",
+        "pt": "Suporte e implantação"
+      },
+      "description": {
+        "en": "Commercial support, LTS, security review and deployment options for regulated organizations.",
+        "pt": "Suporte comercial, LTS, revisão de segurança e opções de implantação para organizações reguladas."
+      },
+      "cta": {
+        "en": "Talk to us",
+        "pt": "Falar connosco"
+      },
+      "href": "/enterprise"
+    }
+  ],
+  "facts": [
+    {
+      "label": {
+        "en": "Framework license",
+        "pt": "Licença do framework"
+      },
+      "value": "MPL-2.0"
+    },
+    {
+      "label": {
+        "en": "with-ai",
+        "pt": "with-ai"
+      },
+      "value": {
+        "en": "Proprietary / commercial",
+        "pt": "Proprietário / comercial"
+      }
+    },
+    {
+      "label": {
+        "en": "Application output",
+        "pt": "Resultado da aplicação"
+      },
+      "value": {
+        "en": "Your license",
+        "pt": "A sua licença"
+      }
+    },
+    {
+      "label": {
+        "en": "Pricing",
+        "pt": "Preços"
+      },
+      "value": {
+        "en": "Open — being finalized",
+        "pt": "Em aberto — a finalizar"
+      }
+    }
+  ],
+  "disclaimer": {
+    "en": "Pricing is open. No price or commercial package name is published until the board confirms commercial terms.",
+    "pt": "Os preços estão em aberto. Nenhum preço ou nome de pacote comercial é publicado até o board confirmar os termos comerciais."
+  }
+}

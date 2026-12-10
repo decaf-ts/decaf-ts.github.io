@@ -3393,6 +3393,16 @@
    "Tags": "Integrations, Services"
   }
  ],
+ "as-graph": [
+  {
+   "Slogan": "Graphs you can reason about.",
+   "Tags": "Graph, Workflow, Architecture"
+  },
+  {
+   "Slogan": "Nodes, ports and edges — typed.",
+   "Tags": "Graph, Types, Workflow"
+  }
+ ],
  "for-angular": [
   {
    "Slogan": "Decaf‑TS for Angular: build components, not caffeine panic.",
@@ -3773,16 +3783,6 @@
    "Tags": "Mobile, Calm, React Native"
   }
  ],
- "demo": [
-  {
-   "Slogan": "See it running before you write a line.",
-   "Tags": "Demo, DX, Onboarding"
-  },
-  {
-   "Slogan": "A full decaf app, ready to poke at.",
-   "Tags": "Demo, Reference, App"
-  }
- ],
  "for-drizzle": [
   {
    "Slogan": "SQL, decorated — not duplicated.",
@@ -3841,26 +3841,6 @@
   {
    "Slogan": "Hooks and forms, generated from decorators.",
    "Tags": "React, Hooks, Forms"
-  }
- ],
- "as-infra": [
-  {
-   "Slogan": "Infrastructure as a decaf contract.",
-   "Tags": "Infra, Contracts, TypeScript"
-  },
-  {
-   "Slogan": "Provision it, test it, ship it.",
-   "Tags": "Infra, IaC, DX"
-  }
- ],
- "as-graph": [
-  {
-   "Slogan": "Graphs you can reason about.",
-   "Tags": "Graph, Workflow, Architecture"
-  },
-  {
-   "Slogan": "Nodes, ports and edges — typed.",
-   "Tags": "Graph, Types, Workflow"
   }
  ]
 }

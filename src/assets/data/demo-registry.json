@@ -1,0 +1,70 @@
+{
+  "iframeContract": {
+    "renderer": "angular",
+    "sandbox": "allow-scripts allow-popups allow-forms",
+    "lazy": true,
+    "referrerPolicy": "no-referrer-when-downgrade",
+    "titleRequired": true,
+    "aspectRatios": [
+      "16/10",
+      "4/3"
+    ],
+    "staticFallback": "assets/brand/app/"
+  },
+  "iframes": [
+    {
+      "id": "for-angular-docs",
+      "renderer": "angular",
+      "package": "@decaf-ts/for-angular",
+      "title": {
+        "en": "for-angular — rendering engine reference",
+        "pt": "for-angular — referência do engine de renderização"
+      },
+      "description": {
+        "en": "The deployed for-angular documentation, embedded from the real package docs.",
+        "pt": "A documentação publicada do for-angular, embutida a partir dos docs reais do pacote."
+      },
+      "src": "https://decaf-ts.github.io/for-angular/",
+      "openUrl": "https://decaf-ts.github.io/for-angular/",
+      "aspect": "16/10",
+      "fallback": "assets/brand/app/12-agent-editor.png",
+      "status": "real"
+    },
+    {
+      "id": "ui-decorators-docs",
+      "renderer": "angular",
+      "package": "@decaf-ts/ui-decorators",
+      "title": {
+        "en": "ui-decorators — model metadata reference",
+        "pt": "ui-decorators — referência de metadados de modelo"
+      },
+      "description": {
+        "en": "The deployed ui-decorators documentation, embedded from the real package docs.",
+        "pt": "A documentação publicada do ui-decorators, embutida a partir dos docs reais do pacote."
+      },
+      "src": "https://decaf-ts.github.io/ui-decorators/",
+      "openUrl": "https://decaf-ts.github.io/ui-decorators/",
+      "aspect": "4/3",
+      "fallback": "assets/brand/app/14-node-config.png",
+      "status": "real"
+    }
+  ],
+  "reactSwap": {
+    "renderer": "react",
+    "status": "future",
+    "contract": {
+      "id": "string",
+      "renderer": "\"react\"",
+      "src": "string (https URL)",
+      "title": "string",
+      "aspect": "string",
+      "fallback": "string (local image path)",
+      "openUrl": "string",
+      "sandbox": "string"
+    },
+    "note": {
+      "en": "The registry is renderer-agnostic: adding a record with renderer \"react\" swaps the embed without changing the page. No React demo is published yet.",
+      "pt": "O registo é agnóstico ao renderer: adicionar um registo com renderer \"react\" troca o embed sem alterar a página. Ainda não há demo React publicada."
+    }
+  }
+}

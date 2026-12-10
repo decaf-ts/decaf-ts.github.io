@@ -608,7 +608,7 @@ export class SiteService extends Service {
 
   /**
    * @description Seeds the {@link Brand} logo cloud for a locale.
-   * @param {typeof SITE_SEED[SiteLocale]} seed - The locale seed.
+   * @param {object} seed - The `SITE_SEED` entry for the active locale.
    * @param {SiteLocale} locale - The locale whose ids prefix the records.
    * @param {Context<AdapterFlags>} [ctx] - Optional execution context.
    * @returns {Promise<void>}
@@ -647,7 +647,7 @@ export class SiteService extends Service {
 
   /**
    * @description Seeds the {@link HomeCard} marketing grid for a locale.
-   * @param {typeof SITE_SEED[SiteLocale]} seed - The locale seed.
+   * @param {object} seed - The `SITE_SEED` entry for the active locale.
    * @param {SiteLocale} locale - The locale whose ids prefix the records.
    * @param {Context<AdapterFlags>} [ctx] - Optional execution context.
    * @returns {Promise<void>}
@@ -695,7 +695,7 @@ export class SiteService extends Service {
 
   /**
    * @description Seeds the {@link Faq} table for a locale.
-   * @param {typeof SITE_SEED[SiteLocale]} seed - The locale seed.
+   * @param {object} seed - The `SITE_SEED` entry for the active locale.
    * @param {SiteLocale} locale - The locale whose ids prefix the records.
    * @param {Context<AdapterFlags>} [ctx] - Optional execution context.
    * @returns {Promise<void>}
@@ -765,7 +765,7 @@ export class SiteService extends Service {
    * @summary Prefers the localized `tutorials[]` of the modules asset and falls back to
    * the per-module {@link SITE_SEED} tutorials when the asset has none.
    * @param {SiteLocale} locale - The active locale used to resolve localized text.
-   * @param {(typeof SITE_SEED)[SiteLocale]} seed - The locale seed.
+   * @param {object} seed - The `SITE_SEED` entry for the active locale.
    * @param {RawModuleDoc[]} modules - The merged raw module records.
    * @param {Context<AdapterFlags>} [ctx] - Optional execution context.
    * @returns {Promise<void>}
@@ -817,7 +817,7 @@ export class SiteService extends Service {
    * @summary Prefers the localized `features[]` of the modules asset and falls back to
    * the per-module {@link SITE_SEED} feature groups, then to a description excerpt.
    * @param {SiteLocale} locale - The active locale used to resolve localized text.
-   * @param {(typeof SITE_SEED)[SiteLocale]} seed - The locale seed.
+   * @param {object} seed - The `SITE_SEED` entry for the active locale.
    * @param {RawModuleDoc[]} modules - The merged raw module records.
    * @param {Context<AdapterFlags>} [ctx] - Optional execution context.
    * @returns {Promise<void>}

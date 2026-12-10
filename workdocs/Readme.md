@@ -3,6 +3,8 @@
 
 #include "./workdocs/4-Description.md"
 
+#include "./workdocs/3-Architecture.md"
+
 #include "./workdocs/5-HowToUse.md"
 
 #include "./workdocs/6-Related.md"

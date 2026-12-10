@@ -1,28 +1,24 @@
 #### Languages
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![NodeJS](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
-![ShellScript](https://img.shields.io/badge/Shell_Script-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![Sass](https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white)
+![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
 
-## Getting help
+## Getting Help
 
-If you have bug reports, questions or suggestions, please [create a new issue](https://github.com/decaf-ts/ts-workspace/issues/new/choose).
+Bug reports, questions and suggestions are welcome on the [issue tracker](https://github.com/decaf-ts/wep-page/issues/new/choose). For anything that should not be public, email [hello@decaf-ts.dev](mailto:hello@decaf-ts.dev).
 
 ## Contributing
 
-I am grateful for any contributions made to this project. Please read [this](./workdocs/98-Contributing.md) to get started.
+Contributions are welcome. Read the [contributing guide](./workdocs/tutorials/Contributing.md) before opening a pull request, and run `npm run lint`, `npm run check:content` and the relevant Playwright suites first.
 
 ## Supporting
 
-The first and easiest way you can support it is by [Contributing](./workdocs/tutorials/Contributing.md). Even just finding a typo in the documentation is important.
-
-Financial support is always welcome and helps keep both me and the project alive and healthy.
-
-So if you can, if this project in any way. either by learning something or simply by helping you save precious time, please consider donating.
+The simplest way to support the project is to contribute, report issues and star the repositories.
 
 ## License
 
-This project is released under the [MIT License](./LICENSE.md).
+Released under the [MIT License](./LICENSE.md).
 
 By developers, for developers...

@@ -11,9 +11,9 @@
   "scripts": {
     "ng": "ng",
     "collect:data": "node scripts/collect-data.cjs",
-    "prebuild:app": "npm run collect:data",
-    "prebuild:app:prod": "npm run collect:data",
-    "prebuild:gh:pages": "npm run collect:data",
+    "prebuild:app": "npm run collect:data && npm run check:content",
+    "prebuild:app:prod": "npm run collect:data && npm run check:content",
+    "prebuild:gh:pages": "npm run collect:data && npm run check:content",
     "start": "npx rimraf .angular && ng serve --host=localhost --port=8111 --configuration development",
     "build:app": "npx rimraf .angular && ng build --configuration development",
     "build:app:prod": "npx rimraf .angular && ng build --configuration production",
@@ -38,6 +38,7 @@
     "test:dist": "TEST_TARGET=lib npm run test:all && TEST_TARGET=dist npm run test:all",
     "test:circular": "dpdm -T --no-warning --no-tree ./src/index.ts",
     "test:e2e": "playwright test --config=./tests/playwright.config.ts e2e.spec.ts",
+    "test:e2e:showcase": "playwright test --config=./tests/playwright.config.ts showcase-iframe.spec.ts",
     "test:visual": "VISUAL_TARGET=app playwright test --config=./tests/playwright.config.ts visual-diff.spec.ts",
     "test:visual:update": "VISUAL_TARGET=app playwright test --config=./tests/playwright.config.ts visual-diff.spec.ts --update-snapshots",
     "test:visual:mock": "VISUAL_TARGET=mock playwright test --config=./tests/playwright.config.ts visual-diff.spec.ts",
@@ -64,7 +65,10 @@
     "docker:build-base": "DOCKER_BUILDKIT=1 docker build --secret id=TOKEN,src=$PWD/.npmtoken -t ghcr.io/decaf-ts/ts-workspace:base-$(cat package.json | jq -r '.version') -t ghcr.io/decaf-ts/ts-workspace:base-${VERSION:-latest} -f ./Dockerfile .",
     "docker:publish": "npm run docker:publish-base",
     "docker:publish-base": "docker push ghcr.io/decaf-ts/ts-workspace:base-$(cat package.json | jq -r '.version') && docker push ghcr.io/decaf-ts/ts-workspace:base-${VERSION:-latest}",
-    "build:gh:pages": "npx rimraf www && ng build --base-href '/wep-page/' && node -e \"require('fs').copyFileSync('www/index.html','www/404.html')\""
+    "build:gh:pages": "npx rimraf www && ng build --base-href \"${BASE_HREF:-/web-page/}\" --configuration production && node -e \"require('fs').copyFileSync('www/index.html','www/404.html')\"",
+    "check:i18n": "node scripts/check-i18n-parity.cjs",
+    "check:screenshots": "node scripts/check-screenshots.cjs",
+    "check:content": "npm run check:i18n && npm run check:screenshots"
   },
   "repository": {
     "type": "git",

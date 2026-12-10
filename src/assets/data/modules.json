@@ -322,7 +322,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "logging",
@@ -611,7 +613,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "testing",
@@ -840,7 +844,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "decoration",
@@ -1237,7 +1243,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "decorator-validation",
@@ -1694,7 +1702,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "injectable-decorators",
@@ -2019,7 +2029,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "as-zod",
@@ -2189,7 +2201,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "db-decorators",
@@ -2538,7 +2552,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "transactional-decorators",
@@ -2803,7 +2819,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "core",
@@ -3115,7 +3133,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "crypto",
@@ -3320,7 +3340,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "for-http",
@@ -3609,7 +3631,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "transport"
  },
  {
   "name": "ui-decorators",
@@ -3921,7 +3945,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "ui"
  },
  {
   "name": "cli",
@@ -4163,7 +4189,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "for-couchdb",
@@ -4500,7 +4528,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "for-nano",
@@ -4802,7 +4832,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "for-pouch",
@@ -5139,7 +5171,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "for-typeorm",
@@ -5488,7 +5522,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "for-fabric",
@@ -5897,7 +5933,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "for-nest",
@@ -6126,7 +6164,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "transport"
  },
  {
   "name": "styles",
@@ -6296,7 +6336,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "ui"
  },
  {
   "name": "integrations",
@@ -6525,7 +6567,146 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "integrations"
+ },
+ {
+  "name": "as-graph",
+  "package": "@decaf-ts/ts-workspace",
+  "title": {
+   "en": "AS Graph",
+   "pt": "AS Graph"
+  },
+  "summary": {
+   "en": "A graph namespace module with Type/Class/Interface nodes, utilities and a CLI.",
+   "pt": "Um módulo de namespace de graph com nós Type/Class/Interface, utilitários e uma CLI."
+  },
+  "description": {
+   "en": "as-graph is the graph namespace module of the Decaf agent tooling. It provides a small namespace of graph node primitives — Type<T>, Class and Interface nodes — plus utilities and a CLI entrypoint (src/bin/cli.ts) for working with them. It shares the ts-workspace package metadata but has its own source under src/namespace and src/utils. Its published workdocs still use the template README and there is no published docs page, so this page is sourced from the module source.\n\n### Capabilities\n\n- **Graph namespace** — Type<T>, Class and Interface graph node primitives.\n- **Utilities** — Shared helpers in src/utils.\n- **CLI entrypoint** — A bin/cli.ts entrypoint for working with graph nodes.",
+   "pt": "as-graph é o módulo de namespace de graph do tooling de agentes Decaf. Fornece um pequeno namespace de primitivas de nó de graph — Type<T>, nós Class e Interface — além de utilitários e um ponto de entrada CLI (src/bin/cli.ts) para trabalhar com eles. Compartilha os metadados do pacote ts-workspace, mas tem código-fonte próprio em src/namespace e src/utils. O workdocs publicado ainda usa o README do template e não há página de docs publicada, então esta página é baseada no código-fonte do módulo.\n\n### Capabilities\n\n- **Namespace de graph** — Primitivas de nó de graph Type<T>, Class e Interface.\n- **Utilitários** — Helpers compartilhados em src/utils.\n- **Ponto de entrada CLI** — Um ponto de entrada bin/cli.ts para trabalhar com nós de graph."
+  },
+  "links": {
+   "repo": "https://github.com/decaf-ts/as-graph",
+   "docs": "https://github.com/decaf-ts/as-graph#readme",
+   "githubPages": null,
+   "storyboard": null
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Graph namespace",
+     "pt": "Namespace de graph"
+    },
+    "description": {
+     "en": "Type<T>, Class and Interface graph node primitives.",
+     "pt": "Primitivas de nó de graph Type<T>, Class e Interface."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Define a workflow document",
+       "pt": "Definir um documento de workflow"
+      },
+      "context": {
+       "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
+       "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
+      },
+      "lang": "json",
+      "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Utilities",
+     "pt": "Utilitários"
+    },
+    "description": {
+     "en": "Shared helpers in src/utils.",
+     "pt": "Helpers compartilhados em src/utils."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "List the node catalogue",
+       "pt": "Listar o catálogo de nós"
+      },
+      "context": {
+       "en": "Query the node catalogue exposed by the backend service.",
+       "pt": "Consulte o catálogo de nós exposto pelo serviço de backend."
+      },
+      "lang": "bash",
+      "code": "curl http://localhost:3000/graph/node-types"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "CLI entrypoint",
+     "pt": "Ponto de entrada CLI"
+    },
+    "description": {
+     "en": "A bin/cli.ts entrypoint for working with graph nodes.",
+     "pt": "Um ponto de entrada bin/cli.ts para trabalhar com nós de graph."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Define a workflow document",
+       "pt": "Definir um documento de workflow"
+      },
+      "context": {
+       "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
+       "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
+      },
+      "lang": "json",
+      "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "title": {
+     "en": "Define a workflow document",
+     "pt": "Definir um documento de workflow"
+    },
+    "context": {
+     "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
+     "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
+    },
+    "lang": "json",
+    "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
+   },
+   {
+    "title": {
+     "en": "List the node catalogue",
+     "pt": "Listar o catálogo de nós"
+    },
+    "context": {
+     "en": "Query the node catalogue exposed by the backend service.",
+     "pt": "Consulte o catálogo de nós exposto pelo serviço de backend."
+    },
+    "lang": "bash",
+    "code": "curl http://localhost:3000/graph/node-types"
+   }
+  ],
+  "tutorials": [
+   {
+    "title": {
+     "en": "Define a graph node",
+     "pt": "Definir um nó de graph"
+    },
+    "summary": {
+     "en": "Use the namespace primitives to declare Type/Class/Interface nodes.",
+     "pt": "Use as primitivas do namespace para declarar nós Type/Class/Interface."
+    },
+    "code": ""
+   }
+  ],
+  "license": "MPL-2.0",
+  "category": "core"
  },
  {
   "name": "for-angular",
@@ -6754,7 +6935,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "ui"
  },
  {
   "name": "for-react-native",
@@ -6948,177 +7131,9 @@
     },
     "code": ""
    }
-  ]
- },
- {
-  "name": "demo",
-  "package": "@decaf-ts/demo",
-  "title": {
-   "en": "Demo",
-   "pt": "Demo"
-  },
-  "summary": {
-   "en": "A reference Decaf application exercising models, forms, layouts, handlers and a CLI.",
-   "pt": "Uma aplicação Decaf de referência que exercita modelos, formulários, layouts, handlers e uma CLI."
-  },
-  "description": {
-   "en": "The demo project is a reference Decaf application that exercises the framework end to end. It defines decorated models (EmployeeModel, UserModel, CategoryModel, DemoModel), model-driven forms (SteppedForm, LoginForm, FieldsetForm), dashboard layouts, reusable handlers and constants/types, plus a CLI entrypoint. It is a practical example of composing Decaf validation, persistence and UI building blocks in one app. The published workdocs still use the ts-workspace template README, so this page is sourced from the module source and package metadata; there is no published docs page.\n\n### Capabilities\n\n- **Decorated models** — EmployeeModel, UserModel, CategoryModel and DemoModel.\n- **Model-driven forms** — SteppedForm, LoginForm and FieldsetForm built from models.\n- **Layouts** — Dashboard layouts composing Decaf UI components.\n- **Handlers and CLI** — Reusable handlers plus a CLI entrypoint.",
-   "pt": "O projeto demo é uma aplicação Decaf de referência que exercita o framework de ponta a ponta. Define modelos decorados (EmployeeModel, UserModel, CategoryModel, DemoModel), formulários dirigidos por modelo (SteppedForm, LoginForm, FieldsetForm), layouts de dashboard, handlers reutilizáveis e constantes/tipos, além de um ponto de entrada CLI. É um exemplo prático de composição dos blocos de validação, persistência e UI da Decaf em uma aplicação. O workdocs publicado ainda usa o README do template ts-workspace, então esta página é baseada no código-fonte e nos metadados do pacote; não há página de docs publicada.\n\n### Capabilities\n\n- **Modelos decorados** — EmployeeModel, UserModel, CategoryModel e DemoModel.\n- **Formulários dirigidos por modelo** — SteppedForm, LoginForm e FieldsetForm construídos a partir de modelos.\n- **Layouts** — Layouts de dashboard compondo componentes de UI Decaf.\n- **Handlers e CLI** — Handlers reutilizáveis e um ponto de entrada CLI."
-  },
-  "links": {
-   "repo": "https://github.com/decaf-ts/demo",
-   "docs": "https://github.com/decaf-ts/demo#readme",
-   "githubPages": null,
-   "storyboard": null
-  },
-  "features": [
-   {
-    "title": {
-     "en": "Decorated models",
-     "pt": "Modelos decorados"
-    },
-    "description": {
-     "en": "EmployeeModel, UserModel, CategoryModel and DemoModel.",
-     "pt": "EmployeeModel, UserModel, CategoryModel e DemoModel."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Define a decorated model",
-       "pt": "Definir um modelo decorado"
-      },
-      "context": {
-       "en": "Models combine validation, ui-decorators and persistence decorators in one class.",
-       "pt": "Os modelos combinam validação, ui-decorators e decoradores de persistência em uma única classe."
-      },
-      "lang": "typescript",
-      "code": "import { Model, model, required } from \"@decaf-ts/decorator-validation\";\nimport { pk } from \"@decaf-ts/core\";\nimport { uielement, uilistitem, uilistprop, uimodel } from \"@decaf-ts/ui-decorators\";\n\n@uilistitem(\"ngx-decaf-list-item\", { icon: \"person-outline\" })\n@uimodel(\"ngx-decaf-crud-form\")\n@model()\nexport class EmployeeModel extends Model {\n  @uilistprop(\"uid\")\n  @pk({ type: \"Number\" })\n  id!: number;\n\n  @required()\n  @uielement(\"ngx-decaf-crud-field\", { label: \"employee.name.label\" })\n  @uilistprop(\"title\")\n  name!: string;\n}"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Model-driven forms",
-     "pt": "Formulários dirigidos por modelo"
-    },
-    "description": {
-     "en": "SteppedForm, LoginForm and FieldsetForm built from models.",
-     "pt": "SteppedForm, LoginForm e FieldsetForm construídos a partir de modelos."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Run the demo CLI",
-       "pt": "Executar a CLI de demonstração"
-      },
-      "context": {
-       "en": "The demo exposes a small CLI entrypoint to exercise the framework end to end.",
-       "pt": "A demonstração expõe um pequeno ponto de entrada CLI para exercitar o framework de ponta a ponta."
-      },
-      "lang": "bash",
-      "code": "npm run build\nnode ./lib/bin/cli.cjs"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Layouts",
-     "pt": "Layouts"
-    },
-    "description": {
-     "en": "Dashboard layouts composing Decaf UI components.",
-     "pt": "Layouts de dashboard compondo componentes de UI Decaf."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Define a decorated model",
-       "pt": "Definir um modelo decorado"
-      },
-      "context": {
-       "en": "Models combine validation, ui-decorators and persistence decorators in one class.",
-       "pt": "Os modelos combinam validação, ui-decorators e decoradores de persistência em uma única classe."
-      },
-      "lang": "typescript",
-      "code": "import { Model, model, required } from \"@decaf-ts/decorator-validation\";\nimport { pk } from \"@decaf-ts/core\";\nimport { uielement, uilistitem, uilistprop, uimodel } from \"@decaf-ts/ui-decorators\";\n\n@uilistitem(\"ngx-decaf-list-item\", { icon: \"person-outline\" })\n@uimodel(\"ngx-decaf-crud-form\")\n@model()\nexport class EmployeeModel extends Model {\n  @uilistprop(\"uid\")\n  @pk({ type: \"Number\" })\n  id!: number;\n\n  @required()\n  @uielement(\"ngx-decaf-crud-field\", { label: \"employee.name.label\" })\n  @uilistprop(\"title\")\n  name!: string;\n}"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Handlers and CLI",
-     "pt": "Handlers e CLI"
-    },
-    "description": {
-     "en": "Reusable handlers plus a CLI entrypoint.",
-     "pt": "Handlers reutilizáveis e um ponto de entrada CLI."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Run the demo CLI",
-       "pt": "Executar a CLI de demonstração"
-      },
-      "context": {
-       "en": "The demo exposes a small CLI entrypoint to exercise the framework end to end.",
-       "pt": "A demonstração expõe um pequeno ponto de entrada CLI para exercitar o framework de ponta a ponta."
-      },
-      "lang": "bash",
-      "code": "npm run build\nnode ./lib/bin/cli.cjs"
-     }
-    ]
-   }
   ],
-  "examples": [
-   {
-    "title": {
-     "en": "Define a decorated model",
-     "pt": "Definir um modelo decorado"
-    },
-    "context": {
-     "en": "Models combine validation, ui-decorators and persistence decorators in one class.",
-     "pt": "Os modelos combinam validação, ui-decorators e decoradores de persistência em uma única classe."
-    },
-    "lang": "typescript",
-    "code": "import { Model, model, required } from \"@decaf-ts/decorator-validation\";\nimport { pk } from \"@decaf-ts/core\";\nimport { uielement, uilistitem, uilistprop, uimodel } from \"@decaf-ts/ui-decorators\";\n\n@uilistitem(\"ngx-decaf-list-item\", { icon: \"person-outline\" })\n@uimodel(\"ngx-decaf-crud-form\")\n@model()\nexport class EmployeeModel extends Model {\n  @uilistprop(\"uid\")\n  @pk({ type: \"Number\" })\n  id!: number;\n\n  @required()\n  @uielement(\"ngx-decaf-crud-field\", { label: \"employee.name.label\" })\n  @uilistprop(\"title\")\n  name!: string;\n}"
-   },
-   {
-    "title": {
-     "en": "Run the demo CLI",
-     "pt": "Executar a CLI de demonstração"
-    },
-    "context": {
-     "en": "The demo exposes a small CLI entrypoint to exercise the framework end to end.",
-     "pt": "A demonstração expõe um pequeno ponto de entrada CLI para exercitar o framework de ponta a ponta."
-    },
-    "lang": "bash",
-    "code": "npm run build\nnode ./lib/bin/cli.cjs"
-   }
-  ],
-  "tutorials": [
-   {
-    "title": {
-     "en": "Explore the models",
-     "pt": "Explorar os modelos"
-    },
-    "summary": {
-     "en": "Read the decorated models to see validation and persistence wiring.",
-     "pt": "Leia os modelos decorados para ver a ligação de validação e persistência."
-    },
-    "code": ""
-   },
-   {
-    "title": {
-     "en": "Run the demo CLI",
-     "pt": "Executar a CLI da demo"
-    },
-    "summary": {
-     "en": "Use the CLI entrypoint to run the demo.",
-     "pt": "Use o ponto de entrada CLI para executar a demo."
-    },
-    "code": ""
-   }
-  ]
+  "license": "MPL-2.0",
+  "category": "ui"
  },
  {
   "name": "for-drizzle",
@@ -7347,7 +7362,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "persistence"
  },
  {
   "name": "weaver",
@@ -7517,7 +7534,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "with-ai",
@@ -7711,11 +7730,13 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "Proprietary",
+  "category": "integrations"
  },
  {
   "name": "reusable-actions",
-  "package": null,
+  "package": "decaf-ts/reusable-actions",
   "title": {
    "en": "Reusable Actions",
    "pt": "Actions Reutilizáveis"
@@ -7905,7 +7926,9 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "tooling"
  },
  {
   "name": "for-nextjs",
@@ -8040,7 +8063,379 @@
     },
     "code": ""
    }
-  ]
+  ],
+  "license": "MPL-2.0",
+  "category": "ui"
+ },
+ {
+  "title": {
+   "en": "Express integration",
+   "pt": "Integração Express"
+  },
+  "summary": {
+   "en": "Bind decaf server primitives to Express: request context, auth, generated model routes, SSE events and OpenAPI helpers.",
+   "pt": "Ligue as primitivas de servidor decaf ao Express: contexto de requisição, auth, rotas de modelo geradas, eventos SSE e helpers OpenAPI."
+  },
+  "description": {
+   "en": "`@decaf-ts/for-express` binds the framework-agnostic server primitives of `@decaf-ts/for-http/server` onto the Express runtime: request contextualization and handlers, auth, auto-generated model routes, SSE observer events, error mapping, OpenAPI/Swagger helpers, a fluent bootstrap helper and a small CLI. The Nest integration is the reference implementation; this package mirrors its public surface with explicit Express middleware and routers, so the same models and services serve both runtimes.\n\n### Capabilities\n\n- **Request pipeline** — Express middleware turns an incoming request into a decaf context, runs handlers and maps errors through the decaf error hierarchy.\n- **Model routes** — Auto-generated CRUD routes for decorated models, with the same controller exposure rules as the Nest integration.\n- **Auth and security** — Auth extraction and authorization predicates plug into the shared decaf auth guards.\n- **SSE observer events** — Server-sent events expose model observer streams to browser clients.\n- **OpenAPI helpers** — Swagger/OpenAPI generation from the same model metadata used at runtime.\n- **Bootstrap CLI** — A fluent bootstrap helper and a small CLI scaffold an Express service around decaf.",
+   "pt": "`@decaf-ts/for-express` liga as primitivas de servidor agnósticas de framework de `@decaf-ts/for-http/server` ao runtime Express: contextualização e handlers de requisição, auth, rotas de modelo geradas automaticamente, eventos SSE de observers, mapeamento de erros, helpers OpenAPI/Swagger, um helper de bootstrap fluente e uma pequena CLI. A integração Nest é a implementação de referência; este pacote espelha a sua superfície pública com middleware e routers Express explícitos, para que os mesmos modelos e serviços sirvam ambos os runtimes.\n\n### Capabilities\n\n- **Pipeline de requisição** — Middleware Express transforma uma requisição recebida num contexto decaf, executa handlers e mapeia erros pela hierarquia de erros decaf.\n- **Rotas de modelo** — Rotas CRUD auto-geradas para modelos decorados, com as mesmas regras de exposição de controllers da integração Nest.\n- **Auth e segurança** — Extração de auth e predicados de autorização ligam-se aos guards de auth decaf partilhados.\n- **Eventos SSE de observers** — Server-sent events expõem streams de observers de modelo a clientes browser.\n- **Helpers OpenAPI** — Geração Swagger/OpenAPI a partir dos mesmos metadados de modelo usados em runtime.\n- **CLI de bootstrap** — Um helper de bootstrap fluente e uma pequena CLI criam um serviço Express em torno do decaf."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "Request pipeline",
+     "pt": "Pipeline de requisição"
+    },
+    "description": {
+     "en": "Express middleware turns an incoming request into a decaf context, runs handlers and maps errors through the decaf error hierarchy.",
+     "pt": "Middleware Express transforma uma requisição recebida num contexto decaf, executa handlers e mapeia erros pela hierarquia de erros decaf."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Bootstrap an Express service",
+       "pt": "Iniciar um serviço Express"
+      },
+      "context": {
+       "en": "Register the decaf middleware, auth and generated routes on an Express app.",
+       "pt": "Registe o middleware decaf, auth e rotas geradas numa app Express."
+      },
+      "lang": "typescript",
+      "code": "import express from \"express\";\nimport { decafExpress } from \"@decaf-ts/for-express\";\n\nconst app = express();\napp.use(express.json());\n\napp.use(decafExpress({ models: [Product, Batch], auth: keycloakGuard }));\napp.listen(3000);"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Model routes",
+     "pt": "Rotas de modelo"
+    },
+    "description": {
+     "en": "Auto-generated CRUD routes for decorated models, with the same controller exposure rules as the Nest integration.",
+     "pt": "Rotas CRUD auto-geradas para modelos decorados, com as mesmas regras de exposição de controllers da integração Nest."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Expose a model route",
+       "pt": "Expor uma rota de modelo"
+      },
+      "context": {
+       "en": "Generated CRUD routes follow the model repository and authorization metadata.",
+       "pt": "Rotas CRUD geradas seguem o repositório do modelo e os metadados de autorização."
+      },
+      "lang": "typescript",
+      "code": "import { Router } from \"express\";\nimport { modelRouter } from \"@decaf-ts/for-express\";\n\nconst router = Router();\nrouter.use(\"/products\", modelRouter(Product));\nexport default router;"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Auth and security",
+     "pt": "Auth e segurança"
+    },
+    "description": {
+     "en": "Auth extraction and authorization predicates plug into the shared decaf auth guards.",
+     "pt": "Extração de auth e predicados de autorização ligam-se aos guards de auth decaf partilhados."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Bootstrap an Express service",
+       "pt": "Iniciar um serviço Express"
+      },
+      "context": {
+       "en": "Register the decaf middleware, auth and generated routes on an Express app.",
+       "pt": "Registe o middleware decaf, auth e rotas geradas numa app Express."
+      },
+      "lang": "typescript",
+      "code": "import express from \"express\";\nimport { decafExpress } from \"@decaf-ts/for-express\";\n\nconst app = express();\napp.use(express.json());\n\napp.use(decafExpress({ models: [Product, Batch], auth: keycloakGuard }));\napp.listen(3000);"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "SSE observer events",
+     "pt": "Eventos SSE de observers"
+    },
+    "description": {
+     "en": "Server-sent events expose model observer streams to browser clients.",
+     "pt": "Server-sent events expõem streams de observers de modelo a clientes browser."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Expose a model route",
+       "pt": "Expor uma rota de modelo"
+      },
+      "context": {
+       "en": "Generated CRUD routes follow the model repository and authorization metadata.",
+       "pt": "Rotas CRUD geradas seguem o repositório do modelo e os metadados de autorização."
+      },
+      "lang": "typescript",
+      "code": "import { Router } from \"express\";\nimport { modelRouter } from \"@decaf-ts/for-express\";\n\nconst router = Router();\nrouter.use(\"/products\", modelRouter(Product));\nexport default router;"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "OpenAPI helpers",
+     "pt": "Helpers OpenAPI"
+    },
+    "description": {
+     "en": "Swagger/OpenAPI generation from the same model metadata used at runtime.",
+     "pt": "Geração Swagger/OpenAPI a partir dos mesmos metadados de modelo usados em runtime."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Bootstrap an Express service",
+       "pt": "Iniciar um serviço Express"
+      },
+      "context": {
+       "en": "Register the decaf middleware, auth and generated routes on an Express app.",
+       "pt": "Registe o middleware decaf, auth e rotas geradas numa app Express."
+      },
+      "lang": "typescript",
+      "code": "import express from \"express\";\nimport { decafExpress } from \"@decaf-ts/for-express\";\n\nconst app = express();\napp.use(express.json());\n\napp.use(decafExpress({ models: [Product, Batch], auth: keycloakGuard }));\napp.listen(3000);"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Bootstrap CLI",
+     "pt": "CLI de bootstrap"
+    },
+    "description": {
+     "en": "A fluent bootstrap helper and a small CLI scaffold an Express service around decaf.",
+     "pt": "Um helper de bootstrap fluente e uma pequena CLI criam um serviço Express em torno do decaf."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Expose a model route",
+       "pt": "Expor uma rota de modelo"
+      },
+      "context": {
+       "en": "Generated CRUD routes follow the model repository and authorization metadata.",
+       "pt": "Rotas CRUD geradas seguem o repositório do modelo e os metadados de autorização."
+      },
+      "lang": "typescript",
+      "code": "import { Router } from \"express\";\nimport { modelRouter } from \"@decaf-ts/for-express\";\n\nconst router = Router();\nrouter.use(\"/products\", modelRouter(Product));\nexport default router;"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "title": {
+     "en": "Bootstrap an Express service",
+     "pt": "Iniciar um serviço Express"
+    },
+    "context": {
+     "en": "Register the decaf middleware, auth and generated routes on an Express app.",
+     "pt": "Registe o middleware decaf, auth e rotas geradas numa app Express."
+    },
+    "lang": "typescript",
+    "code": "import express from \"express\";\nimport { decafExpress } from \"@decaf-ts/for-express\";\n\nconst app = express();\napp.use(express.json());\n\napp.use(decafExpress({ models: [Product, Batch], auth: keycloakGuard }));\napp.listen(3000);"
+   },
+   {
+    "title": {
+     "en": "Expose a model route",
+     "pt": "Expor uma rota de modelo"
+    },
+    "context": {
+     "en": "Generated CRUD routes follow the model repository and authorization metadata.",
+     "pt": "Rotas CRUD geradas seguem o repositório do modelo e os metadados de autorização."
+    },
+    "lang": "typescript",
+    "code": "import { Router } from \"express\";\nimport { modelRouter } from \"@decaf-ts/for-express\";\n\nconst router = Router();\nrouter.use(\"/products\", modelRouter(Product));\nexport default router;"
+   }
+  ],
+  "tutorials": [
+   {
+    "title": {
+     "en": "Serve decaf models over Express",
+     "pt": "Servir modelos decaf via Express"
+    },
+    "summary": {
+     "en": "Mount the decaf middleware, enable auth and expose generated model routes.",
+     "pt": "Monte o middleware decaf, ative auth e exponha rotas de modelo geradas."
+    },
+    "code": ""
+   }
+  ],
+  "name": "for-express",
+  "package": "@decaf-ts/for-express",
+  "links": {
+   "repo": "https://github.com/decaf-ts/for-express",
+   "docs": "https://decaf-ts.github.io/for-express/",
+   "githubPages": null,
+   "storyboard": null
+  },
+  "license": "MPL-2.0",
+  "category": "transport"
+ },
+ {
+  "title": {
+   "en": "OS bridges",
+   "pt": "Pontes de SO"
+  },
+  "summary": {
+   "en": "Native operating-system bridges: a Rust system tray and desktop notifications exposed to TypeScript.",
+   "pt": "Pontes nativas de sistema operativo: um system tray em Rust e notificações desktop expostas a TypeScript."
+  },
+  "description": {
+   "en": "`@decaf-ts/for-os` gives Node.js and TypeScript applications a small, auditable bridge to the desktop. It provides a system tray with runtime icon switching and JavaScript menu handlers, and desktop notifications with an auto-dismiss timer and action buttons mapped to JavaScript callbacks. All OS commands live in a pinned Rust crate; the TypeScript layer reports every failure through the decaf error hierarchy.\n\n### Capabilities\n\n- **System tray** — Icon, tooltip, macOS title and a menu whose entries call JavaScript handlers; the icon can be replaced at runtime from a path, base64, buffer or raw RGBA.\n- **Desktop notifications** — Title/body, auto-dismiss timer and action buttons mapped to JavaScript callbacks; native button delivery on Linux.\n- **Pinned Rust core** — A vendored `tray-icon-node` crate built from pinned source at install time; no prebuilt binary download.\n- **One error hierarchy** — Failures from the native layer surface as decaf errors, so callers handle one error model.",
+   "pt": "`@decaf-ts/for-os` dá a aplicações Node.js e TypeScript uma ponte pequena e auditável para o desktop. Fornece um system tray com troca de ícone em runtime e handlers de menu em JavaScript, e notificações desktop com temporizador de fecho automático e botões de ação mapeados para callbacks JavaScript. Todos os comandos de SO vivem numa crate Rust fixada; a camada TypeScript reporta todas as falhas pela hierarquia de erros decaf.\n\n### Capabilities\n\n- **System tray** — Ícone, tooltip, título macOS e um menu cujas entradas chamam handlers JavaScript; o ícone pode ser trocado em runtime a partir de path, base64, buffer ou RGBA cru.\n- **Notificações desktop** — Título/corpo, temporizador de fecho automático e botões de ação mapeados para callbacks JavaScript; entrega nativa de botões no Linux.\n- **Núcleo Rust fixado** — Uma crate `tray-icon-node` vendorizada, construída a partir de fonte fixada na instalação; sem download de binário pré-construído.\n- **Uma hierarquia de erros** — Falhas da camada nativa surgem como erros decaf, para que os chamadores tratem um único modelo de erro."
+  },
+  "features": [
+   {
+    "title": {
+     "en": "System tray",
+     "pt": "System tray"
+    },
+    "description": {
+     "en": "Icon, tooltip, macOS title and a menu whose entries call JavaScript handlers; the icon can be replaced at runtime from a path, base64, buffer or raw RGBA.",
+     "pt": "Ícone, tooltip, título macOS e um menu cujas entradas chamam handlers JavaScript; o ícone pode ser trocado em runtime a partir de path, base64, buffer ou RGBA cru."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Create a tray icon",
+       "pt": "Criar um ícone de tray"
+      },
+      "context": {
+       "en": "Create a tray with a menu whose items call JavaScript handlers.",
+       "pt": "Crie um tray com um menu cujos itens chamam handlers JavaScript."
+      },
+      "lang": "typescript",
+      "code": "import { Tray } from \"@decaf-ts/for-os\";\n\nconst tray = new Tray({ icon: \"./icon.png\", tooltip: \"decaf\" });\ntray.setMenu([\n  { label: \"Open\", action: () => openApp() },\n  { label: \"Quit\", action: () => process.exit(0) },\n]);"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Desktop notifications",
+     "pt": "Notificações desktop"
+    },
+    "description": {
+     "en": "Title/body, auto-dismiss timer and action buttons mapped to JavaScript callbacks; native button delivery on Linux.",
+     "pt": "Título/corpo, temporizador de fecho automático e botões de ação mapeados para callbacks JavaScript; entrega nativa de botões no Linux."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Send a notification",
+       "pt": "Enviar uma notificação"
+      },
+      "context": {
+       "en": "Notifications can auto-dismiss and expose action buttons.",
+       "pt": "As notificações podem fechar automaticamente e expor botões de ação."
+      },
+      "lang": "typescript",
+      "code": "import { notify } from \"@decaf-ts/for-os\";\n\nawait notify({\n  title: \"Build finished\",\n  body: \"All checks passed\",\n  timeout: 5000,\n  buttons: [{ label: \"Open\", action: () => openReport() }],\n});"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "Pinned Rust core",
+     "pt": "Núcleo Rust fixado"
+    },
+    "description": {
+     "en": "A vendored `tray-icon-node` crate built from pinned source at install time; no prebuilt binary download.",
+     "pt": "Uma crate `tray-icon-node` vendorizada, construída a partir de fonte fixada na instalação; sem download de binário pré-construído."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Create a tray icon",
+       "pt": "Criar um ícone de tray"
+      },
+      "context": {
+       "en": "Create a tray with a menu whose items call JavaScript handlers.",
+       "pt": "Crie um tray com um menu cujos itens chamam handlers JavaScript."
+      },
+      "lang": "typescript",
+      "code": "import { Tray } from \"@decaf-ts/for-os\";\n\nconst tray = new Tray({ icon: \"./icon.png\", tooltip: \"decaf\" });\ntray.setMenu([\n  { label: \"Open\", action: () => openApp() },\n  { label: \"Quit\", action: () => process.exit(0) },\n]);"
+     }
+    ]
+   },
+   {
+    "title": {
+     "en": "One error hierarchy",
+     "pt": "Uma hierarquia de erros"
+    },
+    "description": {
+     "en": "Failures from the native layer surface as decaf errors, so callers handle one error model.",
+     "pt": "Falhas da camada nativa surgem como erros decaf, para que os chamadores tratem um único modelo de erro."
+    },
+    "examples": [
+     {
+      "title": {
+       "en": "Send a notification",
+       "pt": "Enviar uma notificação"
+      },
+      "context": {
+       "en": "Notifications can auto-dismiss and expose action buttons.",
+       "pt": "As notificações podem fechar automaticamente e expor botões de ação."
+      },
+      "lang": "typescript",
+      "code": "import { notify } from \"@decaf-ts/for-os\";\n\nawait notify({\n  title: \"Build finished\",\n  body: \"All checks passed\",\n  timeout: 5000,\n  buttons: [{ label: \"Open\", action: () => openReport() }],\n});"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "title": {
+     "en": "Create a tray icon",
+     "pt": "Criar um ícone de tray"
+    },
+    "context": {
+     "en": "Create a tray with a menu whose items call JavaScript handlers.",
+     "pt": "Crie um tray com um menu cujos itens chamam handlers JavaScript."
+    },
+    "lang": "typescript",
+    "code": "import { Tray } from \"@decaf-ts/for-os\";\n\nconst tray = new Tray({ icon: \"./icon.png\", tooltip: \"decaf\" });\ntray.setMenu([\n  { label: \"Open\", action: () => openApp() },\n  { label: \"Quit\", action: () => process.exit(0) },\n]);"
+   },
+   {
+    "title": {
+     "en": "Send a notification",
+     "pt": "Enviar uma notificação"
+    },
+    "context": {
+     "en": "Notifications can auto-dismiss and expose action buttons.",
+     "pt": "As notificações podem fechar automaticamente e expor botões de ação."
+    },
+    "lang": "typescript",
+    "code": "import { notify } from \"@decaf-ts/for-os\";\n\nawait notify({\n  title: \"Build finished\",\n  body: \"All checks passed\",\n  timeout: 5000,\n  buttons: [{ label: \"Open\", action: () => openReport() }],\n});"
+   }
+  ],
+  "tutorials": [
+   {
+    "title": {
+     "en": "Add desktop notifications",
+     "pt": "Adicionar notificações desktop"
+    },
+    "summary": {
+     "en": "Install the native bridge, create a tray and send a notification with action buttons.",
+     "pt": "Instale a ponte nativa, crie um tray e envie uma notificação com botões de ação."
+    },
+    "code": ""
+   }
+  ],
+  "name": "for-os",
+  "package": "@decaf-ts/for-os",
+  "links": {
+   "repo": "https://github.com/decaf-ts/for-os",
+   "docs": "https://decaf-ts.github.io/for-os/",
+   "githubPages": null,
+   "storyboard": null
+  },
+  "license": "MPL-2.0",
+  "category": "integrations"
  },
  {
   "name": "for-react",
@@ -8175,311 +8570,8 @@
     },
     "code": ""
    }
-  ]
- },
- {
-  "name": "as-infra",
-  "package": "@decaf-ts/ts-workspace",
-  "title": {
-   "en": "AS Infra",
-   "pt": "AS Infra"
-  },
-  "summary": {
-   "en": "Infrastructure-as-code workspace: Terraform, Helm charts, ArgoCD and observability for portable deployments.",
-   "pt": "Workspace de infraestrutura como código: Terraform, Helm charts, ArgoCD e observabilidade para implantações portáteis."
-  },
-  "description": {
-   "en": "as-infra (as-infrastructure) is the infrastructure-as-code workspace for the Decaf platform. It packages Terraform modules and environment variables, Helm charts for the ptp-backend, ptp-frontend, auth, observability and Paperclip services, ArgoCD application manifests, and portable-deployment and security/scalability reviews. It provisions the supporting services an application needs rather than a runtime library. The repository is private and its published workdocs still use the ts-workspace template README, so this page is sourced from the module tree and package metadata; there is no public docs or storyboard page.\n\n### Capabilities\n\n- **Terraform modules** — Local and per-environment Terraform configuration.\n- **Helm charts** — Charts for ptp-backend, ptp-frontend, auth and observability.\n- **ArgoCD** — GitOps application manifests for the platform services.\n- **Portable deployments** — Portable-deployment and security/scalability reviews.",
-   "pt": "as-infra (as-infrastructure) é o workspace de infraestrutura como código da plataforma Decaf. Empacota módulos e variáveis de ambiente Terraform, Helm charts para os serviços ptp-backend, ptp-frontend, auth, observability e Paperclip, manifests de aplicação ArgoCD e revisões de implantação portátil e segurança/escalabilidade. Provisiona os serviços de apoio de que uma aplicação precisa, não uma biblioteca de runtime. O repositório é privado e o workdocs publicado ainda usa o README do template ts-workspace, então esta página é baseada na árvore do módulo e nos metadados do pacote; não há página pública de docs ou storyboard.\n\n### Capabilities\n\n- **Módulos Terraform** — Configuração Terraform local e por ambiente.\n- **Helm charts** — Charts para ptp-backend, ptp-frontend, auth e observability.\n- **ArgoCD** — Manifests de aplicação GitOps para os serviços da plataforma.\n- **Implantações portáteis** — Revisões de implantação portátil e segurança/escalabilidade."
-  },
-  "links": {
-   "repo": "https://github.com/decaf-ts/as-infrastructure",
-   "docs": "https://github.com/decaf-ts/as-infrastructure#readme",
-   "githubPages": null,
-   "storyboard": null
-  },
-  "features": [
-   {
-    "title": {
-     "en": "Terraform modules",
-     "pt": "Módulos Terraform"
-    },
-    "description": {
-     "en": "Local and per-environment Terraform configuration.",
-     "pt": "Configuração Terraform local e por ambiente."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Apply the Terraform infrastructure",
-       "pt": "Aplicar a infraestrutura Terraform"
-      },
-      "context": {
-       "en": "Provision local infrastructure with the bundled Terraform module.",
-       "pt": "Provisione a infraestrutura local com o módulo Terraform incluído."
-      },
-      "lang": "bash",
-      "code": "cd as-infra/terraform/local\nterraform init\nterraform apply"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Helm charts",
-     "pt": "Helm charts"
-    },
-    "description": {
-     "en": "Charts for ptp-backend, ptp-frontend, auth and observability.",
-     "pt": "Charts para ptp-backend, ptp-frontend, auth e observability."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Install a Helm chart",
-       "pt": "Instalar um chart Helm"
-      },
-      "context": {
-       "en": "Deploy one of the bundled charts (auth, observability, paperclip, ptp-backend, ptp-frontend).",
-       "pt": "Implante um dos charts incluídos (auth, observability, paperclip, ptp-backend, ptp-frontend)."
-      },
-      "lang": "bash",
-      "code": "helm install ptp-backend as-infra/charts/ptp-backend -f as-infra/charts/ptp-backend/values-local.yaml"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "ArgoCD",
-     "pt": "ArgoCD"
-    },
-    "description": {
-     "en": "GitOps application manifests for the platform services.",
-     "pt": "Manifests de aplicação GitOps para os serviços da plataforma."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Apply the Terraform infrastructure",
-       "pt": "Aplicar a infraestrutura Terraform"
-      },
-      "context": {
-       "en": "Provision local infrastructure with the bundled Terraform module.",
-       "pt": "Provisione a infraestrutura local com o módulo Terraform incluído."
-      },
-      "lang": "bash",
-      "code": "cd as-infra/terraform/local\nterraform init\nterraform apply"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Portable deployments",
-     "pt": "Implantações portáteis"
-    },
-    "description": {
-     "en": "Portable-deployment and security/scalability reviews.",
-     "pt": "Revisões de implantação portátil e segurança/escalabilidade."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Install a Helm chart",
-       "pt": "Instalar um chart Helm"
-      },
-      "context": {
-       "en": "Deploy one of the bundled charts (auth, observability, paperclip, ptp-backend, ptp-frontend).",
-       "pt": "Implante um dos charts incluídos (auth, observability, paperclip, ptp-backend, ptp-frontend)."
-      },
-      "lang": "bash",
-      "code": "helm install ptp-backend as-infra/charts/ptp-backend -f as-infra/charts/ptp-backend/values-local.yaml"
-     }
-    ]
-   }
   ],
-  "examples": [
-   {
-    "title": {
-     "en": "Apply the Terraform infrastructure",
-     "pt": "Aplicar a infraestrutura Terraform"
-    },
-    "context": {
-     "en": "Provision local infrastructure with the bundled Terraform module.",
-     "pt": "Provisione a infraestrutura local com o módulo Terraform incluído."
-    },
-    "lang": "bash",
-    "code": "cd as-infra/terraform/local\nterraform init\nterraform apply"
-   },
-   {
-    "title": {
-     "en": "Install a Helm chart",
-     "pt": "Instalar um chart Helm"
-    },
-    "context": {
-     "en": "Deploy one of the bundled charts (auth, observability, paperclip, ptp-backend, ptp-frontend).",
-     "pt": "Implante um dos charts incluídos (auth, observability, paperclip, ptp-backend, ptp-frontend)."
-    },
-    "lang": "bash",
-    "code": "helm install ptp-backend as-infra/charts/ptp-backend -f as-infra/charts/ptp-backend/values-local.yaml"
-   }
-  ],
-  "tutorials": [
-   {
-    "title": {
-     "en": "Deploy the platform",
-     "pt": "Implantar a plataforma"
-    },
-    "summary": {
-     "en": "Apply Terraform and Helm charts to a local or cloud cluster.",
-     "pt": "Aplique Terraform e Helm charts a um cluster local ou em nuvem."
-    },
-    "code": ""
-   },
-   {
-    "title": {
-     "en": "Wire ArgoCD",
-     "pt": "Configurar o ArgoCD"
-    },
-    "summary": {
-     "en": "Register the application manifests with ArgoCD.",
-     "pt": "Registre os manifests de aplicação no ArgoCD."
-    },
-    "code": ""
-   }
-  ]
- },
- {
-  "name": "as-graph",
-  "package": "@decaf-ts/ts-workspace",
-  "title": {
-   "en": "AS Graph",
-   "pt": "AS Graph"
-  },
-  "summary": {
-   "en": "A graph namespace module with Type/Class/Interface nodes, utilities and a CLI.",
-   "pt": "Um módulo de namespace de graph com nós Type/Class/Interface, utilitários e uma CLI."
-  },
-  "description": {
-   "en": "as-graph is the graph namespace module of the Decaf agent tooling. It provides a small namespace of graph node primitives — Type<T>, Class and Interface nodes — plus utilities and a CLI entrypoint (src/bin/cli.ts) for working with them. It shares the ts-workspace package metadata but has its own source under src/namespace and src/utils. Its published workdocs still use the template README and there is no published docs page, so this page is sourced from the module source.\n\n### Capabilities\n\n- **Graph namespace** — Type<T>, Class and Interface graph node primitives.\n- **Utilities** — Shared helpers in src/utils.\n- **CLI entrypoint** — A bin/cli.ts entrypoint for working with graph nodes.",
-   "pt": "as-graph é o módulo de namespace de graph do tooling de agentes Decaf. Fornece um pequeno namespace de primitivas de nó de graph — Type<T>, nós Class e Interface — além de utilitários e um ponto de entrada CLI (src/bin/cli.ts) para trabalhar com eles. Compartilha os metadados do pacote ts-workspace, mas tem código-fonte próprio em src/namespace e src/utils. O workdocs publicado ainda usa o README do template e não há página de docs publicada, então esta página é baseada no código-fonte do módulo.\n\n### Capabilities\n\n- **Namespace de graph** — Primitivas de nó de graph Type<T>, Class e Interface.\n- **Utilitários** — Helpers compartilhados em src/utils.\n- **Ponto de entrada CLI** — Um ponto de entrada bin/cli.ts para trabalhar com nós de graph."
-  },
-  "links": {
-   "repo": "https://github.com/decaf-ts/as-graph",
-   "docs": "https://github.com/decaf-ts/as-graph#readme",
-   "githubPages": null,
-   "storyboard": null
-  },
-  "features": [
-   {
-    "title": {
-     "en": "Graph namespace",
-     "pt": "Namespace de graph"
-    },
-    "description": {
-     "en": "Type<T>, Class and Interface graph node primitives.",
-     "pt": "Primitivas de nó de graph Type<T>, Class e Interface."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Define a workflow document",
-       "pt": "Definir um documento de workflow"
-      },
-      "context": {
-       "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
-       "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
-      },
-      "lang": "json",
-      "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Utilities",
-     "pt": "Utilitários"
-    },
-    "description": {
-     "en": "Shared helpers in src/utils.",
-     "pt": "Helpers compartilhados em src/utils."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "List the node catalogue",
-       "pt": "Listar o catálogo de nós"
-      },
-      "context": {
-       "en": "Query the node catalogue exposed by the backend service.",
-       "pt": "Consulte o catálogo de nós exposto pelo serviço de backend."
-      },
-      "lang": "bash",
-      "code": "curl http://localhost:3000/graph/node-types"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "CLI entrypoint",
-     "pt": "Ponto de entrada CLI"
-    },
-    "description": {
-     "en": "A bin/cli.ts entrypoint for working with graph nodes.",
-     "pt": "Um ponto de entrada bin/cli.ts para trabalhar com nós de graph."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Define a workflow document",
-       "pt": "Definir um documento de workflow"
-      },
-      "context": {
-       "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
-       "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
-      },
-      "lang": "json",
-      "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
-     }
-    ]
-   }
-  ],
-  "examples": [
-   {
-    "title": {
-     "en": "Define a workflow document",
-     "pt": "Definir um documento de workflow"
-    },
-    "context": {
-     "en": "The graph engine executes canonical workflow documents resolved against the backend node catalogue.",
-     "pt": "O motor de grafo executa documentos de workflow canônicos resolvidos contra o catálogo de nós do backend."
-    },
-    "lang": "json",
-    "code": "{\n  \"id\": \"greet\",\n  \"nodes\": [\n    { \"id\": \"start\", \"kind\": \"input\" },\n    { \"id\": \"hello\", \"kind\": \"template\", \"inputs\": { \"name\": \"World\" } }\n  ],\n  \"edges\": [{ \"from\": \"start\", \"to\": \"hello\" }]\n}"
-   },
-   {
-    "title": {
-     "en": "List the node catalogue",
-     "pt": "Listar o catálogo de nós"
-    },
-    "context": {
-     "en": "Query the node catalogue exposed by the backend service.",
-     "pt": "Consulte o catálogo de nós exposto pelo serviço de backend."
-    },
-    "lang": "bash",
-    "code": "curl http://localhost:3000/graph/node-types"
-   }
-  ],
-  "tutorials": [
-   {
-    "title": {
-     "en": "Define a graph node",
-     "pt": "Definir um nó de graph"
-    },
-    "summary": {
-     "en": "Use the namespace primitives to declare Type/Class/Interface nodes.",
-     "pt": "Use as primitivas do namespace para declarar nós Type/Class/Interface."
-    },
-    "code": ""
-   }
-  ]
+  "license": "MPL-2.0",
+  "category": "ui"
  }
 ]

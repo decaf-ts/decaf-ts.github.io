@@ -1,0 +1,217 @@
+{
+  "packages": [
+    {
+      "id": "ui-plugin",
+      "name": "@decaf-ts/ui-decorators/plugin",
+      "version": "1.6.0",
+      "role": {
+        "en": "Front-end plugin contract for the decaf rendering engines.",
+        "pt": "Contrato de plugins de front-end para os engines de renderização decaf."
+      },
+      "apiVersion": 2,
+      "licence": "MPL-2.0",
+      "repo": "https://github.com/decaf-ts/ui-decorators",
+      "docs": "https://decaf-ts.github.io/ui-decorators/",
+      "summary": {
+        "en": "A versioned plugin API that lets packages contribute panels, pages, flows, themes, locales and generators without changing the host shell. Manifests are validated against API version 2 and a fixed capability list.",
+        "pt": "Uma API de plugins versionada que permite a pacotes contribuir com painéis, páginas, fluxos, temas, locales e geradores sem alterar a shell do host. Os manifestos são validados contra a versão 2 da API e uma lista fixa de capacidades."
+      }
+    },
+    {
+      "id": "integrations-sdk",
+      "name": "@decaf-ts/integrations/plugins/sdk",
+      "version": "1.6.0",
+      "role": {
+        "en": "Authoring SDK that registers decorator-authored contributions on a host context.",
+        "pt": "SDK de autoria que regista contribuições escritas com decorators num contexto de host."
+      },
+      "apiVersion": 2,
+      "licence": "MPL-2.0",
+      "repo": "https://github.com/decaf-ts/integrations",
+      "docs": "https://decaf-ts.github.io/integrations/",
+      "summary": {
+        "en": "Wraps the ui-decorators plugin contract with definePlugin, contribution collection and reverse-order disposers, so disabling a plugin unwinds every registration.",
+        "pt": "Envolve o contrato de plugins ui-decorators com definePlugin, recolha de contribuições e disposers em ordem inversa, para que desativar um plugin desfaça todos os registos."
+      }
+    },
+    {
+      "id": "integrations-cli",
+      "name": "@decaf-ts/integrations/plugins/cli",
+      "version": "1.6.0",
+      "role": {
+        "en": "create-decaf-plugin / decaf-plugin scaffolder.",
+        "pt": "Gerador create-decaf-plugin / decaf-plugin."
+      },
+      "apiVersion": 2,
+      "licence": "MPL-2.0",
+      "repo": "https://github.com/decaf-ts/integrations",
+      "docs": "https://decaf-ts.github.io/integrations/",
+      "summary": {
+        "en": "Scaffolds a plugin package with a validated manifest, an offline template cache, a dry-run mode and an explicit template source/ref/integrity pin.",
+        "pt": "Gera um pacote de plugin com manifesto validado, cache offline de templates, modo dry-run e fonte/ref/integridade de template fixadas."
+      }
+    }
+  ],
+  "contributionKinds": [
+    {
+      "id": "panel",
+      "label": {
+        "en": "Panel",
+        "pt": "Painel"
+      },
+      "description": {
+        "en": "A named slot contribution inside the host shell (sidebar, inspector, overlay).",
+        "pt": "Uma contribuição de slot nomeado dentro da shell do host (sidebar, inspector, overlay)."
+      }
+    },
+    {
+      "id": "page",
+      "label": {
+        "en": "Page",
+        "pt": "Página"
+      },
+      "description": {
+        "en": "A routed page mounted by the host at a declared path.",
+        "pt": "Uma página com rota montada pelo host num path declarado."
+      }
+    },
+    {
+      "id": "flow",
+      "label": {
+        "en": "Flow",
+        "pt": "Fluxo"
+      },
+      "description": {
+        "en": "A step in a host flow, with ordering and conditions.",
+        "pt": "Um passo num fluxo do host, com ordenação e condições."
+      }
+    },
+    {
+      "id": "theme",
+      "label": {
+        "en": "Theme",
+        "pt": "Tema"
+      },
+      "description": {
+        "en": "Design tokens and style overrides for the host.",
+        "pt": "Design tokens e overrides de estilo para o host."
+      }
+    },
+    {
+      "id": "locale",
+      "label": {
+        "en": "Locale",
+        "pt": "Locale"
+      },
+      "description": {
+        "en": "A translation namespace contributed by the plugin.",
+        "pt": "Um namespace de tradução contribuído pelo plugin."
+      }
+    },
+    {
+      "id": "generator",
+      "label": {
+        "en": "Generator",
+        "pt": "Gerador"
+      },
+      "description": {
+        "en": "A code or content generator exposed through the host.",
+        "pt": "Um gerador de código ou conteúdo exposto pelo host."
+      }
+    }
+  ],
+  "decorators": [
+    "@panel",
+    "@page",
+    "@flow",
+    "@theme",
+    "@locale",
+    "@generator"
+  ],
+  "capabilities": [
+    "panels",
+    "pages",
+    "flow",
+    "theme",
+    "i18n",
+    "llm-provider",
+    "tools",
+    "models",
+    "assets",
+    "services",
+    "controllers",
+    "skills",
+    "events",
+    "generator",
+    "docs"
+  ],
+  "manifest": {
+    "id": "example",
+    "apiVersion": 2,
+    "capabilities": [
+      "panels",
+      "i18n"
+    ],
+    "dependsOn": {}
+  },
+  "examples": [
+    {
+      "id": "define",
+      "title": {
+        "en": "Define a plugin",
+        "pt": "Definir um plugin"
+      },
+      "lang": "typescript",
+      "code": "import { definePlugin } from \"@decaf-ts/ui-decorators/plugin\";\n\nexport const notesPlugin = definePlugin({\n  id: \"notes\",\n  setup(context) {\n    context.registry.registerPage({ kind: \"page\", id: \"notes\", path: \"/notes\" });\n  },\n});"
+    },
+    {
+      "id": "manifest",
+      "title": {
+        "en": "Declare a manifest",
+        "pt": "Declarar um manifesto"
+      },
+      "lang": "json",
+      "code": "{\n  \"name\": \"@acme/decaf-notes\",\n  \"decaf\": {\n    \"plugin\": {\n      \"id\": \"notes\",\n      \"apiVersion\": 2,\n      \"capabilities\": [\"pages\", \"panels\", \"i18n\"],\n      \"dependsOn\": { \"ui-decorators\": \"^1.6.0\" }\n    }\n  }\n}"
+    },
+    {
+      "id": "decorators",
+      "title": {
+        "en": "Author contributions with decorators",
+        "pt": "Criar contribuições com decorators"
+      },
+      "lang": "typescript",
+      "code": "import { panel, page, locale } from \"@decaf-ts/ui-decorators/plugin\";\n\n@page({ path: \"/notes\", component: NotesPage })\n@panel({ id: \"notes-inspector\", slot: \"sidebar\", width: \"md\" })\n@locale({ namespace: \"notes\" })\nexport class NotesPlugin {}"
+    },
+    {
+      "id": "parse",
+      "title": {
+        "en": "Validate a manifest",
+        "pt": "Validar um manifesto"
+      },
+      "lang": "typescript",
+      "code": "import { parsePluginManifest } from \"@decaf-ts/ui-decorators/plugin\";\n\nconst manifest = parsePluginManifest(packageJson);\n// { id, apiVersion: 2, capabilities: [...], dependsOn: {...} }"
+    },
+    {
+      "id": "sdk",
+      "title": {
+        "en": "Register through the SDK",
+        "pt": "Registar através do SDK"
+      },
+      "lang": "typescript",
+      "code": "import { definePlugin } from \"@decaf-ts/integrations/plugins/sdk\";\n\nexport default definePlugin({\n  id: \"notes\",\n  setup(context) {\n    context.registry.registerTheme({ kind: \"theme\", id: \"notes\", tokens: {} });\n  },\n});"
+    },
+    {
+      "id": "cli",
+      "title": {
+        "en": "Scaffold a plugin",
+        "pt": "Gerar um plugin"
+      },
+      "lang": "bash",
+      "code": "npx create-decaf-plugin @acme/decaf-notes --dir notes --description \"Notes plugin\"\n# or\ndecaf-plugin notes --dry-run"
+    }
+  ],
+  "notes": {
+    "en": "API v2 is the only supported contract (SUPPORTED_PLUGIN_API_VERSIONS = [2]). Claim list and decorator names are taken from the package source.",
+    "pt": "A API v2 é o único contrato suportado (SUPPORTED_PLUGIN_API_VERSIONS = [2]). A lista de claims e os nomes dos decorators vêm do código do pacote."
+  }
+}
