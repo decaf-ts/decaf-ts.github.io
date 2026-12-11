@@ -1,0 +1,3159 @@
+{
+ "generatedFrom": "@decaf-ts/integrations@1.6.0 (583c217)",
+ "commit": "583c217",
+ "version": "1.6.0",
+ "repo": "https://github.com/decaf-ts/integrations",
+ "entrypointCount": 81,
+ "integrationCount": 81,
+ "categories": [
+  {
+   "id": "communication",
+   "title": {
+    "en": "Communication & messaging",
+    "pt": "Comunicação e mensagens"
+   },
+   "blurb": {
+    "en": "Chat, email and inbox services that post messages and read mailboxes.",
+    "pt": "Serviços de chat, email e caixas de entrada que publicam mensagens e leem mailboxes."
+   }
+  },
+  {
+   "id": "triggers",
+   "title": {
+    "en": "Triggers & scheduling",
+    "pt": "Gatilhos e agendamento"
+   },
+   "blurb": {
+    "en": "Event sources that watch files, calendars and feeds and resolve typed events.",
+    "pt": "Fontes de eventos que vigiam ficheiros, calendários e feeds e resolvem eventos tipados."
+   }
+  },
+  {
+   "id": "secrets",
+   "title": {
+    "en": "Secrets & credentials",
+    "pt": "Secrets e credenciais"
+   },
+   "blurb": {
+    "en": "Encrypted secret stores and provider backends, plus namespaced credential resolution.",
+    "pt": "Armazenamentos de secrets cifrados e backends de fornecedores, além de resolução de credenciais por namespace."
+   }
+  },
+  {
+   "id": "blob",
+   "title": {
+    "en": "Blob storage",
+    "pt": "Armazenamento de blobs"
+   },
+   "blurb": {
+    "en": "A single put/get/list/url contract with provider-specific blob stores.",
+    "pt": "Um único contrato put/get/list/url com blob stores específicos de cada fornecedor."
+   }
+  },
+  {
+   "id": "devops",
+   "title": {
+    "en": "DevOps & source control",
+    "pt": "DevOps e controlo de versões"
+   },
+   "blurb": {
+    "en": "Repository hosting, local Git, SSH execution and one-time passwords.",
+    "pt": "Alojamento de repositórios, Git local, execução SSH e palavras-passe de uso único."
+   }
+  },
+  {
+   "id": "io",
+   "title": {
+    "en": "Data & I/O connectors",
+    "pt": "Conectores de dados e I/O"
+   },
+   "blurb": {
+    "en": "Read and write records and documents across spreadsheets, tables, wikis and trackers.",
+    "pt": "Ler e escrever registos e documentos em folhas de cálculo, tabelas, wikis e gestores de tarefas."
+   }
+  },
+  {
+   "id": "transfer",
+   "title": {
+    "en": "Calendar & file transfer",
+    "pt": "Calendário e transferência de ficheiros"
+   },
+   "blurb": {
+    "en": "Calendar services and SFTP list/download/delete over SSH-backed providers.",
+    "pt": "Serviços de calendário e SFTP para listar/transferir/apagar sobre fornecedores SSH."
+   }
+  },
+  {
+   "id": "identity",
+   "title": {
+    "en": "Identity, access & configuration",
+    "pt": "Identidade, acesso e configuração"
+   },
+   "blurb": {
+    "en": "Keycloak provisioning, Nest auth, namespace authorization and feature flags.",
+    "pt": "Provisionamento Keycloak, auth Nest, autorização por namespace e feature flags."
+   }
+  },
+  {
+   "id": "plugins",
+   "title": {
+    "en": "Plugins & dynamic loading",
+    "pt": "Plugins e carregamento dinâmico"
+   },
+   "blurb": {
+    "en": "Plugin contracts, the authoring SDK and scaffolder CLI, BI embed plugins and the dynamic loader.",
+    "pt": "Contratos de plugins, o SDK de autoria e CLI de scaffolding, plugins de embed BI e o loader dinâmico."
+   }
+  },
+  {
+   "id": "adapters",
+   "title": {
+    "en": "Data stores & adapters",
+    "pt": "Bases de dados e adaptadores"
+   },
+   "blurb": {
+    "en": "Persistence adapters and a provider-agnostic cache surface.",
+    "pt": "Adaptadores de persistência e uma superfície de cache independente do fornecedor."
+   }
+  },
+  {
+   "id": "web",
+   "title": {
+    "en": "Web, HTTP & agent interop",
+    "pt": "Web, HTTP e interoperabilidade de agentes"
+   },
+   "blurb": {
+    "en": "Web search/fetch, the shared HTTP base, A2A clients, knowledge bases, browser automation and compression.",
+    "pt": "Pesquisa/fetch web, a base HTTP partilhada, clientes A2A, bases de conhecimento, automação de browser e compressão."
+   }
+  },
+  {
+   "id": "infra",
+   "title": {
+    "en": "Infrastructure & provisioning",
+    "pt": "Infraestrutura e provisionamento"
+   },
+   "blurb": {
+    "en": "Local container orchestration and Kibana provisioning.",
+    "pt": "Orquestração local de contentores e provisionamento de Kibana."
+   }
+  },
+  {
+   "id": "runtime",
+   "title": {
+    "en": "Runtime, process & tooling",
+    "pt": "Runtime, processos e ferramentas"
+   },
+   "blurb": {
+    "en": "Timeouts, managed processes, PTYs, sandboxes, filesystem search and MCP/LSP clients.",
+    "pt": "Timeouts, processos geridos, PTYs, sandboxes, pesquisa no sistema de ficheiros e clientes MCP/LSP."
+   }
+  }
+ ],
+ "integrations": [
+  {
+   "id": "comms",
+   "category": "communication",
+   "name": "Comms (aggregate)",
+   "subpaths": [
+    "./comms"
+   ],
+   "importPath": "@decaf-ts/integrations/comms",
+   "description": {
+    "en": "Umbrella entry that re-exports every messaging and email service (Slack, Telegram, Teams, Gmail, Email, Discord, WhatsApp, Outlook) together with the shared comms environment slice.",
+    "pt": "Entrada agregada que reexporta todos os serviços de mensagens e email (Slack, Telegram, Teams, Gmail, Email, Discord, WhatsApp, Outlook) com a slice de ambiente comms partilhada."
+   },
+   "keyApis": [
+    "EmailService",
+    "SlackService",
+    "TelegramService",
+    "TeamsService",
+    "GmailService"
+   ],
+   "lang": "ts",
+   "example": "import { SmtpClient, buildEmail } from \"@decaf-ts/integrations/comms/email\";\n\nconst client = new SmtpClient({\n  host: \"smtp.example.com\",\n  port: 587,\n  username: \"noreply@example.com\",\n  password: process.env.SMTP_PASSWORD,\n});\nawait client.connect();\nconst mail = buildEmail({\n  from: \"noreply@example.com\",\n  to: [\"ops@example.com\"],\n  subject: \"Nightly report\",\n  text: \"All systems nominal.\",\n});\nawait client.send(mail.from, mail.recipients, mail.raw);\nawait client.close();",
+   "whatThisDoes": {
+    "en": "The example above shows EmailService in use from @decaf-ts/integrations/comms.",
+    "pt": "O exemplo acima demonstra EmailService em uso a partir de @decaf-ts/integrations/comms."
+   },
+   "source": "src/comms/index.ts",
+   "exampleSource": "src/comms/email/smtp.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-discord",
+   "category": "communication",
+   "name": "Discord",
+   "subpaths": [
+    "./comms/discord"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/discord",
+   "description": {
+    "en": "Discord REST service for sending messages, listing channels and adding reactions.",
+    "pt": "Serviço Discord REST para enviar mensagens, listar canais e adicionar reações."
+   },
+   "keyApis": [
+    "DiscordService",
+    "DiscordServiceConfig",
+    "DiscordMessageInput"
+   ],
+   "lang": "ts",
+   "example": "import { DiscordService } from \"@decaf-ts/integrations/comms/discord\";\n\nconst discord = new DiscordService();\nawait discord.initialize({ token: process.env.GRAPH_CREDENTIAL_DISCORD_TOKEN });\nawait discord.sendMessage({\n  channelId: process.env.DISCORD_CHANNEL_ID ?? \"\",\n  content: \"Deployment finished\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows DiscordService in use from @decaf-ts/integrations/comms/discord.",
+    "pt": "O exemplo acima demonstra DiscordService em uso a partir de @decaf-ts/integrations/comms/discord."
+   },
+   "source": "src/comms/discord/index.ts",
+   "exampleSource": "src/comms/discord/DiscordService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/discord",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/discord/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-email",
+   "category": "communication",
+   "name": "Email (SMTP & Microsoft Graph)",
+   "subpaths": [
+    "./comms/email"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/email",
+   "description": {
+    "en": "Sends mail over SMTP (nodemailer) or Microsoft Graph and reads Graph/IMAP inboxes, with a raw MIME builder and a nodemailer-backed SmtpClient.",
+    "pt": "Envia email por SMTP (nodemailer) ou Microsoft Graph e lê caixas Graph/IMAP, com um construtor de MIME em bruto e um SmtpClient suportado por nodemailer."
+   },
+   "keyApis": [
+    "EmailService",
+    "SmtpClient",
+    "buildEmail",
+    "SmtpConfig"
+   ],
+   "lang": "ts",
+   "example": "import { SmtpClient, buildEmail } from \"@decaf-ts/integrations/comms/email\";\n\nconst client = new SmtpClient({\n  host: \"smtp.example.com\",\n  port: 587,\n  username: \"noreply@example.com\",\n  password: process.env.SMTP_PASSWORD,\n});\nawait client.connect();\nconst mail = buildEmail({\n  from: \"noreply@example.com\",\n  to: [\"ops@example.com\"],\n  subject: \"Nightly report\",\n  text: \"All systems nominal.\",\n});\nawait client.send(mail.from, mail.recipients, mail.raw);\nawait client.close();",
+   "whatThisDoes": {
+    "en": "The example above shows EmailService in use from @decaf-ts/integrations/comms/email.",
+    "pt": "O exemplo acima demonstra EmailService em uso a partir de @decaf-ts/integrations/comms/email."
+   },
+   "source": "src/comms/email/index.ts",
+   "exampleSource": "src/comms/email/smtp.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/email",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/email/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-gmail",
+   "category": "communication",
+   "name": "Gmail",
+   "subpaths": [
+    "./comms/gmail"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/gmail",
+   "description": {
+    "en": "Gmail REST v1 client for sending and listing/getting messages and labels.",
+    "pt": "Cliente Gmail REST v1 para enviar e listar/obter mensagens e etiquetas."
+   },
+   "keyApis": [
+    "GmailService",
+    "GmailServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { GmailService } from \"@decaf-ts/integrations/comms/gmail\";\n\nconst gmail = new GmailService();\nawait gmail.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GMAIL_TOKEN,\n});\nawait gmail.send({\n  from: \"bot@example.com\",\n  to: \"ops@example.com\",\n  subject: \"Deploy\",\n  text: \"Release 1.2.0 is live\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GmailService in use from @decaf-ts/integrations/comms/gmail.",
+    "pt": "O exemplo acima demonstra GmailService em uso a partir de @decaf-ts/integrations/comms/gmail."
+   },
+   "source": "src/comms/gmail/index.ts",
+   "exampleSource": "src/comms/gmail/GmailService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/gmail",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/gmail/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-imap",
+   "category": "communication",
+   "name": "IMAP mailboxes",
+   "subpaths": [
+    "./comms/imap"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/imap",
+   "description": {
+    "en": "Reads mailboxes over IMAP: query messages, fetch parsed MIME bodies and expose a typed ImapService.",
+    "pt": "Lê caixas de correio por IMAP: consulta mensagens, obtém corpos MIME analisados e expõe um ImapService tipado."
+   },
+   "keyApis": [
+    "ImapService",
+    "ImapQuery",
+    "ImapMessage",
+    "parseMimeBody"
+   ],
+   "lang": "ts",
+   "example": "import { ImapService } from \"@decaf-ts/integrations/comms/imap\";",
+   "whatThisDoes": {
+    "en": "Imports ImapService from @decaf-ts/integrations/comms/imap; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa ImapService a partir de @decaf-ts/integrations/comms/imap; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/comms/imap/index.ts",
+   "exampleSource": "src/comms/imap/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/imap",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/imap/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "comms-teams",
+   "category": "communication",
+   "name": "Microsoft Teams",
+   "subpaths": [
+    "./comms/teams"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/teams",
+   "description": {
+    "en": "Posts to Teams incoming webhooks and sends Microsoft Graph channel messages.",
+    "pt": "Publica em webhooks de entrada do Teams e envia mensagens de canal via Microsoft Graph."
+   },
+   "keyApis": [
+    "TeamsService",
+    "TeamsServiceConfig",
+    "TeamsWebhookMessage"
+   ],
+   "lang": "ts",
+   "example": "import { TeamsService } from \"@decaf-ts/integrations/comms/teams\";\n\nconst teams = new TeamsService();\nawait teams.initialize({\n  webhookUrl: process.env.GRAPH_CREDENTIAL_TEAMS_WEBHOOK_URL,\n  token: process.env.GRAPH_CREDENTIAL_TEAMS_TOKEN,\n});\nawait teams.sendWebhook({ title: \"Deploy\", text: \"Release 1.2.0 is live\" });",
+   "whatThisDoes": {
+    "en": "The example above shows TeamsService in use from @decaf-ts/integrations/comms/teams.",
+    "pt": "O exemplo acima demonstra TeamsService em uso a partir de @decaf-ts/integrations/comms/teams."
+   },
+   "source": "src/comms/teams/index.ts",
+   "exampleSource": "src/comms/teams/TeamsService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/teams",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/teams/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-outlook",
+   "category": "communication",
+   "name": "Outlook",
+   "subpaths": [
+    "./comms/outlook"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/outlook",
+   "description": {
+    "en": "Microsoft Outlook mail service for sending mail and listing messages and calendar events.",
+    "pt": "Serviço de email Microsoft Outlook para enviar correio e listar mensagens e eventos de calendário."
+   },
+   "keyApis": [
+    "MicrosoftOutlookService",
+    "OutlookServiceConfig",
+    "OutlookMailInput"
+   ],
+   "lang": "ts",
+   "example": "import { MicrosoftOutlookService } from \"@decaf-ts/integrations/comms/outlook\";\n\nconst outlook = new MicrosoftOutlookService();\nawait outlook.initialize({\n  token: process.env.GRAPH_CREDENTIAL_MICROSOFT_OUTLOOK_TOKEN,\n});\nawait outlook.sendMail({\n  to: \"team@example.com\",\n  subject: \"Deployment finished\",\n  body: \"Release 1.2.0 is live\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows MicrosoftOutlookService in use from @decaf-ts/integrations/comms/outlook.",
+    "pt": "O exemplo acima demonstra MicrosoftOutlookService em uso a partir de @decaf-ts/integrations/comms/outlook."
+   },
+   "source": "src/comms/outlook/index.ts",
+   "exampleSource": "src/comms/outlook/MicrosoftOutlookService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/outlook",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/outlook/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-slack",
+   "category": "communication",
+   "name": "Slack",
+   "subpaths": [
+    "./comms/slack"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/slack",
+   "description": {
+    "en": "Slack Web API service for posting messages, listing conversations and reading users.",
+    "pt": "Serviço Slack Web API para publicar mensagens, listar conversas e ler utilizadores."
+   },
+   "keyApis": [
+    "SlackService",
+    "SlackServiceConfig",
+    "SlackPostMessageInput"
+   ],
+   "lang": "ts",
+   "example": "import { SlackService } from \"@decaf-ts/integrations/comms/slack\";\n\nconst slack = new SlackService();\nawait slack.initialize({\n  token: process.env.GRAPH_CREDENTIAL_SLACK_TOKEN,\n});\nawait slack.postMessage({\n  channel: \"#general\",\n  text: \"Deployment finished\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows SlackService in use from @decaf-ts/integrations/comms/slack.",
+    "pt": "O exemplo acima demonstra SlackService em uso a partir de @decaf-ts/integrations/comms/slack."
+   },
+   "source": "src/comms/slack/index.ts",
+   "exampleSource": "src/comms/slack/SlackService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/slack",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/slack/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-telegram",
+   "category": "communication",
+   "name": "Telegram",
+   "subpaths": [
+    "./comms/telegram"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/telegram",
+   "description": {
+    "en": "Telegram Bot API service for messaging, updates and chat actions.",
+    "pt": "Serviço Telegram Bot API para mensagens, updates e ações de chat."
+   },
+   "keyApis": [
+    "TelegramService",
+    "TelegramServiceConfig",
+    "TelegramSendMessageInput"
+   ],
+   "lang": "ts",
+   "example": "import { TelegramService } from \"@decaf-ts/integrations/comms/telegram\";\n\nconst telegram = new TelegramService();\nawait telegram.initialize({\n  token: process.env.GRAPH_CREDENTIAL_TELEGRAM_TOKEN,\n});\nawait telegram.sendMessage({\n  chatId: \"@mychannel\",\n  text: \"Release 1.2.0 is live\",\n  parseMode: \"HTML\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows TelegramService in use from @decaf-ts/integrations/comms/telegram.",
+    "pt": "O exemplo acima demonstra TelegramService em uso a partir de @decaf-ts/integrations/comms/telegram."
+   },
+   "source": "src/comms/telegram/index.ts",
+   "exampleSource": "src/comms/telegram/TelegramService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/telegram",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/telegram/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "comms-whatsapp",
+   "category": "communication",
+   "name": "WhatsApp",
+   "subpaths": [
+    "./comms/whatsapp"
+   ],
+   "importPath": "@decaf-ts/integrations/comms/whatsapp",
+   "description": {
+    "en": "WhatsApp Cloud API service for text, template and media messages and read receipts.",
+    "pt": "Serviço WhatsApp Cloud API para mensagens de texto, modelos e media, e recibos de leitura."
+   },
+   "keyApis": [
+    "WhatsAppService",
+    "WhatsAppServiceConfig",
+    "WhatsAppTextInput"
+   ],
+   "lang": "ts",
+   "example": "import { WhatsAppService } from \"@decaf-ts/integrations/comms/whatsapp\";\n\nconst whatsapp = new WhatsAppService();\nawait whatsapp.initialize({\n  token: process.env.GRAPH_CREDENTIAL_WHATSAPP_TOKEN,\n  phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,\n});\nawait whatsapp.sendText({ to: \"15551234567\", text: \"Hello\" });",
+   "whatThisDoes": {
+    "en": "The example above shows WhatsAppService in use from @decaf-ts/integrations/comms/whatsapp.",
+    "pt": "O exemplo acima demonstra WhatsAppService em uso a partir de @decaf-ts/integrations/comms/whatsapp."
+   },
+   "source": "src/comms/whatsapp/index.ts",
+   "exampleSource": "src/comms/whatsapp/WhatsAppService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/comms/whatsapp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/comms/whatsapp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "triggers-file",
+   "category": "triggers",
+   "name": "File watch",
+   "subpaths": [
+    "./triggers/file"
+   ],
+   "importPath": "@decaf-ts/integrations/triggers/file",
+   "description": {
+    "en": "Watches files and directories and resolves a typed event when they change, are created or deleted.",
+    "pt": "Vigia ficheiros e diretórios e resolve um evento tipado quando mudam, são criados ou apagados."
+   },
+   "keyApis": [
+    "FileWatchService",
+    "FileWatchEvent",
+    "FileWatchWaitOptions"
+   ],
+   "lang": "ts",
+   "example": "import { FileWatchService } from \"@decaf-ts/integrations/triggers/file\";",
+   "whatThisDoes": {
+    "en": "Imports FileWatchService from @decaf-ts/integrations/triggers/file; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa FileWatchService a partir de @decaf-ts/integrations/triggers/file; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/triggers/file/index.ts",
+   "exampleSource": "src/triggers/file/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/triggers/file",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/triggers/file/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "triggers-ical",
+   "category": "triggers",
+   "name": "iCalendar",
+   "subpaths": [
+    "./triggers/ical"
+   ],
+   "importPath": "@decaf-ts/integrations/triggers/ical",
+   "description": {
+    "en": "Parses iCalendar (.ics) feeds into typed events and calendars.",
+    "pt": "Analisa feeds iCalendar (.ics) em eventos e calendários tipados."
+   },
+   "keyApis": [
+    "ICalService",
+    "ICalEvent",
+    "ICalCalendar"
+   ],
+   "lang": "ts",
+   "example": "import { ICalService } from \"@decaf-ts/integrations/triggers/ical\";",
+   "whatThisDoes": {
+    "en": "Imports ICalService from @decaf-ts/integrations/triggers/ical; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa ICalService a partir de @decaf-ts/integrations/triggers/ical; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/triggers/ical/index.ts",
+   "exampleSource": "src/triggers/ical/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/triggers/ical",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/triggers/ical/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "triggers-rss",
+   "category": "triggers",
+   "name": "RSS / Atom",
+   "subpaths": [
+    "./triggers/rss"
+   ],
+   "importPath": "@decaf-ts/integrations/triggers/rss",
+   "description": {
+    "en": "Parses and fetches RSS/Atom feeds into a typed Feed model.",
+    "pt": "Analisa e obtém feeds RSS/Atom num modelo Feed tipado."
+   },
+   "keyApis": [
+    "RssService",
+    "Feed",
+    "FeedItem",
+    "parseXml"
+   ],
+   "lang": "ts",
+   "example": "import { RssService } from \"@decaf-ts/integrations/triggers/rss\";",
+   "whatThisDoes": {
+    "en": "Imports RssService from @decaf-ts/integrations/triggers/rss; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa RssService a partir de @decaf-ts/integrations/triggers/rss; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/triggers/rss/index.ts",
+   "exampleSource": "src/triggers/rss/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/triggers/rss",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/triggers/rss/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "triggers",
+   "category": "triggers",
+   "name": "Triggers (aggregate)",
+   "subpaths": [
+    "./triggers"
+   ],
+   "importPath": "@decaf-ts/integrations/triggers",
+   "description": {
+    "en": "Umbrella entry that re-exports the file-watch, iCalendar and RSS trigger services.",
+    "pt": "Entrada agregada que reexporta os serviços de gatilho de vigia de ficheiros, iCalendar e RSS."
+   },
+   "keyApis": [
+    "FileWatchService",
+    "ICalService",
+    "RssService"
+   ],
+   "lang": "ts",
+   "example": "import { FileWatchService } from \"@decaf-ts/integrations/triggers\";",
+   "whatThisDoes": {
+    "en": "Imports FileWatchService from @decaf-ts/integrations/triggers; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa FileWatchService a partir de @decaf-ts/integrations/triggers; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/triggers/index.ts",
+   "exampleSource": "src/triggers/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/triggers",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/triggers/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-onepassword",
+   "category": "secrets",
+   "name": "1Password",
+   "subpaths": [
+    "./secrets/onepassword",
+    "./secrets/oneppassword"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/onepassword",
+   "description": {
+    "en": "1Password-backed secret service, exported under both the ./secrets/onepassword and ./secrets/oneppassword subpaths.",
+    "pt": "Serviço de secrets suportado pelo 1Password, exportado nos subpaths ./secrets/onepassword e ./secrets/oneppassword."
+   },
+   "keyApis": [
+    "OnePasswordSecretService",
+    "OnePasswordSecretServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { OnePasswordSecretService } from \"@decaf-ts/integrations/secrets/onepassword\";",
+   "whatThisDoes": {
+    "en": "Imports OnePasswordSecretService from @decaf-ts/integrations/secrets/onepassword; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa OnePasswordSecretService a partir de @decaf-ts/integrations/secrets/onepassword; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/onepassword/index.ts",
+   "exampleSource": "src/secrets/onepassword/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/onepassword",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/onepassword/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-aws",
+   "category": "secrets",
+   "name": "AWS Secrets Manager",
+   "subpaths": [
+    "./secrets/aws"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/aws",
+   "description": {
+    "en": "AWS Secrets Manager-backed secret service with environment-resolved credentials.",
+    "pt": "Serviço de secrets suportado pelo AWS Secrets Manager com credenciais resolvidas do ambiente."
+   },
+   "keyApis": [
+    "AwsSecretService",
+    "AwsSecretServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { AwsSecretService } from \"@decaf-ts/integrations/secrets/aws\";",
+   "whatThisDoes": {
+    "en": "Imports AwsSecretService from @decaf-ts/integrations/secrets/aws; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa AwsSecretService a partir de @decaf-ts/integrations/secrets/aws; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/aws/index.ts",
+   "exampleSource": "src/secrets/aws/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/aws",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/aws/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-azure",
+   "category": "secrets",
+   "name": "Azure Key Vault",
+   "subpaths": [
+    "./secrets/azure"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/azure",
+   "description": {
+    "en": "Azure Key Vault-backed secret service.",
+    "pt": "Serviço de secrets suportado pelo Azure Key Vault."
+   },
+   "keyApis": [
+    "AzureKeyVaultSecretService",
+    "AzureKeyVaultSecretServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { AzureKeyVaultSecretService } from \"@decaf-ts/integrations/secrets/azure\";",
+   "whatThisDoes": {
+    "en": "Imports AzureKeyVaultSecretService from @decaf-ts/integrations/secrets/azure; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa AzureKeyVaultSecretService a partir de @decaf-ts/integrations/secrets/azure; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/azure/index.ts",
+   "exampleSource": "src/secrets/azure/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/azure",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/azure/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-credentials",
+   "category": "secrets",
+   "name": "Credentials",
+   "subpaths": [
+    "./secrets/credentials"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Resolves namespaced credential references (encrypted secrets) against the credential store and secret providers.",
+    "pt": "Resolve referências de credenciais por namespace (secrets cifrados) contra o armazenamento de credenciais e os fornecedores de secrets."
+   },
+   "keyApis": [
+    "ResolveCredentialOptions",
+    "isCredentialReference",
+    "CredentialReferenceStore"
+   ],
+   "lang": "ts",
+   "example": "import { ResolveCredentialOptions } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports ResolveCredentialOptions from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa ResolveCredentialOptions a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/credentials/index.ts",
+   "exampleSource": "src/secrets/credentials/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/credentials",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/credentials/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-gcp",
+   "category": "secrets",
+   "name": "Google Secret Manager",
+   "subpaths": [
+    "./secrets/gcp"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/gcp",
+   "description": {
+    "en": "Google Secret Manager-backed secret service.",
+    "pt": "Serviço de secrets suportado pelo Google Secret Manager."
+   },
+   "keyApis": [
+    "GcpSecretManagerService",
+    "GcpSecretManagerServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { GcpSecretManagerService } from \"@decaf-ts/integrations/secrets/gcp\";",
+   "whatThisDoes": {
+    "en": "Imports GcpSecretManagerService from @decaf-ts/integrations/secrets/gcp; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa GcpSecretManagerService a partir de @decaf-ts/integrations/secrets/gcp; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/gcp/index.ts",
+   "exampleSource": "src/secrets/gcp/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/gcp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/gcp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-vault",
+   "category": "secrets",
+   "name": "HashiCorp Vault",
+   "subpaths": [
+    "./secrets/vault"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/vault",
+   "description": {
+    "en": "HashiCorp Vault KV v2 secret service and its client.",
+    "pt": "Serviço de secrets HashiCorp Vault KV v2 e o seu cliente."
+   },
+   "keyApis": [
+    "VaultSecretService",
+    "VaultKvV2Client",
+    "VaultSecretServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { VaultKvV2Client } from \"@decaf-ts/integrations/secrets/vault\";",
+   "whatThisDoes": {
+    "en": "Imports VaultSecretService from @decaf-ts/integrations/secrets/vault; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa VaultSecretService a partir de @decaf-ts/integrations/secrets/vault; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/vault/index.ts",
+   "exampleSource": "src/secrets/vault/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/vault",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/vault/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets-kubernetes",
+   "category": "secrets",
+   "name": "Kubernetes Secrets",
+   "subpaths": [
+    "./secrets/kubernetes"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets/kubernetes",
+   "description": {
+    "en": "Native Kubernetes Secrets-backed service (requires the optional @kubernetes/client-node peer).",
+    "pt": "Serviço suportado por Secrets nativos do Kubernetes (requer o peer opcional @kubernetes/client-node)."
+   },
+   "keyApis": [
+    "KubernetesSecretService",
+    "KubernetesSecretServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { KubernetesSecretService } from \"@decaf-ts/integrations/secrets/kubernetes\";",
+   "whatThisDoes": {
+    "en": "Imports KubernetesSecretService from @decaf-ts/integrations/secrets/kubernetes; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa KubernetesSecretService a partir de @decaf-ts/integrations/secrets/kubernetes; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/secrets/kubernetes/index.ts",
+   "exampleSource": "src/secrets/kubernetes/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets/kubernetes",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/kubernetes/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "secrets",
+   "category": "secrets",
+   "name": "Secrets (aggregate)",
+   "subpaths": [
+    "./secrets"
+   ],
+   "importPath": "@decaf-ts/integrations/secrets",
+   "description": {
+    "en": "Secret-management core abstractions plus every provider (AWS, Azure, GCP, 1Password, Vault, Kubernetes, model-backed and filesystem).",
+    "pt": "Abstrações centrais de gestão de secrets e todos os fornecedores (AWS, Azure, GCP, 1Password, Vault, Kubernetes, model-backed e sistema de ficheiros)."
+   },
+   "keyApis": [
+    "ModelSecretService",
+    "SecretProvider",
+    "SecretServiceConfig",
+    "FsSecretService"
+   ],
+   "lang": "ts",
+   "example": "import { ModelSecretService } from \"@decaf-ts/integrations/secrets\";\n\nconst modelSecrets = await new ModelSecretService().boot({\n  keySecret: \"model-master-key\",\n});\nawait modelSecrets.store(\"my-secret\", { value: \"s3cr3t\" });\nconst payload = await modelSecrets.retrieve<{ value: string }>(\"my-secret\");",
+   "whatThisDoes": {
+    "en": "The example above shows ModelSecretService in use from @decaf-ts/integrations/secrets.",
+    "pt": "O exemplo acima demonstra ModelSecretService em uso a partir de @decaf-ts/integrations/secrets."
+   },
+   "source": "src/secrets/index.ts",
+   "exampleSource": "src/secrets/model/ModelSecretService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/secrets",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/secrets/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "blob-azure",
+   "category": "blob",
+   "name": "Azure Blob Storage",
+   "subpaths": [
+    "./blob/azure"
+   ],
+   "importPath": "@decaf-ts/integrations/blob/azure",
+   "description": {
+    "en": "Azure Blob Storage blob store service.",
+    "pt": "Serviço de blob store do Azure Blob Storage."
+   },
+   "keyApis": [
+    "AzureBlobStoreService",
+    "AzureBlobEnvironmentConfig"
+   ],
+   "lang": "ts",
+   "example": "import { AzureBlobStoreService } from \"@decaf-ts/integrations/blob/azure\";",
+   "whatThisDoes": {
+    "en": "Imports AzureBlobStoreService from @decaf-ts/integrations/blob/azure; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa AzureBlobStoreService a partir de @decaf-ts/integrations/blob/azure; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/azure/index.ts",
+   "exampleSource": "src/blob/azure/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob/azure",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/azure/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "blob",
+   "category": "blob",
+   "name": "Blob (aggregate)",
+   "subpaths": [
+    "./blob"
+   ],
+   "importPath": "@decaf-ts/integrations/blob",
+   "description": {
+    "en": "Core blob-store abstractions (put/get/list/url) with provider implementations shipped in their own subpaths so optional SDKs stay lazy.",
+    "pt": "Abstrações centrais de blob store (put/get/list/url) com implementações de fornecedores nos seus próprios subpaths para manter SDKs opcionais preguiçosos."
+   },
+   "keyApis": [
+    "BlobProvider",
+    "BlobStoreServiceConfig",
+    "BlobEntry"
+   ],
+   "lang": "ts",
+   "example": "import { BlobProvider } from \"@decaf-ts/integrations/blob\";",
+   "whatThisDoes": {
+    "en": "Imports BlobProvider from @decaf-ts/integrations/blob; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa BlobProvider a partir de @decaf-ts/integrations/blob; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/index.ts",
+   "exampleSource": "src/blob/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "blob-gcp",
+   "category": "blob",
+   "name": "Google Cloud Storage",
+   "subpaths": [
+    "./blob/gcp"
+   ],
+   "importPath": "@decaf-ts/integrations/blob/gcp",
+   "description": {
+    "en": "Google Cloud Storage blob store service.",
+    "pt": "Serviço de blob store do Google Cloud Storage."
+   },
+   "keyApis": [
+    "GcsBlobStoreService",
+    "GcsBlobEnvironmentConfig"
+   ],
+   "lang": "ts",
+   "example": "import { GcsBlobStoreService } from \"@decaf-ts/integrations/blob/gcp\";",
+   "whatThisDoes": {
+    "en": "Imports GcsBlobStoreService from @decaf-ts/integrations/blob/gcp; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa GcsBlobStoreService a partir de @decaf-ts/integrations/blob/gcp; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/gcp/index.ts",
+   "exampleSource": "src/blob/gcp/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob/gcp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/gcp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "blob-memory",
+   "category": "blob",
+   "name": "In-memory",
+   "subpaths": [
+    "./blob/memory"
+   ],
+   "importPath": "@decaf-ts/integrations/blob/memory",
+   "description": {
+    "en": "In-memory blob store service for tests and ephemeral use.",
+    "pt": "Serviço de blob store em memória para testes e uso efémero."
+   },
+   "keyApis": [
+    "MemoryBlobStoreService",
+    "MemoryBlobEnvironmentConfig"
+   ],
+   "lang": "ts",
+   "example": "import { MemoryBlobStoreService } from \"@decaf-ts/integrations/blob/memory\";",
+   "whatThisDoes": {
+    "en": "Imports MemoryBlobStoreService from @decaf-ts/integrations/blob/memory; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa MemoryBlobStoreService a partir de @decaf-ts/integrations/blob/memory; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/memory/index.ts",
+   "exampleSource": "src/blob/memory/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob/memory",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/memory/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "blob-local",
+   "category": "blob",
+   "name": "Local filesystem",
+   "subpaths": [
+    "./blob/local"
+   ],
+   "importPath": "@decaf-ts/integrations/blob/local",
+   "description": {
+    "en": "Local filesystem blob store service.",
+    "pt": "Serviço de blob store no sistema de ficheiros local."
+   },
+   "keyApis": [
+    "LocalBlobStoreService",
+    "LocalBlobEnvironmentConfig"
+   ],
+   "lang": "ts",
+   "example": "import { LocalBlobStoreService } from \"@decaf-ts/integrations/blob/local\";",
+   "whatThisDoes": {
+    "en": "Imports LocalBlobStoreService from @decaf-ts/integrations/blob/local; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa LocalBlobStoreService a partir de @decaf-ts/integrations/blob/local; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/local/index.ts",
+   "exampleSource": "src/blob/local/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob/local",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/local/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "blob-s3",
+   "category": "blob",
+   "name": "S3-compatible (AWS S3, MinIO, R2)",
+   "subpaths": [
+    "./blob/s3"
+   ],
+   "importPath": "@decaf-ts/integrations/blob/s3",
+   "description": {
+    "en": "S3-compatible blob store services for AWS S3, MinIO and Cloudflare R2.",
+    "pt": "Serviços de blob store compatíveis com S3 para AWS S3, MinIO e Cloudflare R2."
+   },
+   "keyApis": [
+    "S3BlobStoreService",
+    "S3CompatibleBlobStoreService",
+    "MinioBlobStoreService",
+    "R2BlobStoreService"
+   ],
+   "lang": "ts",
+   "example": "import { S3CompatibleBlobStoreService } from \"@decaf-ts/integrations/blob/s3\";",
+   "whatThisDoes": {
+    "en": "Imports S3BlobStoreService from @decaf-ts/integrations/blob/s3; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa S3BlobStoreService a partir de @decaf-ts/integrations/blob/s3; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/blob/s3/index.ts",
+   "exampleSource": "src/blob/s3/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/blob/s3",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/blob/s3/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "devops",
+   "category": "devops",
+   "name": "DevOps (aggregate)",
+   "subpaths": [
+    "./devops"
+   ],
+   "importPath": "@decaf-ts/integrations/devops",
+   "description": {
+    "en": "Umbrella entry re-exporting the GitHub, GitLab, TOTP, SSH and local Git services with the shared devops environment slice.",
+    "pt": "Entrada agregada que reexporta os serviços GitHub, GitLab, TOTP, SSH e Git local com a slice de ambiente devops partilhada."
+   },
+   "keyApis": [
+    "GithubService",
+    "GitlabService",
+    "TotpService",
+    "SshService",
+    "GitService"
+   ],
+   "lang": "ts",
+   "example": "import { GithubService } from \"@decaf-ts/integrations/devops/github\";\n\nconst github = new GithubService();\nawait github.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GITHUB_TOKEN,\n  owner: \"example-org\",\n  repo: \"example-repo\",\n});\nconst issue = await github.createIssue({\n  title: \"Bug report\",\n  body: \"Something is broken\",\n  labels: [\"bug\"],\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GithubService in use from @decaf-ts/integrations/devops.",
+    "pt": "O exemplo acima demonstra GithubService em uso a partir de @decaf-ts/integrations/devops."
+   },
+   "source": "src/devops/index.ts",
+   "exampleSource": "src/devops/github/GithubService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "devops-github",
+   "category": "devops",
+   "name": "GitHub",
+   "subpaths": [
+    "./devops/github"
+   ],
+   "importPath": "@decaf-ts/integrations/devops/github",
+   "description": {
+    "en": "GitHub REST v3 service for repositories, issues, comments and pull requests.",
+    "pt": "Serviço GitHub REST v3 para repositórios, issues, comentários e pull requests."
+   },
+   "keyApis": [
+    "GithubService",
+    "GithubServiceConfig",
+    "GithubIssueInput"
+   ],
+   "lang": "ts",
+   "example": "import { GithubService } from \"@decaf-ts/integrations/devops/github\";\n\nconst github = new GithubService();\nawait github.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GITHUB_TOKEN,\n  owner: \"example-org\",\n  repo: \"example-repo\",\n});\nconst issue = await github.createIssue({\n  title: \"Bug report\",\n  body: \"Something is broken\",\n  labels: [\"bug\"],\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GithubService in use from @decaf-ts/integrations/devops/github.",
+    "pt": "O exemplo acima demonstra GithubService em uso a partir de @decaf-ts/integrations/devops/github."
+   },
+   "source": "src/devops/github/index.ts",
+   "exampleSource": "src/devops/github/GithubService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops/github",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/github/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "devops-gitlab",
+   "category": "devops",
+   "name": "GitLab",
+   "subpaths": [
+    "./devops/gitlab"
+   ],
+   "importPath": "@decaf-ts/integrations/devops/gitlab",
+   "description": {
+    "en": "GitLab REST v4 service for projects, issues, comments and merge requests.",
+    "pt": "Serviço GitLab REST v4 para projetos, issues, comentários e merge requests."
+   },
+   "keyApis": [
+    "GitlabService",
+    "GitlabServiceConfig",
+    "GitlabIssueInput"
+   ],
+   "lang": "ts",
+   "example": "import { GitlabService } from \"@decaf-ts/integrations/devops/gitlab\";\n\nconst gitlab = new GitlabService();\nawait gitlab.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GITLAB_TOKEN,\n  projectId: \"example-org%2Fexample-repo\",\n});\nconst issue = await gitlab.createIssue({\n  title: \"Bug report\",\n  description: \"Something is broken\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GitlabService in use from @decaf-ts/integrations/devops/gitlab.",
+    "pt": "O exemplo acima demonstra GitlabService em uso a partir de @decaf-ts/integrations/devops/gitlab."
+   },
+   "source": "src/devops/gitlab/index.ts",
+   "exampleSource": "src/devops/gitlab/GitlabService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops/gitlab",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/gitlab/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "devops-git",
+   "category": "devops",
+   "name": "Local Git",
+   "subpaths": [
+    "./devops/git"
+   ],
+   "importPath": "@decaf-ts/integrations/devops/git",
+   "description": {
+    "en": "Runs local Git operations (add, commit, pull, push, status) through a typed service.",
+    "pt": "Executa operações Git locais (add, commit, pull, push, status) através de um serviço tipado."
+   },
+   "keyApis": [
+    "GitService",
+    "GitServiceConfig",
+    "GitStatus"
+   ],
+   "lang": "ts",
+   "example": "const git = new GitService({ cwd: \"/workspace/repo\" });\nawait git.add([\".\"]);\nawait git.commit(\"chore: update\");\nawait git.push({ setUpstream: true });",
+   "whatThisDoes": {
+    "en": "The example above shows GitService in use from @decaf-ts/integrations/devops/git.",
+    "pt": "O exemplo acima demonstra GitService em uso a partir de @decaf-ts/integrations/devops/git."
+   },
+   "source": "src/devops/git/index.ts",
+   "exampleSource": "src/devops/git/GitService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops/git",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/git/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "devops-ssh",
+   "category": "devops",
+   "name": "SSH",
+   "subpaths": [
+    "./devops/ssh"
+   ],
+   "importPath": "@decaf-ts/integrations/devops/ssh",
+   "description": {
+    "en": "Executes commands over SSH with bounded output and typed results.",
+    "pt": "Executa comandos por SSH com saída limitada e resultados tipados."
+   },
+   "keyApis": [
+    "SshService",
+    "SshServiceConfig",
+    "SshExecResult"
+   ],
+   "lang": "ts",
+   "example": "const ssh = new SshService({ host, username, privateKey });\nconst { stdout, code } = await ssh.execute(\"uname -a\");",
+   "whatThisDoes": {
+    "en": "The example above shows SshService in use from @decaf-ts/integrations/devops/ssh.",
+    "pt": "O exemplo acima demonstra SshService em uso a partir de @decaf-ts/integrations/devops/ssh."
+   },
+   "source": "src/devops/ssh/index.ts",
+   "exampleSource": "src/devops/ssh/SshService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops/ssh",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/ssh/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "devops-totp",
+   "category": "devops",
+   "name": "TOTP",
+   "subpaths": [
+    "./devops/totp"
+   ],
+   "importPath": "@decaf-ts/integrations/devops/totp",
+   "description": {
+    "en": "Generates and verifies TOTP/HOTP one-time passwords and otpauth URIs.",
+    "pt": "Gera e verifica palavras-passe de uso único TOTP/HOTP e URIs otpauth."
+   },
+   "keyApis": [
+    "TotpService",
+    "hotp",
+    "generateBase32Secret",
+    "TotpConfig"
+   ],
+   "lang": "ts",
+   "example": "const totp = new TotpService({ secret: \"JBSWY3DPEHPK3PXP\" });\nconst token = totp.generate();\ntotp.verify(token); // true within the current window",
+   "whatThisDoes": {
+    "en": "The example above shows TotpService in use from @decaf-ts/integrations/devops/totp.",
+    "pt": "O exemplo acima demonstra TotpService em uso a partir de @decaf-ts/integrations/devops/totp."
+   },
+   "source": "src/devops/totp/index.ts",
+   "exampleSource": "src/devops/totp/TotpService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/devops/totp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/devops/totp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-airtable",
+   "category": "io",
+   "name": "Airtable",
+   "subpaths": [
+    "./io/airtable"
+   ],
+   "importPath": "@decaf-ts/integrations/io/airtable",
+   "description": {
+    "en": "Airtable Web API service for record create/read/update/delete.",
+    "pt": "Serviço Airtable Web API para criar/ler/atualizar/apagar registos."
+   },
+   "keyApis": [
+    "AirtableService",
+    "AirtableRecord",
+    "AirtableServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { AirtableService } from \"@decaf-ts/integrations/io/airtable\";\n\nconst airtable = new AirtableService();\nawait airtable.initialize({\n  token: process.env.GRAPH_CREDENTIAL_AIRTABLE_TOKEN,\n  baseId: \"appExampleBase\",\n});\nconst created = await airtable.createRecord({\n  table: \"Tasks\",\n  fields: { Name: \"Ship release\", Status: \"Todo\" },\n});",
+   "whatThisDoes": {
+    "en": "The example above shows AirtableService in use from @decaf-ts/integrations/io/airtable.",
+    "pt": "O exemplo acima demonstra AirtableService em uso a partir de @decaf-ts/integrations/io/airtable."
+   },
+   "source": "src/io/airtable/index.ts",
+   "exampleSource": "src/io/airtable/AirtableService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/airtable",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/airtable/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-confluence",
+   "category": "io",
+   "name": "Confluence",
+   "subpaths": [
+    "./io/confluence"
+   ],
+   "importPath": "@decaf-ts/integrations/io/confluence",
+   "description": {
+    "en": "Confluence service for searching, reading, creating and updating pages.",
+    "pt": "Serviço Confluence para pesquisar, ler, criar e atualizar páginas."
+   },
+   "keyApis": [
+    "ConfluenceService",
+    "ConfluencePageInput",
+    "ConfluenceSearchInput"
+   ],
+   "lang": "ts",
+   "example": "import { ConfluenceService } from \"@decaf-ts/integrations/io/confluence\";\n\nconst confluence = new ConfluenceService();\nawait confluence.initialize({\n  baseUrl: \"https://example.atlassian.net/wiki\",\n  username: process.env.CONFLUENCE_USERNAME,\n  token: process.env.GRAPH_CREDENTIAL_CONFLUENCE_TOKEN,\n});\nconst page = await confluence.getPage(\"123456\");",
+   "whatThisDoes": {
+    "en": "The example above shows ConfluenceService in use from @decaf-ts/integrations/io/confluence.",
+    "pt": "O exemplo acima demonstra ConfluenceService em uso a partir de @decaf-ts/integrations/io/confluence."
+   },
+   "source": "src/io/confluence/index.ts",
+   "exampleSource": "src/io/confluence/ConfluenceService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/confluence",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/confluence/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-google-docs",
+   "category": "io",
+   "name": "Google Docs",
+   "subpaths": [
+    "./io/google-docs"
+   ],
+   "importPath": "@decaf-ts/integrations/io/google-docs",
+   "description": {
+    "en": "Google Docs service for appending and replacing document text.",
+    "pt": "Serviço Google Docs para acrescentar e substituir texto de documentos."
+   },
+   "keyApis": [
+    "GoogleDocsService",
+    "GoogleDocsReplaceInput"
+   ],
+   "lang": "ts",
+   "example": "import { GoogleDocsService } from \"@decaf-ts/integrations/io/google-docs\";\n\nconst docs = new GoogleDocsService();\nawait docs.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GOOGLE_DOCS_TOKEN,\n});\nawait docs.appendText(process.env.GOOGLE_DOC_ID ?? \"\", \"New paragraph\");",
+   "whatThisDoes": {
+    "en": "The example above shows GoogleDocsService in use from @decaf-ts/integrations/io/google-docs.",
+    "pt": "O exemplo acima demonstra GoogleDocsService em uso a partir de @decaf-ts/integrations/io/google-docs."
+   },
+   "source": "src/io/google-docs/index.ts",
+   "exampleSource": "src/io/google-docs/GoogleDocsService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/google-docs",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/google-docs/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-google-sheets",
+   "category": "io",
+   "name": "Google Sheets",
+   "subpaths": [
+    "./io/google-sheets"
+   ],
+   "importPath": "@decaf-ts/integrations/io/google-sheets",
+   "description": {
+    "en": "Google Sheets REST v4 service for reading, writing, appending and clearing values and creating spreadsheets.",
+    "pt": "Serviço Google Sheets REST v4 para ler, escrever, acrescentar e limpar valores e criar folhas de cálculo."
+   },
+   "keyApis": [
+    "GoogleSheetsService",
+    "GoogleSheetsWriteInput",
+    "GoogleSheetsValuesResult"
+   ],
+   "lang": "ts",
+   "example": "import { GoogleSheetsService } from \"@decaf-ts/integrations/io/google-sheets\";\n\nconst sheets = new GoogleSheetsService();\nawait sheets.initialize({\n  token: process.env.GRAPH_CREDENTIAL_GOOGLE_SHEETS_TOKEN,\n});\nconst created = await sheets.createSpreadsheet(\"Metrics\");\nawait sheets.updateValues({\n  spreadsheetId: created.spreadsheetId,\n  range: \"Sheet1!A1:B2\",\n  values: [\n    [\"date\", \"count\"],\n    [\"2026-01-01\", \"42\"],\n  ],\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GoogleSheetsService in use from @decaf-ts/integrations/io/google-sheets.",
+    "pt": "O exemplo acima demonstra GoogleSheetsService em uso a partir de @decaf-ts/integrations/io/google-sheets."
+   },
+   "source": "src/io/google-sheets/index.ts",
+   "exampleSource": "src/io/google-sheets/GoogleSheetsService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/google-sheets",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/google-sheets/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-graphql",
+   "category": "io",
+   "name": "GraphQL",
+   "subpaths": [
+    "./io/graphql"
+   ],
+   "importPath": "@decaf-ts/integrations/io/graphql",
+   "description": {
+    "en": "Generic GraphQL endpoint client for queries and mutations.",
+    "pt": "Cliente GraphQL genérico para queries e mutations."
+   },
+   "keyApis": [
+    "GraphqlService",
+    "GraphqlRequest",
+    "GraphqlResponse"
+   ],
+   "lang": "ts",
+   "example": "import { GraphqlService } from \"@decaf-ts/integrations/io/graphql\";\n\nconst graphql = new GraphqlService();\nawait graphql.initialize({\n  endpoint: \"https://api.example.com/graphql\",\n  token: process.env.GRAPH_CREDENTIAL_GRAPHQL_TOKEN,\n});\nconst response = await graphql.request<{ user: { name: string } }>({\n  query: `query GetUser($id: ID!) {\n    user(id: $id) { name }\n  }`,\n  variables: { id: \"123\" },\n});",
+   "whatThisDoes": {
+    "en": "The example above shows GraphqlService in use from @decaf-ts/integrations/io/graphql.",
+    "pt": "O exemplo acima demonstra GraphqlService em uso a partir de @decaf-ts/integrations/io/graphql."
+   },
+   "source": "src/io/graphql/index.ts",
+   "exampleSource": "src/io/graphql/GraphqlService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/graphql",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/graphql/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io",
+   "category": "io",
+   "name": "I/O (aggregate)",
+   "subpaths": [
+    "./io"
+   ],
+   "importPath": "@decaf-ts/integrations/io",
+   "description": {
+    "en": "Umbrella entry re-exporting the Google Sheets, Airtable, GraphQL and Spreadsheet services with the shared io environment slice.",
+    "pt": "Entrada agregada que reexporta os serviços Google Sheets, Airtable, GraphQL e Spreadsheet com a slice de ambiente io partilhada."
+   },
+   "keyApis": [
+    "AirtableService",
+    "GoogleSheetsService",
+    "GraphqlService",
+    "SpreadsheetService"
+   ],
+   "lang": "ts",
+   "example": "import { AirtableService } from \"@decaf-ts/integrations/io/airtable\";\n\nconst airtable = new AirtableService();\nawait airtable.initialize({\n  token: process.env.GRAPH_CREDENTIAL_AIRTABLE_TOKEN,\n  baseId: \"appExampleBase\",\n});\nconst created = await airtable.createRecord({\n  table: \"Tasks\",\n  fields: { Name: \"Ship release\", Status: \"Todo\" },\n});",
+   "whatThisDoes": {
+    "en": "The example above shows AirtableService in use from @decaf-ts/integrations/io.",
+    "pt": "O exemplo acima demonstra AirtableService em uso a partir de @decaf-ts/integrations/io."
+   },
+   "source": "src/io/index.ts",
+   "exampleSource": "src/io/airtable/AirtableService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-jira",
+   "category": "io",
+   "name": "Jira",
+   "subpaths": [
+    "./io/jira"
+   ],
+   "importPath": "@decaf-ts/integrations/io/jira",
+   "description": {
+    "en": "Jira REST service for issues, comments, transitions and searches.",
+    "pt": "Serviço Jira REST para issues, comentários, transições e pesquisas."
+   },
+   "keyApis": [
+    "JiraService",
+    "JiraIssueInput",
+    "JiraCommentInput"
+   ],
+   "lang": "ts",
+   "example": "import { JiraService } from \"@decaf-ts/integrations/io/jira\";\n\nconst jira = new JiraService();\nawait jira.initialize({\n  baseUrl: \"https://example.atlassian.net\",\n  username: process.env.JIRA_USERNAME,\n  token: process.env.GRAPH_CREDENTIAL_JIRA_TOKEN,\n});\nconst issue = await jira.createIssue({\n  projectKey: \"OPS\",\n  summary: \"Deployment failed\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows JiraService in use from @decaf-ts/integrations/io/jira.",
+    "pt": "O exemplo acima demonstra JiraService em uso a partir de @decaf-ts/integrations/io/jira."
+   },
+   "source": "src/io/jira/index.ts",
+   "exampleSource": "src/io/jira/JiraService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/jira",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/jira/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-microsoft-excel",
+   "category": "io",
+   "name": "Microsoft Excel",
+   "subpaths": [
+    "./io/microsoft-excel"
+   ],
+   "importPath": "@decaf-ts/integrations/io/microsoft-excel",
+   "description": {
+    "en": "Reads and writes Excel ranges and table rows through the Microsoft Graph API.",
+    "pt": "Lê e escreve intervalos e linhas de tabela do Excel através da API Microsoft Graph."
+   },
+   "keyApis": [
+    "MicrosoftExcelService",
+    "ExcelRangeInput",
+    "ExcelWorkbookRef"
+   ],
+   "lang": "ts",
+   "example": "import { MicrosoftExcelService } from \"@decaf-ts/integrations/io/microsoft-excel\";\n\nconst excel = new MicrosoftExcelService();\nawait excel.initialize({\n  token: process.env.GRAPH_CREDENTIAL_MICROSOFT_EXCEL_TOKEN,\n});\nconst range = await excel.getRange({\n  itemId: process.env.EXCEL_ITEM_ID ?? \"\",\n  worksheet: \"Sheet1\",\n  range: \"A1:C10\",\n});",
+   "whatThisDoes": {
+    "en": "The example above shows MicrosoftExcelService in use from @decaf-ts/integrations/io/microsoft-excel.",
+    "pt": "O exemplo acima demonstra MicrosoftExcelService em uso a partir de @decaf-ts/integrations/io/microsoft-excel."
+   },
+   "source": "src/io/microsoft-excel/index.ts",
+   "exampleSource": "src/io/microsoft-excel/MicrosoftExcelService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/microsoft-excel",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/microsoft-excel/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-microsoft-sharepoint",
+   "category": "io",
+   "name": "Microsoft SharePoint",
+   "subpaths": [
+    "./io/microsoft-sharepoint"
+   ],
+   "importPath": "@decaf-ts/integrations/io/microsoft-sharepoint",
+   "description": {
+    "en": "SharePoint service for sites, drives, list items and drive items via Microsoft Graph.",
+    "pt": "Serviço SharePoint para sites, drives, itens de lista e itens de drive via Microsoft Graph."
+   },
+   "keyApis": [
+    "MicrosoftSharePointService",
+    "SharePointItemsInput",
+    "SharePointDriveItemsInput"
+   ],
+   "lang": "ts",
+   "example": "import { MicrosoftSharePointService } from \"@decaf-ts/integrations/io/microsoft-sharepoint\";\n\nconst sharepoint = new MicrosoftSharePointService();\nawait sharepoint.initialize({\n  token: process.env.GRAPH_CREDENTIAL_MICROSOFT_SHAREPOINT_TOKEN,\n});\nconst sites = await sharepoint.listSites(\"ops\");",
+   "whatThisDoes": {
+    "en": "The example above shows MicrosoftSharePointService in use from @decaf-ts/integrations/io/microsoft-sharepoint.",
+    "pt": "O exemplo acima demonstra MicrosoftSharePointService em uso a partir de @decaf-ts/integrations/io/microsoft-sharepoint."
+   },
+   "source": "src/io/microsoft-sharepoint/index.ts",
+   "exampleSource": "src/io/microsoft-sharepoint/MicrosoftSharePointService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/microsoft-sharepoint",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/microsoft-sharepoint/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "io-spreadsheet",
+   "category": "io",
+   "name": "Spreadsheet (offline)",
+   "subpaths": [
+    "./io/spreadsheet"
+   ],
+   "importPath": "@decaf-ts/integrations/io/spreadsheet",
+   "description": {
+    "en": "Offline parse/serialize of CSV, TSV and JSON lines plus a binary workbook reader/writer for XLSX, ODS and XLS; no network or credentials.",
+    "pt": "Análise/serialização offline de CSV, TSV e JSON lines e um leitor/escritor binário de livros XLSX, ODS e XLS; sem rede nem credenciais."
+   },
+   "keyApis": [
+    "SpreadsheetService",
+    "WorkbookService",
+    "SpreadsheetFormat",
+    "WorkbookFormat"
+   ],
+   "lang": "ts",
+   "example": "import { SpreadsheetService } from \"@decaf-ts/integrations/io/spreadsheet\";\n\nconst spreadsheets = new SpreadsheetService();\nconst parsed = spreadsheets.parse(\"name,count\\nalpha,1\\nbeta,2\", {\n  format: \"csv\",\n});\n// parsed.header === [\"name\", \"count\"], parsed.rows === [[\"alpha\", \"1\"], [\"beta\", \"2\"]]",
+   "whatThisDoes": {
+    "en": "The example above shows SpreadsheetService in use from @decaf-ts/integrations/io/spreadsheet.",
+    "pt": "O exemplo acima demonstra SpreadsheetService em uso a partir de @decaf-ts/integrations/io/spreadsheet."
+   },
+   "source": "src/io/spreadsheet/index.ts",
+   "exampleSource": "src/io/spreadsheet/SpreadsheetService.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/io/spreadsheet",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/io/spreadsheet/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "sftp-aws",
+   "category": "transfer",
+   "name": "AWS Transfer SFTP",
+   "subpaths": [
+    "./sftp/aws"
+   ],
+   "importPath": "@decaf-ts/integrations/sftp/aws",
+   "description": {
+    "en": "SFTP integration backed by AWS Transfer Family.",
+    "pt": "Integração SFTP suportada pelo AWS Transfer Family."
+   },
+   "keyApis": [
+    "AwsSftpService",
+    "AwsTransferSftpConfig"
+   ],
+   "lang": "ts",
+   "example": "import { AwsSftpService } from \"@decaf-ts/integrations/sftp/aws\";",
+   "whatThisDoes": {
+    "en": "Imports AwsSftpService from @decaf-ts/integrations/sftp/aws; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa AwsSftpService a partir de @decaf-ts/integrations/sftp/aws; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/sftp/aws/index.ts",
+   "exampleSource": "src/sftp/aws/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/sftp/aws",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/sftp/aws/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "calendar",
+   "category": "transfer",
+   "name": "Calendar core",
+   "subpaths": [
+    "./calendar"
+   ],
+   "importPath": "@decaf-ts/integrations/calendar",
+   "description": {
+    "en": "Calendar service with cron validation, recurrence expansion and .ics file parsing.",
+    "pt": "Serviço de calendário com validação cron, expansão de recorrências e análise de ficheiros .ics."
+   },
+   "keyApis": [
+    "CalendarService",
+    "CronValidator",
+    "cron"
+   ],
+   "lang": "ts",
+   "example": "import { CalendarService } from \"@decaf-ts/integrations/calendar\";",
+   "whatThisDoes": {
+    "en": "Imports CalendarService from @decaf-ts/integrations/calendar; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa CalendarService a partir de @decaf-ts/integrations/calendar; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/calendar/index.ts",
+   "exampleSource": "src/calendar/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/calendar",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/calendar/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "calendar-google-calendar",
+   "category": "transfer",
+   "name": "Google Calendar",
+   "subpaths": [
+    "./calendar/google-calendar"
+   ],
+   "importPath": "@decaf-ts/integrations/calendar/google-calendar",
+   "description": {
+    "en": "Google Calendar service for creating, listing and updating events.",
+    "pt": "Serviço Google Calendar para criar, listar e atualizar eventos."
+   },
+   "keyApis": [
+    "GoogleCalendarService",
+    "GoogleCalendarEventInput",
+    "CalendarEnvironment"
+   ],
+   "lang": "ts",
+   "example": "import { GoogleCalendarService } from \"@decaf-ts/integrations/calendar/google-calendar\";\n\n// with calendar.googleCalendar.token / calendarId configured in the environment\nconst calendar = new GoogleCalendarService();\nawait calendar.initialize();",
+   "whatThisDoes": {
+    "en": "The example above shows GoogleCalendarService in use from @decaf-ts/integrations/calendar/google-calendar.",
+    "pt": "O exemplo acima demonstra GoogleCalendarService em uso a partir de @decaf-ts/integrations/calendar/google-calendar."
+   },
+   "source": "src/calendar/google-calendar/index.ts",
+   "exampleSource": "src/calendar/environment.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/calendar/google-calendar",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/calendar/google-calendar/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "sftp",
+   "category": "transfer",
+   "name": "SFTP (aggregate)",
+   "subpaths": [
+    "./sftp"
+   ],
+   "importPath": "@decaf-ts/integrations/sftp",
+   "description": {
+    "en": "SFTP client helpers for list/download/delete over SSH-backed providers (SSH2 and AWS Transfer).",
+    "pt": "Helpers de cliente SFTP para listar/transferir/apagar sobre fornecedores SSH (SSH2 e AWS Transfer)."
+   },
+   "keyApis": [
+    "Ssh2SftpService",
+    "AwsSftpService",
+    "SftpFileEntry"
+   ],
+   "lang": "ts",
+   "example": "import { Ssh2SftpService } from \"@decaf-ts/integrations/sftp\";",
+   "whatThisDoes": {
+    "en": "Imports Ssh2SftpService from @decaf-ts/integrations/sftp; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa Ssh2SftpService a partir de @decaf-ts/integrations/sftp; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/sftp/index.ts",
+   "exampleSource": "src/sftp/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/sftp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/sftp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "sftp-ssh2",
+   "category": "transfer",
+   "name": "SSH2 SFTP",
+   "subpaths": [
+    "./sftp/ssh2"
+   ],
+   "importPath": "@decaf-ts/integrations/sftp/ssh2",
+   "description": {
+    "en": "SFTP integration backed by the SSH2 client.",
+    "pt": "Integração SFTP suportada pelo cliente SSH2."
+   },
+   "keyApis": [
+    "Ssh2SftpService",
+    "Ssh2SftpConfig"
+   ],
+   "lang": "ts",
+   "example": "import { Ssh2SftpService } from \"@decaf-ts/integrations/sftp/ssh2\";",
+   "whatThisDoes": {
+    "en": "Imports Ssh2SftpService from @decaf-ts/integrations/sftp/ssh2; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa Ssh2SftpService a partir de @decaf-ts/integrations/sftp/ssh2; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/sftp/ssh2/index.ts",
+   "exampleSource": "src/sftp/ssh2/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/sftp/ssh2",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/sftp/ssh2/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "feature-flags",
+   "category": "identity",
+   "name": "Feature flags",
+   "subpaths": [
+    "./feature-flags"
+   ],
+   "importPath": "@decaf-ts/integrations/feature-flags",
+   "description": {
+    "en": "Feature-flag models, services, decorators and an OpenFeature-shaped engine and providers with route-gate wiring.",
+    "pt": "Modelos, serviços e decoradores de feature flags e um motor e fornecedores no formato OpenFeature com ligação a route gates."
+   },
+   "keyApis": [
+    "FeatureFlagService",
+    "EngineCapabilityFeatureFlagService",
+    "featureFlag",
+    "FeatureFlagConfig"
+   ],
+   "lang": "ts",
+   "example": "import { FeatureFlagRegistry } from \"@decaf-ts/integrations/feature-flags\";",
+   "whatThisDoes": {
+    "en": "Imports FeatureFlagService from @decaf-ts/integrations/feature-flags; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa FeatureFlagService a partir de @decaf-ts/integrations/feature-flags; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/feature-flags/index.ts",
+   "exampleSource": "src/feature-flags/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/feature-flags",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/feature-flags/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "keycloak",
+   "category": "identity",
+   "name": "Keycloak",
+   "subpaths": [
+    "./keycloak"
+   ],
+   "importPath": "@decaf-ts/integrations/keycloak",
+   "description": {
+    "en": "Keycloak provisioning and auth helpers for realms, clients, users, roles and identity providers.",
+    "pt": "Helpers de provisionamento e auth Keycloak para realms, clients, utilizadores, roles e identity providers."
+   },
+   "keyApis": [
+    "KeycloakAuthService",
+    "KeycloakClientService",
+    "KeycloakRealmConfig"
+   ],
+   "lang": "ts",
+   "example": "import { KeycloakAuthService } from \"@decaf-ts/integrations/keycloak\";",
+   "whatThisDoes": {
+    "en": "Imports KeycloakAuthService from @decaf-ts/integrations/keycloak; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa KeycloakAuthService a partir de @decaf-ts/integrations/keycloak; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/keycloak/index.ts",
+   "exampleSource": "src/keycloak/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/keycloak",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/keycloak/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "namespaces",
+   "category": "identity",
+   "name": "Namespaces & authorization",
+   "subpaths": [
+    "./namespaces"
+   ],
+   "importPath": "@decaf-ts/integrations/namespaces",
+   "description": {
+    "en": "Tenant, org-unit, role, permission and principal authorization scaffolding, plus credential services and RLS bootstrap.",
+    "pt": "Scaffolding de autorização de tenant, org-unit, role, permissão e principal, além de serviços de credenciais e bootstrap de RLS."
+   },
+   "keyApis": [
+    "CredentialService",
+    "PrincipalKind",
+    "PermissionCategory",
+    "StorageKind"
+   ],
+   "lang": "ts",
+   "example": "import { CredentialService } from \"@decaf-ts/integrations/namespaces\";\n\nconst credentials = new CredentialService();\nconst credential = await credentials.createCredential({\n  tenantId: \"tenant-1\",\n  name: \"deploy-token\",\n  credentialType: \"token\",\n  secret: { value: \"s3cr3t\" },\n});\nawait credentials.rotateCredential({\n  credentialId: credential.id,\n  secret: { value: \"n3w-s3cr3t\" },\n});",
+   "whatThisDoes": {
+    "en": "The example above shows CredentialService in use from @decaf-ts/integrations/namespaces.",
+    "pt": "O exemplo acima demonstra CredentialService em uso a partir de @decaf-ts/integrations/namespaces."
+   },
+   "source": "src/namespaces/index.ts",
+   "exampleSource": "src/namespaces/services/credential.service.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/namespaces",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/namespaces/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "nest",
+   "category": "identity",
+   "name": "Nest auth",
+   "subpaths": [
+    "./nest"
+   ],
+   "importPath": "@decaf-ts/integrations/nest",
+   "description": {
+    "en": "Nest-style Keycloak auth handlers and namespace-aware token helpers for roles, scopes and user context.",
+    "pt": "Handlers de auth Keycloak ao estilo Nest e helpers de token com noção de namespace para roles, scopes e contexto de utilizador."
+   },
+   "keyApis": [
+    "KeycloakAuthHandler",
+    "KeycloakNamespaceAuthHandler",
+    "extractKeycloakRoles",
+    "namespace"
+   ],
+   "lang": "ts",
+   "example": "import { KeycloakModuleOptions } from \"@decaf-ts/integrations/nest\";",
+   "whatThisDoes": {
+    "en": "Imports KeycloakAuthHandler from @decaf-ts/integrations/nest; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa KeycloakAuthHandler a partir de @decaf-ts/integrations/nest; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/nest/index.ts",
+   "exampleSource": "src/nest/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/nest",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/nest/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "nest-pino",
+   "category": "identity",
+   "name": "Nest Pino logger bridge",
+   "subpaths": [
+    "./nest/pino"
+   ],
+   "importPath": "@decaf-ts/integrations/nest/pino",
+   "description": {
+    "en": "Adapts a decaf Logger to the Nest LoggerService contract through NestLoggerAdapter and toNestLoggerService.",
+    "pt": "Adapta um Logger decaf ao contrato Nest LoggerService através de NestLoggerAdapter e toNestLoggerService."
+   },
+   "keyApis": [
+    "NestLoggerAdapter",
+    "toNestLoggerService",
+    "isDecafLogger"
+   ],
+   "lang": "ts",
+   "example": "// Import from the integrations `nest/pino` entry point\nimport { Logging } from \"@decaf-ts/logging\";\nimport { NestLoggerAdapter, toNestLoggerService } from \"@decaf-ts/integrations/nest/pino\";\n\n// Wrap an existing decaf logger for Nest\nconst decaf = Logging.for(MyService);\nconst nestLogger = new NestLoggerAdapter(decaf);\n\n// Nest-style calls are mapped onto decaf without losing the message\nnestLogger.log(\"Service started\", \"MyService\");\nnestLogger.error(\"Request failed\", new Error(\"boom\"), \"MyService\");\n\n// Or normalize either shape in one step\nconst service = toNestLoggerService(decaf);",
+   "whatThisDoes": {
+    "en": "The example above shows NestLoggerAdapter in use from @decaf-ts/integrations/nest/pino.",
+    "pt": "O exemplo acima demonstra NestLoggerAdapter em uso a partir de @decaf-ts/integrations/nest/pino."
+   },
+   "source": "src/nest/pino/index.ts",
+   "exampleSource": "src/nest/pino/NestLoggerAdapter.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/nest/pino",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/nest/pino/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "user-requests",
+   "category": "identity",
+   "name": "User requests",
+   "subpaths": [
+    "./user-requests"
+   ],
+   "importPath": "@decaf-ts/integrations/user-requests",
+   "description": {
+    "en": "Flat re-export of @decaf-ts/ui-decorators/user-requests so consumers can hand user-request handling to the app through one entrypoint.",
+    "pt": "Reexportação plana de @decaf-ts/ui-decorators/user-requests para os consumidores entregarem o tratamento de user-requests à app através de um único entrypoint."
+   },
+   "keyApis": [
+    "userRequest",
+    "UserRequest",
+    "USER_REQUEST_KEY"
+   ],
+   "lang": "ts",
+   "example": "import { userRequest } from \"@decaf-ts/integrations/user-requests\";\n\n@userRequest(\"approve-budget\")\nclass ApproveBudgetHandler {\n  // resolved through UserRequestHandler at dispatch time\n}",
+   "whatThisDoes": {
+    "en": "Registers a class as the handler for the \"approve-budget\" user request through the re-exported @userRequest decorator.",
+    "pt": "Regista uma classe como handler do user request \"approve-budget\" através do decorador @userRequest reexportado."
+   },
+   "source": "src/user-requests/index.ts",
+   "exampleSource": "src/user-requests/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/user-requests",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/user-requests/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": {
+    "en": "This entrypoint is a flat `export *` re-export; the symbols are defined in @decaf-ts/ui-decorators/user-requests, not in integrations source at HEAD.",
+    "pt": "Este entrypoint é uma reexportação plana `export *`; os símbolos são definidos em @decaf-ts/ui-decorators/user-requests, não no código-fonte de integrations no HEAD."
+   }
+  },
+  {
+   "id": "loader",
+   "category": "plugins",
+   "name": "Dynamic loader",
+   "subpaths": [
+    "./loader"
+   ],
+   "importPath": "@decaf-ts/integrations/loader",
+   "description": {
+    "en": "Dynamically resolves models, adapters, repositories, services, controllers, environments and components through per-family ObjectLoaders with post-load hooks.",
+    "pt": "Resolve dinamicamente modelos, adaptadores, repositórios, serviços, controladores, ambientes e componentes através de ObjectLoaders por família com hooks pós-carregamento."
+   },
+   "keyApis": [
+    "ObjectLoader",
+    "ModelObjectLoader",
+    "AdapterObjectLoader",
+    "loaderManifest"
+   ],
+   "lang": "ts",
+   "example": "import { GlobalConfigRegistry } from \"@decaf-ts/integrations/loader\";",
+   "whatThisDoes": {
+    "en": "Imports ObjectLoader from @decaf-ts/integrations/loader; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa ObjectLoader a partir de @decaf-ts/integrations/loader; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/loader/index.ts",
+   "exampleSource": "src/loader/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/loader",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/loader/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "plugins-kibana",
+   "category": "plugins",
+   "name": "Kibana embed plugin",
+   "subpaths": [
+    "./plugins/kibana"
+   ],
+   "importPath": "@decaf-ts/integrations/plugins/kibana",
+   "description": {
+    "en": "Org-agnostic multi-tenant Kibana dashboard embed plugin, installer and host helpers; the Kibana space comes from the request context, never a space switch.",
+    "pt": "Plugin de embed de dashboards Kibana multi-tenant e org-agnóstico, instalador e helpers de host; o espaço Kibana vem do contexto do pedido, nunca de uma troca de espaço."
+   },
+   "keyApis": [
+    "DashboardEmbedPlugin",
+    "BiTool",
+    "EMBED_MESSAGE_TYPE"
+   ],
+   "lang": "ts",
+   "example": "import { EmbedViewOptions } from \"@decaf-ts/integrations/plugins/kibana\";",
+   "whatThisDoes": {
+    "en": "Imports DashboardEmbedPlugin from @decaf-ts/integrations/plugins/kibana; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa DashboardEmbedPlugin a partir de @decaf-ts/integrations/plugins/kibana; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/plugins/kibana/index.ts",
+   "exampleSource": "src/plugins/kibana/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/plugins/kibana",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/plugins/kibana/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "plugins-cli",
+   "category": "plugins",
+   "name": "Plugin scaffolder CLI",
+   "subpaths": [
+    "./plugins/cli"
+   ],
+   "importPath": "@decaf-ts/integrations/plugins/cli",
+   "description": {
+    "en": "v2 plugin scaffolder exporting planScaffold, scaffoldPlugin and runCli, and installing the create-decaf-plugin / decaf-plugin bins.",
+    "pt": "Scaffolder de plugins v2 que exporta planScaffold, scaffoldPlugin e runCli, e instala os bins create-decaf-plugin / decaf-plugin."
+   },
+   "keyApis": [
+    "planScaffold",
+    "scaffoldPlugin",
+    "runCli",
+    "derivePluginId"
+   ],
+   "lang": "ts",
+   "example": "derivePluginId(\"@decaf-ts/notes\"); // \"notes\"\nderivePluginId(\"My Notes\"); // \"my-notes\"",
+   "whatThisDoes": {
+    "en": "The example above shows planScaffold in use from @decaf-ts/integrations/plugins/cli.",
+    "pt": "O exemplo acima demonstra planScaffold em uso a partir de @decaf-ts/integrations/plugins/cli."
+   },
+   "source": "src/plugins/cli/index.ts",
+   "exampleSource": "src/plugins/cli/names.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/plugins/cli",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/plugins/cli/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "plugins-sdk",
+   "category": "plugins",
+   "name": "Plugin SDK",
+   "subpaths": [
+    "./plugins/sdk"
+   ],
+   "importPath": "@decaf-ts/integrations/plugins/sdk",
+   "description": {
+    "en": "Host-agnostic plugin authoring SDK: definePlugin/defineBundle, contribution models and catalog helpers, in-memory test utilities and the bundled skill provider.",
+    "pt": "SDK de autoria de plugins independente do host: definePlugin/defineBundle, modelos e helpers de catálogo de contribuições, utilitários de teste em memória e o bundled skill provider."
+   },
+   "keyApis": [
+    "definePlugin",
+    "defineBundle",
+    "collectContributions",
+    "createMockPluginContext"
+   ],
+   "lang": "ts",
+   "example": "import {\n  assertContribution,\n  createMockPluginContext,\n  runBundle,\n} from \"@decaf-ts/integrations/plugins/sdk/testing\";\n\nconst { catalog } = await runBundle(notesBundle);\nassertContribution(catalog, { kind: \"panel\", id: \"notes.sidebar\" });",
+   "whatThisDoes": {
+    "en": "The example above shows definePlugin in use from @decaf-ts/integrations/plugins/sdk.",
+    "pt": "O exemplo acima demonstra definePlugin em uso a partir de @decaf-ts/integrations/plugins/sdk."
+   },
+   "source": "src/plugins/sdk/index.ts",
+   "exampleSource": "src/plugins/sdk/testing/assertions.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/plugins/sdk",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/plugins/sdk/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "plugins",
+   "category": "plugins",
+   "name": "Plugins (aggregate)",
+   "subpaths": [
+    "./plugins"
+   ],
+   "importPath": "@decaf-ts/integrations/plugins",
+   "description": {
+    "en": "Plugin contracts (DOM-free embed and backend) with the authoring SDK, the scaffolder CLI and the Kibana/Superset embed plugins.",
+    "pt": "Contratos de plugins (embed sem DOM e backend) com o SDK de autoria, a CLI de scaffolding e os plugins de embed Kibana/Superset."
+   },
+   "keyApis": [
+    "DashboardEmbedPlugin",
+    "isBackendPluginContribution",
+    "EMBED_MESSAGE_TYPE"
+   ],
+   "lang": "ts",
+   "example": "import { isBackendPluginContribution } from \"@decaf-ts/integrations/plugins\";\n\nconst candidate: unknown = { kind: \"tool\", id: \"search\" };\nif (isBackendPluginContribution(candidate)) {\n  console.log(candidate.kind); // \"tool\"\n}",
+   "whatThisDoes": {
+    "en": "The example above shows DashboardEmbedPlugin in use from @decaf-ts/integrations/plugins.",
+    "pt": "O exemplo acima demonstra DashboardEmbedPlugin em uso a partir de @decaf-ts/integrations/plugins."
+   },
+   "source": "src/plugins/index.ts",
+   "exampleSource": "src/plugins/backend.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/plugins",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/plugins/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "plugins-superset",
+   "category": "plugins",
+   "name": "Superset embed plugin",
+   "subpaths": [
+    "./plugins/superset"
+   ],
+   "importPath": "@decaf-ts/integrations/plugins/superset",
+   "description": {
+    "en": "Org-agnostic multi-tenant Superset dashboard embed plugin (patch-and-build strategy) exposing the same DashboardEmbedPlugin API as Kibana.",
+    "pt": "Plugin de embed de dashboards Superset multi-tenant e org-agnóstico (estratégia patch-and-build) que expõe a mesma API DashboardEmbedPlugin que Kibana."
+   },
+   "keyApis": [
+    "DashboardEmbedPlugin",
+    "BiTool",
+    "EMBED_MESSAGE_TYPE"
+   ],
+   "lang": "ts",
+   "example": "import { EmbedViewOptions } from \"@decaf-ts/integrations/plugins/superset\";",
+   "whatThisDoes": {
+    "en": "Imports DashboardEmbedPlugin from @decaf-ts/integrations/plugins/superset; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa DashboardEmbedPlugin a partir de @decaf-ts/integrations/plugins/superset; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/plugins/superset/index.ts",
+   "exampleSource": "src/plugins/superset/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/plugins/superset",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/plugins/superset/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "cache",
+   "category": "adapters",
+   "name": "Cache",
+   "subpaths": [
+    "./cache"
+   ],
+   "importPath": "@decaf-ts/integrations/cache",
+   "description": {
+    "en": "Provider-agnostic cache service surface with TTL, max-entry limits, scopes and a provider registry.",
+    "pt": "Superfície de serviço de cache independente do fornecedor com TTL, limites de entradas, escopos e registo de fornecedores."
+   },
+   "keyApis": [
+    "CacheService",
+    "CACHE_PROVIDERS",
+    "CacheConfig",
+    "CacheDriver"
+   ],
+   "lang": "ts",
+   "example": "import { CacheService } from \"@decaf-ts/integrations/cache\";",
+   "whatThisDoes": {
+    "en": "Imports CacheService from @decaf-ts/integrations/cache; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa CacheService a partir de @decaf-ts/integrations/cache; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/cache/index.ts",
+   "exampleSource": "src/cache/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/cache",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/cache/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "erpnext",
+   "category": "adapters",
+   "name": "ERPNext adapter",
+   "subpaths": [
+    "./erpnext"
+   ],
+   "importPath": "@decaf-ts/integrations/erpnext",
+   "description": {
+    "en": "ERPNext v15 (Frappe) persistence adapter with repository, query statement, transactions, event dispatch, a REST client and seed doctype models.",
+    "pt": "Adaptador de persistência ERPNext v15 (Frappe) com repositório, query statement, transações, dispatch de eventos, cliente REST e modelos de doctype iniciais."
+   },
+   "keyApis": [
+    "ERPNextAdapter",
+    "ERPNextRepository",
+    "ERPNextClient"
+   ],
+   "lang": "ts",
+   "example": "const results = await adapter\n  .Statement()\n  .from(ERPNextCustomer)\n  .where(Condition.attribute(\"customer_group\").eq(\"Commercial\"))\n  .orderBy([\"customer_name\", \"asc\"])\n  .limit(10)\n  .execute();",
+   "whatThisDoes": {
+    "en": "The example above shows ERPNextAdapter in use from @decaf-ts/integrations/erpnext.",
+    "pt": "O exemplo acima demonstra ERPNextAdapter em uso a partir de @decaf-ts/integrations/erpnext."
+   },
+   "source": "src/erpnext/index.ts",
+   "exampleSource": "src/erpnext/ERPNextStatement.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/erpnext",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/erpnext/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "redis",
+   "category": "adapters",
+   "name": "Redis adapter",
+   "subpaths": [
+    "./redis"
+   ],
+   "importPath": "@decaf-ts/integrations/redis",
+   "description": {
+    "en": "Redis/Redis-compatible persistence adapter with Statement and paginator, secondary indexes, pub/sub events and a RedisContextLock for @transactional().",
+    "pt": "Adaptador de persistência Redis/compatível com Redis com Statement e paginador, índices secundários, eventos pub/sub e RedisContextLock para @transactional()."
+   },
+   "keyApis": [
+    "RedisAdapter",
+    "RedisConfig",
+    "RedisContextLock"
+   ],
+   "lang": "ts",
+   "example": "// Create a statement for querying User models\nconst statement = redisAdapter.Statement<User>();\n\n// Build a query to find active users with age > 18\nconst results = await statement\n  .from(User)\n  .where(Condition.and(\n    Condition.eq('active', true),\n    Condition.gt('age', 18)\n  ))\n  .orderBy('lastName', 'asc')\n  .limit(10)\n  .execute();",
+   "whatThisDoes": {
+    "en": "The example above shows RedisAdapter in use from @decaf-ts/integrations/redis.",
+    "pt": "O exemplo acima demonstra RedisAdapter em uso a partir de @decaf-ts/integrations/redis."
+   },
+   "source": "src/redis/index.ts",
+   "exampleSource": "src/redis/RedisStatement.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/redis",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/redis/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "a2a",
+   "category": "web",
+   "name": "Agent-to-Agent (A2A)",
+   "subpaths": [
+    "./a2a"
+   ],
+   "importPath": "@decaf-ts/integrations/a2a",
+   "description": {
+    "en": "Client for the A2A protocol: resolve agent cards, send messages and get or cancel tasks.",
+    "pt": "Cliente do protocolo A2A: resolve agent cards, envia mensagens e obtém ou cancela tarefas."
+   },
+   "keyApis": [
+    "A2AClient",
+    "A2AAgentCard",
+    "A2ATask"
+   ],
+   "lang": "ts",
+   "example": "import { A2AClient } from \"@decaf-ts/integrations/a2a\";",
+   "whatThisDoes": {
+    "en": "Imports A2AClient from @decaf-ts/integrations/a2a; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa A2AClient a partir de @decaf-ts/integrations/a2a; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/a2a/index.ts",
+   "exampleSource": "src/a2a/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/a2a",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/a2a/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "browser",
+   "category": "web",
+   "name": "Browser automation",
+   "subpaths": [
+    "./browser"
+   ],
+   "importPath": "@decaf-ts/integrations/browser",
+   "description": {
+    "en": "Provider-based browser automation surface with scopes, actions, viewports and wait states for driving a headless browser.",
+    "pt": "Superfície de automação de browser baseada em fornecedores com escopos, ações, viewports e estados de espera para conduzir um browser headless."
+   },
+   "keyApis": [
+    "BROWSER_PROVIDERS",
+    "BrowserScope",
+    "BrowserAction",
+    "BrowserViewport"
+   ],
+   "lang": "ts",
+   "example": "import { BrowserAdapter } from \"@decaf-ts/integrations/browser\";",
+   "whatThisDoes": {
+    "en": "Imports BrowserScope from @decaf-ts/integrations/browser; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa BrowserScope a partir de @decaf-ts/integrations/browser; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/browser/index.ts",
+   "exampleSource": "src/browser/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/browser",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/browser/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "compression",
+   "category": "web",
+   "name": "Compression",
+   "subpaths": [
+    "./compression"
+   ],
+   "importPath": "@decaf-ts/integrations/compression",
+   "description": {
+    "en": "Tar and zip archive write/read, gzip, entry extraction, format detection and safe archive-name checks.",
+    "pt": "Escrita/leitura de arquivos tar e zip, gzip, extração de entradas, deteção de formato e verificação segura de nomes de arquivo."
+   },
+   "keyApis": [
+    "CompressionService",
+    "writeZip",
+    "readZip",
+    "writeTar",
+    "readTar"
+   ],
+   "lang": "ts",
+   "example": "import { CompressionService } from \"@decaf-ts/integrations/compression\";",
+   "whatThisDoes": {
+    "en": "Imports CompressionService from @decaf-ts/integrations/compression; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa CompressionService a partir de @decaf-ts/integrations/compression; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/compression/index.ts",
+   "exampleSource": "src/compression/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/compression",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/compression/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "knowledge",
+   "category": "web",
+   "name": "Knowledge base",
+   "subpaths": [
+    "./knowledge"
+   ],
+   "importPath": "@decaf-ts/integrations/knowledge",
+   "description": {
+    "en": "Knowledge-base lifecycle service running document → chunk → embed → store → search over persisted models with an in-memory vector store.",
+    "pt": "Serviço de ciclo de vida de base de conhecimento que executa documento → chunk → embed → store → search sobre modelos persistidos com um vector store em memória."
+   },
+   "keyApis": [
+    "KnowledgeService",
+    "KnowledgeDocumentInput",
+    "KnowledgeChunk"
+   ],
+   "lang": "ts",
+   "example": "import { KnowledgeVectorProvider } from \"@decaf-ts/integrations/knowledge\";",
+   "whatThisDoes": {
+    "en": "Imports KnowledgeService from @decaf-ts/integrations/knowledge; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa KnowledgeService a partir de @decaf-ts/integrations/knowledge; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/knowledge/index.ts",
+   "exampleSource": "src/knowledge/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/knowledge",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/knowledge/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "shared-http",
+   "category": "web",
+   "name": "Shared HTTP",
+   "subpaths": [
+    "./shared/http"
+   ],
+   "importPath": "@decaf-ts/integrations/shared/http",
+   "description": {
+    "en": "Axios-backed HttpApiService base class, the httpError mapper and bootWithoutEnvironment for environment-hermetic service boot.",
+    "pt": "Classe base HttpApiService suportada por Axios, o mapeador httpError e bootWithoutEnvironment para boot de serviço hermético ao ambiente."
+   },
+   "keyApis": [
+    "HttpApiService",
+    "httpError",
+    "HttpApiServiceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { EmailService } from \"@decaf-ts/integrations/comms/email\";\nimport { bootWithoutEnvironment } from \"@decaf-ts/integrations/shared/http\";\n\n// The comms.email environment slice is ignored for this boot:\nconst email = await bootWithoutEnvironment(new EmailService(), {\n  provider: \"smtp\",\n  host: \"smtp.example.com\",\n  port: 587,\n  username: \"noreply@example.com\",\n  password: process.env.SMTP_PASSWORD,\n});",
+   "whatThisDoes": {
+    "en": "Boots EmailService from an explicit config with the environment slice disabled, so no Environment value leaks into the boot.",
+    "pt": "Arranca o EmailService a partir de uma configuração explícita com a slice de ambiente desativada, para que nenhum valor do Environment se infiltre no boot."
+   },
+   "source": "src/shared/http/index.ts",
+   "exampleSource": "src/shared/http/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/shared/http",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/shared/http/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "web",
+   "category": "web",
+   "name": "Web search & fetch",
+   "subpaths": [
+    "./web"
+   ],
+   "importPath": "@decaf-ts/integrations/web",
+   "description": {
+    "en": "Provider-based web search and page fetch with a URL allowlist/egress policy and typed results.",
+    "pt": "Pesquisa e fetch web baseados em fornecedores com allowlist de URL/política de egress e resultados tipados."
+   },
+   "keyApis": [
+    "WebService",
+    "WebSearchProvider",
+    "WebFetchProvider",
+    "normalizeAllowlist"
+   ],
+   "lang": "ts",
+   "example": "import { WebSearchProvider } from \"@decaf-ts/integrations/web\";",
+   "whatThisDoes": {
+    "en": "Imports WebService from @decaf-ts/integrations/web; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa WebService a partir de @decaf-ts/integrations/web; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/web/index.ts",
+   "exampleSource": "src/web/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/web",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/web/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "docker",
+   "category": "infra",
+   "name": "Docker Compose",
+   "subpaths": [
+    "./docker"
+   ],
+   "importPath": "@decaf-ts/integrations/docker",
+   "description": {
+    "en": "Docker Compose orchestration service to bring local containerized dependencies up/down, wait for health and read logs.",
+    "pt": "Serviço de orquestração Docker Compose para subir/descer dependências localmente contentorizadas, esperar por saúde e ler logs."
+   },
+   "keyApis": [
+    "DockerComposeService"
+   ],
+   "lang": "ts",
+   "example": "import { DockerComposeService } from \"@decaf-ts/integrations/docker\";\n\nconst compose = new DockerComposeService();\nawait compose.initialize({ composeFile: \"docker/compose.yml\" });\nawait compose.up();\n// ... run against the stack\nawait compose.down();",
+   "whatThisDoes": {
+    "en": "Brings a local Docker Compose stack up for a test run and tears it down afterwards.",
+    "pt": "Sobe uma stack Docker Compose local para um teste e desmonta-a no fim."
+   },
+   "source": "src/docker/index.ts",
+   "exampleSource": "src/docker/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/docker",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/docker/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  },
+  {
+   "id": "kibana",
+   "category": "infra",
+   "name": "Kibana provisioning",
+   "subpaths": [
+    "./kibana"
+   ],
+   "importPath": "@decaf-ts/integrations/kibana",
+   "description": {
+    "en": "Provisions Kibana spaces, data views, roles and dashboards, with a fluent KibanaIndexBuilder for index patterns.",
+    "pt": "Provisiona espaços, data views, roles e dashboards do Kibana, com um KibanaIndexBuilder fluente para index patterns."
+   },
+   "keyApis": [
+    "KibanaIndexBuilder",
+    "KibanaSetupConfig",
+    "KibanaSpaceConfig"
+   ],
+   "lang": "ts",
+   "example": "import { KibanaIndexBuilder } from \"@decaf-ts/integrations/kibana\";",
+   "whatThisDoes": {
+    "en": "Imports KibanaIndexBuilder from @decaf-ts/integrations/kibana; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa KibanaIndexBuilder a partir de @decaf-ts/integrations/kibana; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/kibana/index.ts",
+   "exampleSource": "src/kibana/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/kibana",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/kibana/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "fs",
+   "category": "runtime",
+   "name": "Filesystem search & patch",
+   "subpaths": [
+    "./fs"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Glob and grep search over the filesystem (ripgrep-backed, bounded output) plus patch helpers.",
+    "pt": "Pesquisa glob e grep no sistema de ficheiros (suportada em ripgrep, saída limitada) e helpers de patch."
+   },
+   "keyApis": [
+    "GlobSearchInput",
+    "GrepSearchInput",
+    "SearchRunOptions"
+   ],
+   "lang": "ts",
+   "example": "import { GlobSearchInput } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports GlobSearchInput from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa GlobSearchInput a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/fs/index.ts",
+   "exampleSource": "src/fs/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/fs",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/fs/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "jobs",
+   "category": "runtime",
+   "name": "Job registry",
+   "subpaths": [
+    "./jobs"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Job registry, ring buffer, channels and event hooks for tracking long-running job output.",
+    "pt": "Registo de jobs, ring buffer, canais e hooks de eventos para acompanhar a saída de jobs de longa duração."
+   },
+   "keyApis": [
+    "JobRegistry",
+    "JobSpec",
+    "JobHandle",
+    "JobEvents"
+   ],
+   "lang": "ts",
+   "example": "import { JobRegistry } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports JobRegistry from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa JobRegistry a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/jobs/index.ts",
+   "exampleSource": "src/jobs/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/jobs",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/jobs/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "lsp",
+   "category": "runtime",
+   "name": "LSP provider",
+   "subpaths": [
+    "./lsp"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Language Server Protocol provider and connection with async framing, translation and typed query results.",
+    "pt": "Fornecedor e ligação Language Server Protocol com framing assíncrono, tradução e resultados de consulta tipados."
+   },
+   "keyApis": [
+    "LspProvider",
+    "LspServerConfig",
+    "LspQueryResult"
+   ],
+   "lang": "ts",
+   "example": "import { LspProvider } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports LspProvider from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa LspProvider a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/lsp/index.ts",
+   "exampleSource": "src/lsp/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/lsp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/lsp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "mcp",
+   "category": "runtime",
+   "name": "MCP client",
+   "subpaths": [
+    "./mcp"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Model Context Protocol client and manager: server configs, tool and resource descriptors and typed results.",
+    "pt": "Cliente e gestor Model Context Protocol: configurações de servidor, descritores de ferramentas e recursos e resultados tipados."
+   },
+   "keyApis": [
+    "McpClient",
+    "McpManager",
+    "McpServerConfig",
+    "McpToolResult"
+   ],
+   "lang": "ts",
+   "example": "import { McpClient } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports McpClient from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa McpClient a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/mcp/index.ts",
+   "exampleSource": "src/mcp/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/mcp",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/mcp/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "process",
+   "category": "runtime",
+   "name": "Process management",
+   "subpaths": [
+    "./process"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Managed child-process spawning with bounded output buffers, failure details and typed process errors.",
+    "pt": "Spawn de processos filho geridos com buffers de saída limitados, detalhes de falha e erros de processo tipados."
+   },
+   "keyApis": [
+    "ProcessManager",
+    "ProcessSpawnSpec",
+    "ProcessResult"
+   ],
+   "lang": "ts",
+   "example": "import { ProcessManager } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports ProcessManager from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa ProcessManager a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/process/index.ts",
+   "exampleSource": "src/process/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/process",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/process/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "pty",
+   "category": "runtime",
+   "name": "PTY sessions",
+   "subpaths": [
+    "./pty"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Pseudo-terminal session service with screen snapshots, bounded retention and typed read/send results.",
+    "pt": "Serviço de sessões de pseudo-terminal com snapshots de ecrã, retenção limitada e resultados de leitura/envio tipados."
+   },
+   "keyApis": [
+    "PtySessionService",
+    "PtySpawnRequest",
+    "PtyScreenSnapshot"
+   ],
+   "lang": "ts",
+   "example": "import { PtySessionService } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports PtySessionService from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa PtySessionService a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/pty/index.ts",
+   "exampleSource": "src/pty/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/pty",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/pty/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "sandbox",
+   "category": "runtime",
+   "name": "Sandbox",
+   "subpaths": [
+    "./sandbox"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Sandboxed process execution with modes, policies, runner probes (Landlock) and confined argv.",
+    "pt": "Execução de processos em sandbox com modos, políticas, sondas de runner (Landlock) e argv confinado."
+   },
+   "keyApis": [
+    "SandboxRunner",
+    "SandboxPolicy",
+    "LocalSandboxProvider",
+    "isSandboxMode"
+   ],
+   "lang": "ts",
+   "example": "import { SandboxProvider } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports LocalSandboxProvider from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa LocalSandboxProvider a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/sandbox/index.ts",
+   "exampleSource": "src/sandbox/index.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/sandbox",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/sandbox/index.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "utils",
+   "category": "runtime",
+   "name": "Shared utilities",
+   "subpaths": [
+    "./utils"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Shared helpers used across integrations, including execWithLogging for command execution with decaf logging.",
+    "pt": "Helpers partilhados usados em integrations, incluindo execWithLogging para execução de comandos com logging decaf."
+   },
+   "keyApis": [
+    "execWithLogging"
+   ],
+   "lang": "ts",
+   "example": "import { execWithLogging } from \"@decaf-ts/integrations\";",
+   "whatThisDoes": {
+    "en": "Imports execWithLogging from @decaf-ts/integrations; the entrypoint has no inline usage example at HEAD.",
+    "pt": "Importa execWithLogging a partir de @decaf-ts/integrations; o entrypoint não tem exemplo de uso inline no HEAD."
+   },
+   "source": "src/utils.ts",
+   "exampleSource": "src/utils.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/utils",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/utils.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": false,
+   "exampleKind": "import",
+   "gap": null
+  },
+  {
+   "id": "timeout",
+   "category": "runtime",
+   "name": "Timeouts & deadlines",
+   "subpaths": [
+    "./timeout"
+   ],
+   "importPath": "@decaf-ts/integrations",
+   "description": {
+    "en": "Timeout helpers: clampTimeout, Deadline/deadline and timeoutOf with a typed TimeoutReason.",
+    "pt": "Helpers de timeout: clampTimeout, Deadline/deadline e timeoutOf com um TimeoutReason tipado."
+   },
+   "keyApis": [
+    "clampTimeout",
+    "Deadline",
+    "deadline",
+    "timeoutOf"
+   ],
+   "lang": "ts",
+   "example": "import { clampTimeout, deadline, timeoutOf } from \"@decaf-ts/integrations\";\n\n// clamp a requested timeout against a default and a hard ceiling\nconst timeoutMs = clampTimeout(requested, 5_000, 60_000);\nconst gate = deadline(undefined, timeoutMs, \"request\");\n\n// ... later, classify an abort reason\nconst reason = timeoutOf(gate.signal, \"request\");\ngate.dispose();",
+   "whatThisDoes": {
+    "en": "Clamps a caller-supplied timeout to a safe range, opens an abort deadline and classifies the resulting timeout reason.",
+    "pt": "Limita um timeout fornecido pelo chamador a um intervalo seguro, abre um deadline de abort e classifica o motivo do timeout resultante."
+   },
+   "source": "src/timeout.ts",
+   "exampleSource": "src/timeout.ts",
+   "github": "https://github.com/decaf-ts/integrations/tree/583c217/src/timeout",
+   "docs": "https://github.com/decaf-ts/integrations/blob/583c217/src/timeout.ts",
+   "docsLabel": "JSDoc / source",
+   "exampleGrounded": true,
+   "exampleKind": "usage",
+   "gap": null
+  }
+ ],
+ "gaps": [
+  {
+   "id": "browser",
+   "name": "Browser automation",
+   "subpath": "./browser",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "cache",
+   "name": "Cache",
+   "subpath": "./cache",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "web",
+   "name": "Web search & fetch",
+   "subpath": "./web",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "a2a",
+   "name": "Agent-to-Agent (A2A)",
+   "subpath": "./a2a",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "knowledge",
+   "name": "Knowledge base",
+   "subpath": "./knowledge",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "compression",
+   "name": "Compression",
+   "subpath": "./compression",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "comms-imap",
+   "name": "IMAP mailboxes",
+   "subpath": "./comms/imap",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "triggers",
+   "name": "Triggers (aggregate)",
+   "subpath": "./triggers",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "triggers-file",
+   "name": "File watch",
+   "subpath": "./triggers/file",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "triggers-ical",
+   "name": "iCalendar",
+   "subpath": "./triggers/ical",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "triggers-rss",
+   "name": "RSS / Atom",
+   "subpath": "./triggers/rss",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "kibana",
+   "name": "Kibana provisioning",
+   "subpath": "./kibana",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "keycloak",
+   "name": "Keycloak",
+   "subpath": "./keycloak",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "nest",
+   "name": "Nest auth",
+   "subpath": "./nest",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "loader",
+   "name": "Dynamic loader",
+   "subpath": "./loader",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "feature-flags",
+   "name": "Feature flags",
+   "subpath": "./feature-flags",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "user-requests",
+   "name": "User requests",
+   "subpath": "./user-requests",
+   "reason": {
+    "en": "This entrypoint is a flat `export *` re-export; the symbols are defined in @decaf-ts/ui-decorators/user-requests, not in integrations source at HEAD.",
+    "pt": "Este entrypoint é uma reexportação plana `export *`; os símbolos são definidos em @decaf-ts/ui-decorators/user-requests, não no código-fonte de integrations no HEAD."
+   }
+  },
+  {
+   "id": "secrets-aws",
+   "name": "AWS Secrets Manager",
+   "subpath": "./secrets/aws",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-azure",
+   "name": "Azure Key Vault",
+   "subpath": "./secrets/azure",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-gcp",
+   "name": "Google Secret Manager",
+   "subpath": "./secrets/gcp",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-onepassword",
+   "name": "1Password",
+   "subpath": "./secrets/onepassword",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-vault",
+   "name": "HashiCorp Vault",
+   "subpath": "./secrets/vault",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-kubernetes",
+   "name": "Kubernetes Secrets",
+   "subpath": "./secrets/kubernetes",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob",
+   "name": "Blob (aggregate)",
+   "subpath": "./blob",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob-s3",
+   "name": "S3-compatible (AWS S3, MinIO, R2)",
+   "subpath": "./blob/s3",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob-azure",
+   "name": "Azure Blob Storage",
+   "subpath": "./blob/azure",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob-gcp",
+   "name": "Google Cloud Storage",
+   "subpath": "./blob/gcp",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob-local",
+   "name": "Local filesystem",
+   "subpath": "./blob/local",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "blob-memory",
+   "name": "In-memory",
+   "subpath": "./blob/memory",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "calendar",
+   "name": "Calendar core",
+   "subpath": "./calendar",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "sftp",
+   "name": "SFTP (aggregate)",
+   "subpath": "./sftp",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "sftp-aws",
+   "name": "AWS Transfer SFTP",
+   "subpath": "./sftp/aws",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "sftp-ssh2",
+   "name": "SSH2 SFTP",
+   "subpath": "./sftp/ssh2",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "plugins-kibana",
+   "name": "Kibana embed plugin",
+   "subpath": "./plugins/kibana",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "plugins-superset",
+   "name": "Superset embed plugin",
+   "subpath": "./plugins/superset",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "utils",
+   "name": "Shared utilities",
+   "subpath": "./utils",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "process",
+   "name": "Process management",
+   "subpath": "./process",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "fs",
+   "name": "Filesystem search & patch",
+   "subpath": "./fs",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "jobs",
+   "name": "Job registry",
+   "subpath": "./jobs",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "pty",
+   "name": "PTY sessions",
+   "subpath": "./pty",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "sandbox",
+   "name": "Sandbox",
+   "subpath": "./sandbox",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "mcp",
+   "name": "MCP client",
+   "subpath": "./mcp",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "lsp",
+   "name": "LSP provider",
+   "subpath": "./lsp",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  },
+  {
+   "id": "secrets-credentials",
+   "name": "Credentials",
+   "subpath": "./secrets/credentials",
+   "reason": {
+    "en": "No inline usage example is grounded at HEAD; a grounded import of a real exported symbol is shown instead.",
+    "pt": "Não existe um exemplo de uso inline fundamentado no HEAD; é apresentada uma importação fundamentada de um símbolo exportado real."
+   }
+  }
+ ]
+}

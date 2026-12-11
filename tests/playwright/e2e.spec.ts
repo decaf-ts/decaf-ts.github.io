@@ -1,21 +1,75 @@
 /**
- * E2E suite: the built app must render every routed page, in all four locales,
- * with the correct localized strings, navigation, locale switching, footer
- * placement and clean console/runtime behaviour.
+ * Rev-5 E2E route + locale smoke suite for the built app.
  *
- * Routed pages (11): index, modules, features, tutorials, examples,
- * documentation, showcase, showcase/:id, apps, news and community.
+ * The rev-4 redesign replaced the round-2 `app-site-page` architecture with
+ * standalone routed page components and a persistent `app-site-footer`, so this
+ * suite targets that shell directly: every routed page renders a main landmark
+ * and an h1 with no console/page errors, the four locales resolve their own
+ * copy, and the `/modules/integrations` alias redirects to `/integrations`.
+ *
+ * The rotating-slogan and app-showcase proof lives in `apps-slogans.spec.ts`.
  */
-import { test, expect, Page } from '@playwright/test';
-import {
-  locales,
-  appPages,
-  APP_URL,
-  APP_ROUTE,
-  SHOWCASE_DETAIL_ID,
-  switchLocaleApp,
-} from './fixtures';
+import { test, expect, type Page } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+import { APP_ROUTE } from './fixtures';
+
+const PROJECT_ROOT = fileURLToPath(new URL('../../', import.meta.url));
+
+type Catalog = Record<string, any>;
+
+/**
+ * Reads and parses a JSON catalog relative to the project root.
+ * @param {string} file - The project-relative JSON path.
+ * @returns {Catalog} The parsed catalog payload.
+ */
+function readCatalog(file: string): Catalog {
+  return JSON.parse(fs.readFileSync(path.join(PROJECT_ROOT, file), 'utf-8'));
+}
+
+const EN = readCatalog('scripts/catalogs/site-copy-en.json');
+const PT = readCatalog('scripts/catalogs/site-copy-pt.json');
+const MODULES: { name: string; title: Catalog }[] = readCatalog('src/assets/data/modules.json');
+const INTEGRATIONS = readCatalog('src/assets/data/integrations.json');
+
+const LOCALES = [
+  { code: 'en_us', catalog: EN },
+  { code: 'en_en', catalog: EN },
+  { code: 'pt_br', catalog: PT },
+  { code: 'pt_pt', catalog: PT },
+] as const;
+
+/** Routed pages exercised in EN. */
+const ROUTES = [
+  '',
+  'features',
+  'modules',
+  'modules/core',
+  'modules/for-angular',
+  'modules/for-express',
+  'integrations',
+  'plugins',
+  'documentation',
+  'showcase',
+  'apps',
+  'apps/flipbored',
+  'apps/harness',
+  'apps/docaf',
+  'user-stories',
+  'license',
+  'enterprise',
+  'news',
+  'community',
+  'faq',
+];
+
+/**
+ * Subscribes to a page's console errors and uncaught exceptions.
+ * @param {Page} page - The Playwright page to watch.
+ * @returns {string[]} A live array collecting the errors.
+ */
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on('console', (msg) => {
@@ -26,231 +80,196 @@ function collectErrors(page: Page): string[] {
 }
 
 /**
- * The routed page's localized h1, read from the locale fixture. The
- * `showcase/:id` route renders a content-owned highlight title instead of an
- * i18n-keyed page title, and the index hero is checked separately.
+ * Waits for the persistent site shell (nav, footer, main landmark, h1) to mount.
+ * @param {Page} page - The Playwright page.
+ * @returns {Promise<void>}
  */
-function pageTitle(pageName: string, locale: (typeof locales)[number]): string | undefined {
-  switch (pageName) {
-    case 'modules':
-      return locale.modulesTitle;
-    case 'documentation':
-      return locale.documentationTitle;
-    case 'showcase':
-      return locale.showcaseTitle;
-    case 'showcase-detail':
-      return locale.showcaseDetailTitle;
-    case 'apps':
-      return locale.appsTitle;
-    case 'news':
-      return locale.newsTitle;
-    case 'community':
-      return locale.communityTitle;
-    default:
-      return undefined;
-  }
+async function waitForShell(page: Page): Promise<void> {
+  await page.waitForSelector('main#main', { state: 'attached' });
+  await page.waitForSelector('.site-nav', { state: 'attached' });
+  await page.waitForSelector('.site-footer', { state: 'attached' });
+  await page.waitForSelector('h1', { state: 'visible' });
+  await page.waitForTimeout(500);
 }
 
-/** The routed pages whose layout renders the `SiteNavComponent` chrome. */
-function hasNav(pageName: string): boolean {
-  return pageName !== 'showcase-detail';
+/**
+ * Clicks the locale toggle for the requested language and waits for re-render.
+ * @param {Page} page - The Playwright page.
+ * @param {'EN'|'PT'} label - The locale button label to click.
+ * @returns {Promise<void>}
+ */
+async function switchLanguage(page: Page, label: 'EN' | 'PT'): Promise<void> {
+  await page
+    .locator('.site-nav__locale button')
+    .filter({ hasText: label })
+    .first()
+    .click();
+  await page.waitForTimeout(600);
 }
 
-async function waitForPage(page: Page): Promise<void> {
-  await page.waitForSelector('app-site-page, app-showcase-detail', { state: 'attached' });
+/**
+ * Resolves the English display title of a module from the roster fixture.
+ * @param {string} name - The module name.
+ * @returns {string} The English title, falling back to the name.
+ */
+function moduleTitle(name: string): string {
+  return MODULES.find((mod) => mod.name === name)?.title?.en || name;
 }
 
-async function expectFooterAtEnd(page: Page): Promise<void> {
-  await expect(page.locator('.site-section--footer, .site-section--footer-slim')).toHaveCount(1);
-  const order = await page.evaluate(() => {
-    const sections = Array.from(document.querySelectorAll('section.site-section, footer.site-section'));
-    if (!sections.length) return { ok: false, reason: 'no site sections' };
-    const last = sections[sections.length - 1];
-    const isFooter = last.classList.contains('site-section--footer') || last.classList.contains('site-section--footer-slim');
-    const modulesList = document.querySelector('app-modules-list');
-    const moduleBeforeFooter =
-      !modulesList ||
-      Boolean(modulesList.compareDocumentPosition(last as Node) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return {
-      ok: isFooter && moduleBeforeFooter,
-      reason: isFooter ? (moduleBeforeFooter ? 'ok' : 'footer before modules grid') : 'last section is not the footer',
-      lastClass: last.className,
-    };
-  });
-  expect(order.ok, `footer at end of modules page: ${order.reason} (last=${order.lastClass})`).toBe(true);
-}
-
-test.describe('web-page E2E', () => {
-  for (const locale of locales) {
-    test.describe(`locale ${locale.code}`, () => {
-      for (const pg of appPages) {
-        test(`${pg.name} page renders with localized content and no errors`, async ({
-          page,
-        }) => {
-          test.setTimeout(60_000);
-          const errors = collectErrors(page);
-          await page.goto(APP_ROUTE(pg.appPath, locale.code), { waitUntil: 'load' });
-          await waitForPage(page);
-          await page.waitForTimeout(1200);
-
-          if (pg.name === 'index') {
-            await expect(page.getByText(locale.hero)).toBeVisible();
-          }
-
-          const expectedTitle = pageTitle(pg.name, locale);
-          if (expectedTitle) {
-            await expect(page.getByRole('heading', { name: expectedTitle })).toBeVisible();
-          }
-
-          if (hasNav(pg.name)) {
-            await expect(page.locator('.site-nav__locale-button')).toBeVisible();
-          }
-
-          expect(errors).toEqual([]);
-        });
-      }
-
-      test('locale switcher button switches language in place', async ({ page }) => {
-        test.setTimeout(60_000);
-        const errors = collectErrors(page);
-        await page.goto(APP_ROUTE('documentation', locale.code), { waitUntil: 'load' });
-        await waitForPage(page);
-        await page.waitForTimeout(800);
-        await switchLocaleApp(page, 'en_us');
-        await expect(
-          page.getByRole('heading', { name: 'Documentation Hub' })
-        ).toBeVisible();
-        expect(errors).toEqual([]);
-      });
-
-      test('locale switcher switches a round-2 route to pt_br', async ({ page }) => {
-        test.setTimeout(60_000);
-        const errors = collectErrors(page);
-        await page.goto(APP_ROUTE('showcase', locale.code), { waitUntil: 'load' });
-        await waitForPage(page);
-        await page.waitForTimeout(800);
-        await switchLocaleApp(page, 'pt_br');
-        await expect(
-          page.getByRole('heading', { name: 'O Que o Decaf Faz, em Código' })
-        ).toBeVisible();
-        expect(errors).toEqual([]);
-      });
+test.describe('rev-5 route smoke', () => {
+  for (const route of ROUTES) {
+    test(`/${route} renders the shell, an h1 and no runtime errors`, async ({ page }) => {
+      const errors = collectErrors(page);
+      await page.goto(APP_ROUTE(route, 'en_us'), { waitUntil: 'load' });
+      await waitForShell(page);
+      await expect(page.locator('h1').first()).toBeVisible();
+      await expect(page.locator('.site-footer')).toHaveCount(1);
+      expect(errors).toEqual([]);
     });
   }
 
-  test('homepage loads without runtime errors', async ({ page }) => {
-    test.setTimeout(60_000);
+  test('/modules/core shows the grounded module title', async ({ page }) => {
+    await page.goto(APP_ROUTE('modules/core', 'en_us'), { waitUntil: 'load' });
+    await waitForShell(page);
+    await expect(page.locator('h1').first()).toHaveText(moduleTitle('core'));
+  });
+
+  test('/modules/integrations redirects to /integrations', async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto(`${APP_URL}/`, { waitUntil: 'load' });
-    await page.waitForSelector('.site-nav__locale-button', { state: 'attached' });
-    await page.waitForTimeout(1200);
+    await page.goto(APP_ROUTE('modules/integrations', 'en_us'), { waitUntil: 'load' });
+    await waitForShell(page);
+    expect(page.url()).toContain('/integrations');
+    await expect(page.locator('h1').first()).toHaveText(EN.integrations.title);
+    await expect(page.locator('article[id^="int-"]')).toHaveCount(INTEGRATIONS.integrations.length);
     expect(errors).toEqual([]);
   });
 
-  test('all routed pages navigate via the SPA router', async ({ page }) => {
-    test.setTimeout(120_000);
+  test('an unknown route renders the not-found page', async ({ page }) => {
     const errors = collectErrors(page);
-    for (const pg of appPages) {
-      await page.goto(APP_ROUTE(pg.appPath, 'en_us'), { waitUntil: 'load' });
-      await waitForPage(page);
-      expect(await page.locator('app-site-page, app-showcase-detail').count()).toBeGreaterThan(0);
-    }
+    await page.goto(APP_ROUTE('this-route-does-not-exist', 'en_us'), { waitUntil: 'load' });
+    await waitForShell(page);
+    await expect(page.locator('h1').first()).toHaveText(EN.not_found.title);
     expect(errors).toEqual([]);
   });
+});
 
-  test('showcase detail route resolves a highlight and links back to /showcase', async ({
-    page,
-  }) => {
-    test.setTimeout(60_000);
+test.describe('rev-5 locales', () => {
+  for (const locale of LOCALES) {
+    test(`${locale.code} renders localized home and apps copy`, async ({ page }) => {
+      const errors = collectErrors(page);
+      await page.goto(APP_ROUTE('', locale.code), { waitUntil: 'load' });
+      await waitForShell(page);
+      await expect(page.locator('h1').first()).toHaveText(locale.catalog.hero.title);
+
+      await page.goto(APP_ROUTE('apps', locale.code), { waitUntil: 'load' });
+      await waitForShell(page);
+      await expect(page.locator('h1').first()).toHaveText(locale.catalog.apps.title);
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test('the nav language toggle switches copy in place', async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto(APP_ROUTE(`showcase/${SHOWCASE_DETAIL_ID}`, 'en_us'), { waitUntil: 'load' });
-    await waitForPage(page);
-    await page.waitForTimeout(1200);
-    await expect(page.locator('.showcase-detail__title')).toHaveText('Extensible Decoration');
-    await expect(page.locator('.showcase-detail__back')).toBeVisible();
-    await page.locator('.showcase-detail__back').click();
-    await page.waitForURL(/\/showcase(\?|$)/);
-    await expect(
-      page.getByRole('heading', { name: 'What Decaf Does, In Code' })
-    ).toBeVisible();
+    await page.goto(APP_ROUTE('apps', 'en_us'), { waitUntil: 'load' });
+    await waitForShell(page);
+    await expect(page.locator('h1').first()).toHaveText(EN.apps.title);
+    await switchLanguage(page, 'PT');
+    await expect(page.locator('h1').first()).toHaveText(PT.apps.title);
+    await switchLanguage(page, 'EN');
+    await expect(page.locator('h1').first()).toHaveText(EN.apps.title);
     expect(errors).toEqual([]);
   });
+});
 
-  test('modules page renders the footer AFTER the module grid (footer at END)', async ({
-    page,
-  }) => {
-    test.setTimeout(60_000);
-    await page.goto(APP_ROUTE('modules', 'en_us'), { waitUntil: 'load' });
-    await page.waitForSelector('.site-nav__locale-button', { state: 'attached' });
-    await page.waitForTimeout(1500);
-    await expectFooterAtEnd(page);
-  });
+/** Viewport that reproduced the SAA-3559 mobile horizontal-overflow defect. */
+const MOBILE_VIEWPORT = { width: 390, height: 844 };
 
-  test('header uses one continuous section gradient and the Plus Jakarta h1', async ({
-    page,
-  }) => {
-    test.setTimeout(60_000);
-    await page.goto(APP_ROUTE('', 'en_us'), { waitUntil: 'load' });
-    await page.waitForTimeout(1500);
+/**
+ * Navigates to a route at the current viewport and reports its horizontal
+ * overflow metrics. Used by the mobile regression checks below.
+ * @param {Page} page - The Playwright page.
+ * @param {string} routePath - The route path relative to the app root.
+ * @param {string} locale - The locale code appended as `?lang=`.
+ * @returns {Promise<{scrollWidth:number, innerWidth:number}>} The measured widths.
+ */
+async function measureHorizontalOverflow(
+  page: Page,
+  routePath: string,
+  locale: string,
+): Promise<{ scrollWidth: number; innerWidth: number }> {
+  await page.goto(APP_ROUTE(routePath, locale), { waitUntil: 'load' });
+  await waitForShell(page);
+  return page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+}
 
-    const heroBg = await page
-      .locator('.site-section--hero')
-      .evaluate((el) => getComputedStyle(el).backgroundImage)
-      .catch(() => null);
+/**
+ * Regression guard for the SAA-3559 defect: at 390x844 the
+ * `/modules/core?lang=en_us` `#exports` subsection for
+ * `Migrations/SemverMigrationVersioning` pushed the document `scrollWidth`
+ * past the viewport because the long token never wrapped. Every routed module
+ * page must stay within the viewport, in both EN and PT.
+ */
+test.describe('rev-5 mobile horizontal overflow (390x844)', () => {
+  for (const locale of ['en_us', 'pt_br'] as const) {
+    test(`every module route fits the ${locale} viewport without horizontal overflow`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(MOBILE_VIEWPORT);
+      const overflows: string[] = [];
+      for (const mod of MODULES) {
+        const routePath = `modules/${mod.name}`;
+        const { scrollWidth, innerWidth } = await measureHorizontalOverflow(
+          page,
+          routePath,
+          locale,
+        );
+        if (scrollWidth > innerWidth + 1) {
+          overflows.push(
+            `${routePath}: documentElement.scrollWidth=${scrollWidth} > window.innerWidth=${innerWidth}`,
+          );
+        }
+      }
+      expect(
+        overflows,
+        `Horizontal overflow at 390x844 (${locale}):\n${overflows.join('\n')}`,
+      ).toEqual([]);
+    });
 
-    expect(heroBg).toContain('linear-gradient');
+    test(`/modules/core Migrations/SemverMigrationVersioning export fits the ${locale} viewport`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(MOBILE_VIEWPORT);
+      await page.goto(APP_ROUTE('modules/core', locale), { waitUntil: 'load' });
+      await waitForShell(page);
 
-    const hasPageHero = (await page.locator('.site-section--page-hero').count()) > 0;
-    if (hasPageHero) {
-      const pageHeroBg = await page
-        .locator('.site-section--page-hero')
-        .first()
-        .evaluate((el) => getComputedStyle(el).backgroundImage);
-      expect(pageHeroBg).toContain('linear-gradient');
-    }
+      const target = page.locator('#export-migrations-SemverMigrationVersioning');
+      await expect(target).toHaveCount(1);
+      await expect(target.locator('h3.api-item__name')).toBeVisible();
+      await expect(target.locator('p.api-item__path')).toBeVisible();
 
-    const h1 = page.locator(
-      '.site-section--page-hero #page-hero-title, .site-section__hero-title'
-    );
-    await expect(h1.first()).toBeVisible();
-    const style = await h1
-      .first()
-      .evaluate((el) => {
-        const s = getComputedStyle(el);
+      const metrics = await target.evaluate((el) => {
+        const article = el.getBoundingClientRect();
+        const name = el.querySelector('h3.api-item__name')?.getBoundingClientRect();
+        const path = el.querySelector('p.api-item__path')?.getBoundingClientRect();
         return {
-          font: s.fontFamily,
-          weight: s.fontWeight,
-          lineHeight: s.lineHeight,
-          fontSize: s.fontSize,
+          innerWidth: window.innerWidth,
+          scrollWidth: document.documentElement.scrollWidth,
+          articleRight: article.right,
+          nameRight: name ? name.right : null,
+          pathRight: path ? path.right : null,
         };
       });
-    expect(style.font).toContain('Plus Jakarta Sans');
-    expect(style.weight).toBe('700');
 
-    // The index hero h1 must match the www-mock's actual Tailwind-CDN
-    // rendering (AC #1: pixel-perfect to the mock), not the spec intent.
-    // The mock class is `text-6xl md:text-7xl lg:text-8xl leading-tight`.
-    // Tailwind Play CDN's per-size `line-height` on `text-7xl`/`text-8xl`
-    // (both `1`) overrides `leading-tight` (1.25) at md+, but `leading-tight`
-    // wins at mobile. The app reproduces this exactly (see
-    // site-section.component.scss `&__hero-title`), so the expected ratio is
-    // 1.25 at mobile and 1.0 at md+.
-    const heroTitle = h1.first();
-    for (const [label, vp, expectedRatio] of [
-      ['mobile (390)', { width: 390, height: 844 }, 1.25],
-      ['md (768)', { width: 768, height: 1024 }, 1.0],
-      ['lg (1280)', { width: 1280, height: 800 }, 1.0],
-    ] as const) {
-      await page.setViewportSize(vp);
-      await page.waitForTimeout(150);
-      const ratio = await heroTitle.evaluate((el) => {
-        const s = getComputedStyle(el);
-        return parseFloat(s.lineHeight) / parseFloat(s.fontSize);
-      });
-      expect(ratio, `hero h1 line-height/font-size ratio at ${label}`).toBeCloseTo(
-        expectedRatio,
-        1
-      );
-    }
-  });
+      const detail = `/modules/core SemverMigrationVersioning (${locale}) ${JSON.stringify(
+        metrics,
+      )}`;
+      expect(metrics.scrollWidth, detail).toBeLessThanOrEqual(metrics.innerWidth + 1);
+      expect(metrics.articleRight, detail).toBeLessThanOrEqual(metrics.innerWidth + 1);
+      expect(metrics.nameRight, detail).toBeLessThanOrEqual(metrics.innerWidth + 1);
+      expect(metrics.pathRight, detail).toBeLessThanOrEqual(metrics.innerWidth + 1);
+    });
+  }
 });

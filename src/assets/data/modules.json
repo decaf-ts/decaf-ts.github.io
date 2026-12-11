@@ -7938,12 +7938,12 @@
    "pt": "Next.js"
   },
   "summary": {
-   "en": "A Decaf rendering engine for Next.js: model-driven pages and layouts.",
-   "pt": "Um motor de renderização Decaf para Next.js: páginas e layouts dirigidos por modelo."
+   "en": "The decaf-ts rendering engine for Next.js.",
+   "pt": "O motor de renderização decaf-ts para Next.js."
   },
   "description": {
-   "en": "for-nextjs is the Decaf rendering engine for Next.js. It bridges ui-decorators models with the Next.js app router, providing a layout and page scaffold (src/app/layout.tsx and src/app/page.tsx) that renders decorated models through the Decaf rendering pipeline. It is one of the framework rendering engines alongside for-angular and for-react. The published workdocs still use the ts-workspace template README, so this page is sourced from the module source and package metadata; there is no published docs page.\n\n### Capabilities\n\n- **Next.js rendering engine** — Renders ui-decorators models through the Next.js app router.\n- **App router scaffold** — layout.tsx and page.tsx wired to Decaf rendering.\n- **Model-driven pages** — Pages render from decorated models rather than hardcoded markup.",
-   "pt": "for-nextjs é o motor de renderização Decaf para Next.js. Conecta modelos ui-decorators ao app router do Next.js, fornecendo um scaffold de layout e página (src/app/layout.tsx e src/app/page.tsx) que renderiza modelos decorados pelo pipeline de renderização Decaf. É um dos motores de renderização de framework, ao lado de for-angular e for-react. O workdocs publicado ainda usa o README do template ts-workspace, então esta página é baseada no código-fonte e nos metadados do pacote; não há página de docs publicada.\n\n### Capabilities\n\n- **Motor de renderização Next.js** — Renderiza modelos ui-decorators pelo app router do Next.js.\n- **Scaffold do app router** — layout.tsx e page.tsx conectados à renderização Decaf.\n- **Páginas dirigidas por modelo** — Páginas renderizam a partir de modelos decorados em vez de markup fixo."
+   "en": "`@decaf-ts/for-nextjs` is the decaf-ts Next.js package. At the pinned commit (`de582a7`) it ships a Next.js app-router scaffold (`src/app/layout.tsx` and `src/app/page.tsx`) on the decaf dependency set. It is still the default `create-next-app` scaffold and no Decaf-specific rendering entrypoint or public API is present yet, so the package API surface is recorded in the gap register instead of being described here.",
+   "pt": "`@decaf-ts/for-nextjs` é o pacote Next.js do decaf-ts. No commit fixado (`de582a7`) ele fornece um scaffold do app router do Next.js (`src/app/layout.tsx` e `src/app/page.tsx`) sobre o conjunto de dependências decaf. Ainda é o scaffold padrão do `create-next-app` e nenhum entrypoint de renderização ou API pública específica do Decaf está presente, então a superfície de API do pacote é registrada no gap register em vez de descrita aqui."
   },
   "links": {
    "repo": "https://github.com/decaf-ts/for-nextjs",
@@ -7951,119 +7951,9 @@
    "githubPages": null,
    "storyboard": null
   },
-  "features": [
-   {
-    "title": {
-     "en": "Next.js rendering engine",
-     "pt": "Motor de renderização Next.js"
-    },
-    "description": {
-     "en": "Renders ui-decorators models through the Next.js app router.",
-     "pt": "Renderiza modelos ui-decorators pelo app router do Next.js."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Render the app-router scaffold",
-       "pt": "Renderizar o scaffold do app router"
-      },
-      "context": {
-       "en": "The package ships a Next.js app-router layout and page wired to the Decaf dependency set.",
-       "pt": "O pacote fornece um layout e uma página do app router do Next.js conectados ao conjunto de dependências Decaf."
-      },
-      "lang": "tsx",
-      "code": "// src/app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "App router scaffold",
-     "pt": "Scaffold do app router"
-    },
-    "description": {
-     "en": "layout.tsx and page.tsx wired to Decaf rendering.",
-     "pt": "layout.tsx e page.tsx conectados à renderização Decaf."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Start the development server",
-       "pt": "Iniciar o servidor de desenvolvimento"
-      },
-      "context": {
-       "en": "Run the Next.js dev server against the scaffold.",
-       "pt": "Execute o servidor de desenvolvimento do Next.js sobre o scaffold."
-      },
-      "lang": "bash",
-      "code": "npm run dev"
-     }
-    ]
-   },
-   {
-    "title": {
-     "en": "Model-driven pages",
-     "pt": "Páginas dirigidas por modelo"
-    },
-    "description": {
-     "en": "Pages render from decorated models rather than hardcoded markup.",
-     "pt": "Páginas renderizam a partir de modelos decorados em vez de markup fixo."
-    },
-    "examples": [
-     {
-      "title": {
-       "en": "Render the app-router scaffold",
-       "pt": "Renderizar o scaffold do app router"
-      },
-      "context": {
-       "en": "The package ships a Next.js app-router layout and page wired to the Decaf dependency set.",
-       "pt": "O pacote fornece um layout e uma página do app router do Next.js conectados ao conjunto de dependências Decaf."
-      },
-      "lang": "tsx",
-      "code": "// src/app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}"
-     }
-    ]
-   }
-  ],
-  "examples": [
-   {
-    "title": {
-     "en": "Render the app-router scaffold",
-     "pt": "Renderizar o scaffold do app router"
-    },
-    "context": {
-     "en": "The package ships a Next.js app-router layout and page wired to the Decaf dependency set.",
-     "pt": "O pacote fornece um layout e uma página do app router do Next.js conectados ao conjunto de dependências Decaf."
-    },
-    "lang": "tsx",
-    "code": "// src/app/layout.tsx\nexport default function RootLayout({ children }: { children: React.ReactNode }) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}"
-   },
-   {
-    "title": {
-     "en": "Start the development server",
-     "pt": "Iniciar o servidor de desenvolvimento"
-    },
-    "context": {
-     "en": "Run the Next.js dev server against the scaffold.",
-     "pt": "Execute o servidor de desenvolvimento do Next.js sobre o scaffold."
-    },
-    "lang": "bash",
-    "code": "npm run dev"
-   }
-  ],
-  "tutorials": [
-   {
-    "title": {
-     "en": "Render a model page",
-     "pt": "Renderizar uma página de modelo"
-    },
-    "summary": {
-     "en": "Register the rendering engine and render a decorated model in page.tsx.",
-     "pt": "Registre o motor de renderização e renderize um modelo decorado em page.tsx."
-    },
-    "code": ""
-   }
-  ],
+  "features": [],
+  "examples": [],
+  "tutorials": [],
   "license": "MPL-2.0",
   "category": "ui"
  },

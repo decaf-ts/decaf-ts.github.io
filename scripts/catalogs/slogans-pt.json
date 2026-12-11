@@ -1,0 +1,140 @@
+{
+  "global": [
+    "Decaf: menos boilerplate, mais entregas.",
+    "Um modelo. Todas as bases de dados. Todas as UIs.",
+    "TypeScript primeiro. Independente de framework.",
+    "Modelos são a arquitetura."
+  ],
+  "utils": [
+    "Sem cafeína, sem caos. Só código limpo.",
+    "Sabor completo, sem nervos. É o Decaf-TS."
+  ],
+  "logging": [
+    "Logging Decaf-TS: registe os erros sem acelerar o coração.",
+    "Registos que sussurram, não gritam — edição decaf."
+  ],
+  "testing": [
+    "Testes Decaf-TS: evidência, não adivinhação.",
+    "Falhe alto, reporte com clareza."
+  ],
+  "decoration": [
+    "Decore o código como se fosse a uma festa TypeScript.",
+    "Metadados, mas com estilo."
+  ],
+  "decorator-validation": [
+    "Validação à porta de casa, sem drama em produção.",
+    "Modelos válidos, noites tranquilas."
+  ],
+  "injectable-decorators": [
+    "Injeção de dependências sem fios cruzados.",
+    "Singletons calmos, testes limpos."
+  ],
+  "as-zod": [
+    "Os seus tipos TypeScript merecem mais do que surpresas em runtime.",
+    "Modelos decorados, esquemas Zod — uma só verdade."
+  ],
+  "db-decorators": [
+    "O guarda-roupa do seu modelo: arrumado, tipado, decaf.",
+    "Decore os dados para o código não precisar de cafeína."
+  ],
+  "transactional-decorators": [
+    "Transações que fecham a porta antes de o caos entrar.",
+    "Bloqueios coordenados, contexto tranquilo."
+  ],
+  "core": [
+    "Adaptadores ligam-se. Você relaxa. É assim tão decaf.",
+    "Persistência, repositórios e serviços — o centro calmo."
+  ],
+  "crypto": [
+    "Cifre o campo, não a aplicação inteira.",
+    "Segredos ficam secretos. Mesmo em repouso."
+  ],
+  "for-http": [
+    "HTTP adapter: a versão decaf da ligação ao backend.",
+    "REST tipado, sem correria."
+  ],
+  "ui-decorators": [
+    "UI-Adapters opcionais. Decaf-calm obrigatório.",
+    "Um modelo, todas as telas."
+  ],
+  "cli": [
+    "Scripts que servem funcionalidades, não adrenalina.",
+    "Comandos claros, terminal calmo."
+  ],
+  "for-couchdb": [
+    "CouchDB adapter: persistência com revisões e sem pressa.",
+    "Documentos sincronizados, mente descansada."
+  ],
+  "for-nano": [
+    "Decaf-TS + Nano: a forma mais pequena de ligar à base mais calma.",
+    "Cliente minúsculo. Calma enorme."
+  ],
+  "for-pouch": [
+    "PouchDB adapter: a versão decaf do hustle local de dados.",
+    "Dados locais que ficam onde devem."
+  ],
+  "for-typeorm": [
+    "TypeORM adapter: os seus modelos em modo decaf total.",
+    "SQL tipado, sem duplicação."
+  ],
+  "for-fabric": [
+    "Fabric adapter: onde os dados encontram governança e decaf.",
+    "Contratos e chaincode, com calma."
+  ],
+  "for-nest": [
+    "Guards, interceptors e paz de espírito decaf.",
+    "NestJS com contexto e sem fricção."
+  ],
+  "styles": [
+    "Estilos partilhados, paleta calma.",
+    "Tokens de design, uma só fonte de verdade."
+  ],
+  "integrations": [
+    "Ligue a plataforma, não a funcionalidade.",
+    "Keycloak, Docker, blobs e flags — uma só camada."
+  ],
+  "as-graph": [
+    "Grafos que consegue raciocinar.",
+    "Nós, portas e arestas — tipados."
+  ],
+  "for-angular": [
+    "Quando a UI se adapta, você relaxa.",
+    "Componentes standalone, modelos como contrato."
+  ],
+  "for-react-native": [
+    "Adapter React Native que saboreia, não atropela.",
+    "Mobile decaf, do modelo ao ecrã."
+  ],
+  "for-drizzle": [
+    "SQL decorado — não duplicado.",
+    "O seu esquema, as suas queries, modelos decaf."
+  ],
+  "weaver": [
+    "Tecer contratos Fabric a partir de TypeScript.",
+    "Chaincode sem a corrente de dor."
+  ],
+  "with-ai": [
+    "O seu harness de IA, fluente em decaf.",
+    "Skills, agentes e MCP — incluídos no framework."
+  ],
+  "reusable-actions": [
+    "CI que se escreve uma vez e corre em todo o lado.",
+    "Um workflow, todos os repositórios."
+  ],
+  "for-nextjs": [
+    "Server components, modelos decaf.",
+    "O mesmo modelo renderiza no edge do Next."
+  ],
+  "for-express": [
+    "Rotas Express, calma decaf.",
+    "Middleware sem derretimento."
+  ],
+  "for-os": [
+    "Canalização do sistema operativo, em modo decaf.",
+    "Ficheiros, processos e caminhos — tipados."
+  ],
+  "for-react": [
+    "Vistas React directamente do modelo.",
+    "Hooks e formulários gerados a partir de decoradores."
+  ]
+}

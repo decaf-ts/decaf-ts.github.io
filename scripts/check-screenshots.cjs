@@ -29,7 +29,11 @@ const entries = manifest.entries || [];
 const byFile = new Map(entries.map((entry) => [entry.file, entry]));
 const statuses = new Set(['real', 'partial', 'illustrative']);
 
-if (entries.length !== 16) failures.push(`manifest has ${entries.length} entries, expected 16`);
+if (entries.length !== manifest.counts?.total) {
+  failures.push(
+    `manifest has ${entries.length} entries but counts.total is ${manifest.counts?.total ?? 'missing'}`
+  );
+}
 
 for (const entry of entries) {
   const filePath = path.join(appDir, entry.file);

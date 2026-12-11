@@ -19,7 +19,9 @@
     "news": "Novidades — decaf-ts",
     "pricing": "Preços e Licenciamento — decaf-ts",
     "enterprise": "Empresas — decaf-ts",
-    "not_found": "Página não encontrada — decaf-ts"
+    "not_found": "Página não encontrada — decaf-ts",
+    "integrations": "Integrações — decaf-ts",
+    "app": "{app} — decaf-ts"
   },
   "nav": {
     "modules": "Módulos",
@@ -303,7 +305,18 @@
     "detail_install": "Instalar",
     "detail_package": "Pacote",
     "detail_version": "Versão",
-    "detail_license": "Licença"
+    "detail_license": "Licença",
+    "detail_main_apis": "APIs principais",
+    "detail_main_apis_lead": "Os pontos de entrada mais usados deste módulo, cada um com uso real em TypeScript e o resultado que produz.",
+    "detail_exports": "Exports e submódulos",
+    "detail_exports_lead": "Todos os exports públicos e submódulos deste pacote, apresentados ao mesmo nível com um exemplo fundamentado no código.",
+    "detail_what_does": "O que isto faz",
+    "detail_source": "Fonte",
+    "detail_import_path": "Caminho de importação",
+    "detail_jump": "Ir para um export",
+    "detail_no_apis": "Os detalhes de API deste módulo estão documentados no registo de lacunas.",
+    "detail_example": "Exemplo",
+    "view_integrations": "Explorar todas as integrações"
   },
   "showcase": {
     "kicker": "A mostrar inovação",
@@ -329,7 +342,17 @@
     "view_code": "Ver código",
     "highlights": "Destaques",
     "more_title": "Veja a stack em ação",
-    "more_description": "Encontre o código do flipbored, harness e docaf no repositório; as demonstrações das aplicações são publicadas à medida que estabilizam."
+    "more_description": "Encontre o código do flipbored, harness e docaf no repositório; as demonstrações das aplicações são publicadas à medida que estabilizam.",
+    "detail_back": "Todas as aplicações",
+    "overview": "Visão geral",
+    "capabilities": "Capacidades",
+    "capabilities_lead": "O que a aplicação entrega hoje, cada item rotulado com o seu estado de evidência para que nada por entregar seja apresentado como implementado.",
+    "workflows": "Como se usa",
+    "captures": "Capturas",
+    "captures_lead": "Capturas reais da aplicação, com rótulos honestos de real, parcial, ilustrativo ou lacuna.",
+    "evidence": "Evidência",
+    "no_captures": "Ainda não existe uma captura real",
+    "open_showcase": "Abrir demonstração"
   },
   "documentation": {
     "document_title": "Documentação — decaf-ts",
@@ -499,7 +522,8 @@
       "gdpr": "Conformidade com o RGPD",
       "license": "Licença"
     },
-    "copyright": "© 2026 decaf-ts. Todos os direitos reservados."
+    "copyright": "© 2026 decaf-ts. Todos os direitos reservados.",
+    "slogan_label": "Decaf de hoje"
   },
   "common": {
     "logo_alt": "logótipo decaf-ts",
@@ -521,5 +545,26 @@
     "title": "Página não encontrada",
     "description": "A página que procura não existe ou mudou de lugar.",
     "cta": "Voltar ao início"
+  },
+  "integrations": {
+    "kicker": "Integrações",
+    "title": "Todos os entrypoints de @decaf-ts/integrations",
+    "subtitle": "Todos os entrypoints públicos de @decaf-ts/integrations na revisão de código fixada, agrupados pelo que fazem e fundamentados no código real — descrição, APIs exportadas, um exemplo de código e ligações GitHub/JSDoc fixadas. Nada é inventado; o que não pode ser fundamentado aparece no registo de lacunas.",
+    "jump": "Ir para uma categoria",
+    "key_apis": "APIs principais",
+    "what_does": "O que isto faz",
+    "view_github": "Ver código no GitHub",
+    "view_docs": "JSDoc / código",
+    "source": "Fonte",
+    "import_path": "Caminho de importação",
+    "alias": "Também exportado como",
+    "gap_title": "Registo de lacunas de fundamentação",
+    "gap_lead": "Estes entrypoints não puderam ser totalmente fundamentados no HEAD. Cada linha indica exatamente o que falta, para que nada seja inventado.",
+    "gap_empty": "Todos os entrypoints estão totalmente fundamentados no HEAD.",
+    "import_only": "Apenas uma importação fundamentada de um símbolo real está disponível para este entrypoint no HEAD.",
+    "example": "Exemplo",
+    "integrations_count": "integrações",
+    "categories_count": "categorias",
+    "source_revision": "Revisão de código"
   }
 }

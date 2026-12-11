@@ -1,0 +1,86 @@
+.app-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.app-evidence-note {
+  max-width: 760px;
+}
+
+.app-badge {
+  white-space: nowrap;
+}
+
+.badge--gap {
+  border-color: rgba(138, 59, 59, 0.28);
+  color: #8a3b3b;
+  background: rgba(138, 59, 59, 0.06);
+}
+
+.app-flow {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+.app-flow:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.app-flow__summary {
+  margin-top: 6px;
+}
+
+.app-flow__steps {
+  margin-top: 12px;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.app-flow__steps li {
+  margin-top: 6px;
+}
+
+.app-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-stack li {
+  margin: 0;
+}
+
+.app-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.app-capture img {
+  width: 100%;
+  height: auto;
+}
+
+.app-gap {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-card);
+  background: var(--subtle);
+  padding: 28px;
+}
+
+@media (max-width: 980px) {
+  .app-intro {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .app-gallery {
+    grid-template-columns: 1fr;
+  }
+}

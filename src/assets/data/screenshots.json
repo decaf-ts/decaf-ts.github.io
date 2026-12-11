@@ -16,9 +16,10 @@
     "preview-fixture": "Throwaway /tmp/ui3395/preview Angular app rendering the real @decaf-ts/for-angular/harness-ui components with a FakeHarnessApi (of() fixtures); no fixture HTML."
   },
   "counts": {
-    "total": 16,
-    "real": 14,
+    "total": 23,
+    "real": 21,
     "partial": 2,
+    "illustrative": 0,
     "gap": 0
   },
   "entries": [
@@ -269,6 +270,104 @@
       "sha256": "42ca18b86dddddcec7b6ca305446c8bb68e26476752a8e6909754830f4074851",
       "description": "Workspace definition/config: the three workspaces, the active workspace's file tree and README.md rendered in the editor, with the terminal pane.",
       "capturePipeline": "B-harness-ui-preview"
+    },
+    {
+      "file": "17-flipbored-today.png",
+      "screen": "Today edition (flip deck)",
+      "component": "flipbored web app \u2014 /today",
+      "dataSource": "flipbored-workdocs",
+      "status": "real",
+      "viewport": "1280x720",
+      "route": "/today",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "dc227187c94b37d36a08ac9ce5c8d6dd0e423a89be1e0d903297eb04df755e04",
+      "description": "The Today edition of the paginated magazine deck: top bar, marquee topic tabs and the flip deck bound to the current edition.",
+      "capturePipeline": "flipbored-workdocs-usage"
+    },
+    {
+      "file": "18-flipbored-article.png",
+      "screen": "Article reader",
+      "component": "flipbored web app \u2014 /article/:id",
+      "dataSource": "flipbored-workdocs",
+      "status": "real",
+      "viewport": "1280x720",
+      "route": "/article/<id>",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "4a1f23de884376cc3a3d16308a32b8f2bdc15c341028d503e53439bbca3ee350",
+      "description": "The immersive article reader with source kicker, headline, hero image, formatted body and the fixed reading-progress/toolbar controls.",
+      "capturePipeline": "flipbored-workdocs-usage"
+    },
+    {
+      "file": "19-flipbored-sources.png",
+      "screen": "Sources management",
+      "component": "flipbored web app \u2014 /sources",
+      "dataSource": "flipbored-workdocs",
+      "status": "real",
+      "viewport": "2560x1600",
+      "route": "/sources",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "367fd848134ebcea6ccaacd3272ef1523eae871d8b9853268adacae758add435",
+      "description": "The Sources screen listing subscribed feeds with their categories and per-feed actions.",
+      "capturePipeline": "flipbored-workdocs-usage"
+    },
+    {
+      "file": "20-flipbored-accounts.png",
+      "screen": "Accounts",
+      "component": "flipbored web app \u2014 /accounts",
+      "dataSource": "flipbored-workdocs",
+      "status": "real",
+      "viewport": "2560x1600",
+      "route": "/accounts",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "0bc4d6858c95ed7af7d23776ebc8b896b5c69e7ed8397fe606f7af46f7a109ce",
+      "description": "The Accounts screen managing the persisted reader connections.",
+      "capturePipeline": "flipbored-workdocs-usage"
+    },
+    {
+      "file": "21-flipbored-following.png",
+      "screen": "Following",
+      "component": "flipbored web app \u2014 /following",
+      "dataSource": "flipbored-workdocs",
+      "status": "real",
+      "viewport": "2560x1600",
+      "route": "/following",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "83b1fb6f20d7ea641af62caad1c5385aecdb9ccda819d33c1865dd8dce908238",
+      "description": "The Following screen surfacing the accounts and feeds the reader follows.",
+      "capturePipeline": "flipbored-workdocs-usage"
+    },
+    {
+      "file": "22-docaf-home.png",
+      "screen": "Generated documentation home",
+      "component": "docaf Angular renderer \u2014 home",
+      "dataSource": "docaf-workdocs",
+      "status": "real",
+      "viewport": "1440x1000",
+      "route": "/",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "c34c841914f8e810ba23c427289509e2145db71d05bab344eee1f35cc023c987",
+      "description": "The documentation site docaf generates from its own TypeScript sources: navigation, search and the API landing page of the Angular renderer.",
+      "capturePipeline": "docaf-workdocs"
+    },
+    {
+      "file": "23-docaf-class.png",
+      "screen": "Generated class page",
+      "component": "docaf Angular renderer \u2014 class page",
+      "dataSource": "docaf-workdocs",
+      "status": "real",
+      "viewport": "1440x1000",
+      "route": "/",
+      "consoleErrorCount": 0,
+      "pageErrorCount": 0,
+      "sha256": "bb0cae6f8501eb42f1486b8d9a78b2fee8b52da8157539e472314be080b42efd",
+      "description": "A generated class reference page with members, signatures and source links, produced from the docaf snapshot.",
+      "capturePipeline": "docaf-workdocs"
     }
   ],
   "dependencyBasis": {

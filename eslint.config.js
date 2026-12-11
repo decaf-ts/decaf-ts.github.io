@@ -11,6 +11,8 @@ export default [
       "bin",
       "dist",
       "docs",
+      "www",
+      "www-mock",
       "gulpfile.js",
       "workdocs",
       "!src/**/*",

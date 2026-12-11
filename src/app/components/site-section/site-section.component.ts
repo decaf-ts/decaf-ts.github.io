@@ -142,7 +142,10 @@ export class SiteSectionComponent extends NgxComponentDirective implements OnIni
     if (typeof slogans === 'string' && slogans && slogans !== 'banner.slogans') {
       return slogans;
     }
-    return this.sloganService.slogan(this.queryModule() || undefined);
+    return this.sloganService.select({
+      module: this.queryModule() || undefined,
+      locale: (this.ngxTranslate.currentLang || 'en').startsWith('pt') ? 'pt' : 'en',
+    });
   }
 
   /**

@@ -19,7 +19,9 @@
     "news": "News — decaf-ts",
     "pricing": "Pricing & Licensing — decaf-ts",
     "enterprise": "Enterprise — decaf-ts",
-    "not_found": "Page not found — decaf-ts"
+    "not_found": "Page not found — decaf-ts",
+    "integrations": "Integrations — decaf-ts",
+    "app": "{app} — decaf-ts"
   },
   "nav": {
     "modules": "Modules",
@@ -303,7 +305,18 @@
     "detail_install": "Install",
     "detail_package": "Package",
     "detail_version": "Version",
-    "detail_license": "License"
+    "detail_license": "License",
+    "detail_main_apis": "Main APIs",
+    "detail_main_apis_lead": "The most-used entry points of this module, each with real TypeScript usage and the outcome it produces.",
+    "detail_exports": "Exports & submodules",
+    "detail_exports_lead": "Every public export and submodule of this package, showcased at the same depth with a grounded example.",
+    "detail_what_does": "What this does",
+    "detail_source": "Source",
+    "detail_import_path": "Import path",
+    "detail_jump": "Jump to an export",
+    "detail_no_apis": "API details for this module are documented in the gap register.",
+    "detail_example": "Example",
+    "view_integrations": "Explore all integrations"
   },
   "showcase": {
     "kicker": "Showcasing innovation",
@@ -329,7 +342,17 @@
     "view_code": "View code",
     "highlights": "Highlights",
     "more_title": "See the stack in action",
-    "more_description": "Find the source of flipbored, harness and docaf in the repository; app walkthroughs are published as they stabilize."
+    "more_description": "Find the source of flipbored, harness and docaf in the repository; app walkthroughs are published as they stabilize.",
+    "detail_back": "All apps",
+    "overview": "Overview",
+    "capabilities": "Capabilities",
+    "capabilities_lead": "What the app ships today, each labelled with its evidence status so nothing unshipped is presented as implemented.",
+    "workflows": "How it is used",
+    "captures": "Captures",
+    "captures_lead": "Real captures from the app, with honest real, partial, illustrative or gap labels.",
+    "evidence": "Evidence",
+    "no_captures": "No real capture is available yet",
+    "open_showcase": "Open showcase"
   },
   "documentation": {
     "document_title": "Documentation — decaf-ts",
@@ -499,7 +522,8 @@
       "gdpr": "GDPR compliance",
       "license": "License"
     },
-    "copyright": "© 2026 decaf-ts. All rights reserved."
+    "copyright": "© 2026 decaf-ts. All rights reserved.",
+    "slogan_label": "Today's decaf"
   },
   "common": {
     "logo_alt": "decaf-ts logo",
@@ -521,5 +545,26 @@
     "title": "Page not found",
     "description": "The page you are looking for does not exist or has moved.",
     "cta": "Back home"
+  },
+  "integrations": {
+    "kicker": "Integrations",
+    "title": "Every @decaf-ts/integrations entrypoint",
+    "subtitle": "Every public entrypoint of @decaf-ts/integrations at the pinned source revision, grouped by what it does and grounded in the real source — description, exported APIs, a code example and pinned GitHub/JSDoc links. Nothing is invented; anything that cannot be grounded is listed in the gap register.",
+    "jump": "Jump to a category",
+    "key_apis": "Key APIs",
+    "what_does": "What this does",
+    "view_github": "View source on GitHub",
+    "view_docs": "JSDoc / source",
+    "source": "Source",
+    "import_path": "Import path",
+    "alias": "Also exported as",
+    "gap_title": "Grounding gap register",
+    "gap_lead": "These entrypoints could not be fully grounded at HEAD. Each row states exactly what is missing so nothing is invented.",
+    "gap_empty": "Every entrypoint is fully grounded at HEAD.",
+    "import_only": "Only a grounded import of a real symbol is available for this entrypoint at HEAD.",
+    "example": "Example",
+    "integrations_count": "integrations",
+    "categories_count": "categories",
+    "source_revision": "Source revision"
   }
 }

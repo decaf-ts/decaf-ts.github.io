@@ -97,6 +97,121 @@ export interface ModuleDoc {
 }
 
 /**
+ * @description One grounded example of a module's most-used APIs.
+ * @interface ModuleMainApi
+ * @memberOf module:app/services/ContentService
+ */
+export interface ModuleMainApi {
+  name: LocalizedValue;
+  description: LocalizedValue;
+  lang?: string;
+  example?: string;
+  whatThisDoes?: LocalizedValue;
+  source: string;
+}
+
+/**
+ * @description One per-export/submodule API subsection of a module.
+ * @interface ModuleApiExport
+ * @memberOf module:app/services/ContentService
+ */
+export interface ModuleApiExport {
+  name: string;
+  subpath: string;
+  importPath: string;
+  description: { en: string; pt: string };
+  lang?: string;
+  example?: string;
+  whatThisDoes?: { en: string; pt: string };
+  source: string;
+  exampleGrounded?: boolean;
+}
+
+/**
+ * @description Grounded API presentation data for one module.
+ * @interface ModuleApiData
+ * @memberOf module:app/services/ContentService
+ */
+export interface ModuleApiData {
+  role: LocalizedValue;
+  mainApis: ModuleMainApi[];
+  exports: ModuleApiExport[];
+}
+
+/**
+ * @description One integration of the dedicated integrations catalogue
+ * (`assets/data/integrations.json`).
+ * @summary A single public entrypoint of `@decaf-ts/integrations`, with its
+ * category, grounded description, real exported key APIs, an optional grounded
+ * code example and pinned GitHub/JSDoc links.
+ * @interface IntegrationEntry
+ * @memberOf module:app/services/ContentService
+ */
+export interface IntegrationEntry {
+  id: string;
+  category: string;
+  name: string;
+  subpaths: string[];
+  importPath: string;
+  description: { en: string; pt: string };
+  keyApis: string[];
+  lang?: string;
+  example?: string;
+  whatThisDoes: { en: string; pt: string };
+  source: string;
+  exampleSource?: string;
+  github: string;
+  docs: string;
+  docsLabel?: string;
+  exampleGrounded: boolean;
+  exampleKind: 'usage' | 'import';
+  gap?: { en: string; pt: string } | null;
+}
+
+/**
+ * @description One readable category of the integrations catalogue.
+ * @interface IntegrationCategory
+ * @memberOf module:app/services/ContentService
+ */
+export interface IntegrationCategory {
+  id: string;
+  title: LocalizedValue;
+  blurb: LocalizedValue;
+}
+
+/**
+ * @description An honest gap entry for an integration that could not be fully
+ * grounded at HEAD (for example, import-only or a flat re-export).
+ * @interface IntegrationGap
+ * @memberOf module:app/services/ContentService
+ */
+export interface IntegrationGap {
+  id: string;
+  name: string;
+  subpath: string;
+  reason: { en: string; pt: string };
+}
+
+/**
+ * @description Typed shape of `assets/data/integrations.json`: the pinned
+ * source revision, the readable categories, one same-depth record per
+ * integration and the honest gap register.
+ * @interface IntegrationsData
+ * @memberOf module:app/services/ContentService
+ */
+export interface IntegrationsData {
+  generatedFrom: string;
+  commit: string;
+  version: string;
+  repo: string;
+  entrypointCount: number;
+  integrationCount: number;
+  categories: IntegrationCategory[];
+  integrations: IntegrationEntry[];
+  gaps: IntegrationGap[];
+}
+
+/**
  * @description One supported platform shown in the homepage "supports" strip.
  * @interface SupportItem
  * @memberOf module:app/services/ContentService
@@ -302,19 +417,78 @@ export interface NewsItem {
 }
 
 /**
- * @description One application entry of `assets/data/apps.json`, shown on the
- * apps page as an on-hold reference build.
+ * @description One capability feature of a reference application's showcase page.
+ * @summary The `status` is the honest evidence label: `real` when the capability
+ * is shipped and backed by a capture or grounded source, `partial` when shipped
+ * but not fully captured, and `gap` when it is not yet available.
+ * @interface AppFeature
+ * @memberOf module:app/services/ContentService
+ */
+export interface AppFeature {
+  title: LocalizedValue;
+  description: LocalizedValue;
+  status?: 'real' | 'partial' | 'illustrative' | 'gap';
+}
+
+/**
+ * @description One step of an application workflow.
+ * @typedef {LocalizedValue} AppWorkflowStep
+ * @memberOf module:app/services/ContentService
+ */
+export type AppWorkflowStep = LocalizedValue;
+
+/**
+ * @description One real usage workflow of a reference application.
+ * @interface AppWorkflow
+ * @memberOf module:app/services/ContentService
+ */
+export interface AppWorkflow {
+  title: LocalizedValue;
+  summary?: LocalizedValue;
+  steps: AppWorkflowStep[];
+}
+
+/**
+ * @description One capture reference of a reference application showcase.
+ * @summary `file` is a `screenshots.json` manifest entry; the page resolves its
+ * provenance, caption and path through {@link ContentService.captureFor} and
+ * {@link ContentService.capturePath}.
+ * @interface AppCapture
+ * @memberOf module:app/services/ContentService
+ */
+export interface AppCapture {
+  file: string;
+  status?: 'real' | 'partial' | 'illustrative' | 'gap';
+  note?: LocalizedValue;
+}
+
+/**
+ * @description One application entry of `assets/data/apps.json`. The list style
+ * fields feed the `/apps` cards; the showcase fields feed `/apps/:id`.
  * @interface AppItem
  * @memberOf module:app/services/ContentService
  */
 export interface AppItem {
   id: string;
   name: string;
+  order?: number;
   status: string;
+  evidenceStatus?: 'real' | 'partial' | 'illustrative' | 'gap';
+  evidenceNote?: LocalizedValue;
   tagline: LocalizedValue;
   description: LocalizedValue;
+  overview?: LocalizedValue;
   repo?: string;
+  site?: string;
+  docs?: string;
+  logo?: string;
+  screenshot?: string;
   modules?: string[];
+  showcase?: string[];
+  features?: AppFeature[];
+  workflows?: AppWorkflow[];
+  captures?: AppCapture[];
+  stackNote?: LocalizedValue;
 }
 
 /**
@@ -378,6 +552,26 @@ export class ContentService {
       map(([modules, versions]) => modules.map((mod) => ({ ...mod, version: versions[mod.name] || 'source' }))),
       shareReplay({ bufferSize: 1, refCount: false })
     );
+  }
+
+  /**
+   * @description The grounded per-module API presentation data (`module-apis.json`).
+   * @returns {Observable<Record<string, ModuleApiData>>} Module name to role, main
+   * APIs and per-export subsections.
+   */
+  get moduleApis(): Observable<Record<string, ModuleApiData>> {
+    return this.load<Record<string, ModuleApiData>>('module-apis.json');
+  }
+
+  /**
+   * @description The dedicated integrations catalogue (`integrations.json`).
+   * @summary Every public `@decaf-ts/integrations` entrypoint at the pinned
+   * HEAD, grouped into readable categories with grounded descriptions, real key
+   * APIs, examples, pinned source links and an honest gap register.
+   * @returns {Observable<IntegrationsData>} The integrations catalogue payload.
+   */
+  get integrations(): Observable<IntegrationsData> {
+    return this.load<IntegrationsData>('integrations.json');
   }
 
   /**

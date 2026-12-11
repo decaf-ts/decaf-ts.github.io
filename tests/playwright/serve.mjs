@@ -1,3 +1,4 @@
+/* global process */
 // Simple static HTTP server for the Playwright suite.
 // Serves the built Angular app `www` with an SPA fallback to index.html on 8210,
 // and the static www-mock reference on 8211.
@@ -45,7 +46,9 @@ function createServer(root, spa) {
   });
 }
 
+const APP_PORT = Number(process.env.PW_APP_PORT || 8210);
+const MOCK_PORT = Number(process.env.PW_MOCK_PORT || 8211);
 const app = createServer(process.argv[2], true);
 const mock = createServer(process.argv[3], false);
-app.listen(8210, '127.0.0.1', () => console.log('www app serving on http://127.0.0.1:8210'));
-mock.listen(8211, '127.0.0.1', () => console.log('www-mock serving on http://127.0.0.1:8211'));
+app.listen(APP_PORT, '127.0.0.1', () => console.log(`www app serving on http://127.0.0.1:${APP_PORT}`));
+mock.listen(MOCK_PORT, '127.0.0.1', () => console.log(`www-mock serving on http://127.0.0.1:${MOCK_PORT}`));

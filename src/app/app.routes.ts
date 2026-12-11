@@ -35,6 +35,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/modules-page.component').then((m) => m.ModulesPageComponent),
       },
       {
+        path: 'integrations',
+        loadComponent: () =>
+          import('./pages/integrations-page.component').then((m) => m.IntegrationsPageComponent),
+      },
+      { path: 'modules/integrations', redirectTo: 'integrations', pathMatch: 'full' },
+      {
         path: 'modules/:name',
         loadComponent: () =>
           import('./pages/module-detail-page.component').then((m) => m.ModuleDetailPageComponent),
@@ -77,6 +83,11 @@ export const routes: Routes = [
       {
         path: 'apps',
         loadComponent: () => import('./pages/apps-page.component').then((m) => m.AppsPageComponent),
+      },
+      {
+        path: 'apps/:id',
+        loadComponent: () =>
+          import('./pages/app-detail-page.component').then((m) => m.AppDetailPageComponent),
       },
       {
         path: 'faq',

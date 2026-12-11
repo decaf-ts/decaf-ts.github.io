@@ -10,8 +10,8 @@ import { fileURLToPath } from 'node:url';
  * rendering helpers for the web-page Playwright suite.
  */
 
-export const APP_URL = 'http://127.0.0.1:8210';
-export const MOCK_URL = 'http://127.0.0.1:8211';
+export const APP_URL = process.env.PW_APP_URL || 'http://127.0.0.1:8210';
+export const MOCK_URL = process.env.PW_MOCK_URL || 'http://127.0.0.1:8211';
 
 /**
  * Disk-persistent cache of the Google Fonts CSS, woff2 font files, and the
@@ -40,11 +40,21 @@ const DISK_CACHE_DIR = path.join(
   'decaf-web-page-visual-cache',
 );
 
+/**
+ * Builds the hashed disk-cache body path for a request URL.
+ * @param {string} url - The request URL.
+ * @returns {string} The cache file path.
+ */
 function diskCachePath(url: string): string {
   const hash = crypto.createHash('sha256').update(url).digest('hex').slice(0, 32);
   return path.join(DISK_CACHE_DIR, hash);
 }
 
+/**
+ * Builds the metadata sidecar path of a request's disk-cache entry.
+ * @param {string} url - The request URL.
+ * @returns {string} The `.meta` cache file path.
+ */
 function diskCacheMetaPath(url: string): string {
   return diskCachePath(url) + '.meta';
 }
@@ -94,6 +104,10 @@ interface VendorEntry {
   contentType: string;
 }
 
+/**
+ * Loads the committed vendored-asset manifest into a URL-to-file map.
+ * @returns {Map<string, VendorEntry>} The manifest map (empty when missing/invalid).
+ */
 function loadVendorManifest(): Map<string, VendorEntry> {
   const map = new Map<string, VendorEntry>();
   try {
@@ -108,6 +122,12 @@ function loadVendorManifest(): Map<string, VendorEntry> {
 
 const VENDOR_MANIFEST = loadVendorManifest();
 
+/**
+ * Finds the vendored entry for a request URL, accepting the `swap`/`block`
+ * Google Fonts URL forms.
+ * @param {string} reqUrl - The request URL.
+ * @returns {VendorEntry|null} The matching entry, or `null` when not vendored.
+ */
 function vendorEntryFor(reqUrl: string): VendorEntry | null {
   let e = VENDOR_MANIFEST.get(reqUrl);
   if (e) return e;
@@ -145,6 +165,11 @@ async function fulfillFromVendored(route) {
   return fulfillFromCache(route);
 }
 
+/**
+ * Reads a cached asset (body + content type) from disk.
+ * @param {string} url - The request URL.
+ * @returns {CacheEntry|null} The cached entry, or `null` when not cached.
+ */
 function readDiskCache(url: string): CacheEntry | null {
   const p = diskCachePath(url);
   const mp = diskCacheMetaPath(url);
@@ -157,6 +182,12 @@ function readDiskCache(url: string): CacheEntry | null {
   }
 }
 
+/**
+ * Writes a fetched asset and its metadata to the disk cache (best-effort).
+ * @param {string} url - The request URL.
+ * @param {CacheEntry} entry - The body and content type to cache.
+ * @returns {void}
+ */
 function writeDiskCache(url: string, entry: CacheEntry): void {
   try {
     fs.mkdirSync(DISK_CACHE_DIR, { recursive: true });
@@ -171,6 +202,13 @@ function writeDiskCache(url: string, entry: CacheEntry): void {
   }
 }
 
+/**
+ * Serves a request from the memory/disk cache, fetching and caching it on a miss.
+ * @summary Retries the network fetch a few times, then falls back to letting the
+ * request proceed unmodified if it still cannot be cached.
+ * @param {Object} route - The Playwright route to fulfill.
+ * @returns {Promise<void>}
+ */
 async function fulfillFromCache(route) {
   const url = route.request().url();
   let cached = memCache.get(url);
@@ -179,7 +217,6 @@ async function fulfillFromCache(route) {
     if (cached) memCache.set(url, cached);
   }
   if (!cached) {
-    let lastErr;
     for (let attempt = 0; attempt < 4; attempt++) {
       try {
         const resp = await route.fetch();
@@ -190,10 +227,8 @@ async function fulfillFromCache(route) {
         };
         memCache.set(url, cached);
         writeDiskCache(url, cached);
-        lastErr = null;
         break;
-      } catch (err) {
-        lastErr = err;
+      } catch {
         await new Promise((res) => setTimeout(res, 400));
       }
     }
@@ -259,7 +294,7 @@ async function installMockFontRoute(page) {
         };
         memCache.set(url, cached);
         writeDiskCache(url, cached);
-      } catch (err) {
+      } catch {
         return route.continue();
       }
     }
@@ -313,51 +348,112 @@ export async function installAppFontRoutes(page) {
     try {
       const resp = await route.fetch();
       const ct = resp.headers()['content-type'] || '';
-      if (!ct.includes('text/html')) return route.fulfill(resp);
+      // Fulfil from an explicit body instead of passing the APIResponse back to
+      // `route.fulfill(resp)`: that overload intermittently throws
+      // "Can specify either body or json parameters" under concurrent load and
+      // aborts the document navigation.
+      if (!ct.includes('text/html')) {
+        return route.fulfill({
+          status: resp.status(),
+          contentType: ct || 'text/plain; charset=utf-8',
+          body: await resp.body(),
+        });
+      }
       let body = await resp.text();
       body = body.replace(/font-display:\s*swap/g, 'font-display: block');
-      await route.fulfill({ status: 200, contentType: ct, body });
-    } catch (err) {
+      await route.fulfill({ status: resp.status(), contentType: ct, body });
+    } catch {
       return route.continue();
     }
   });
 }
 
-export const locales = [
-  { code: 'en_us', hero: 'Brewed for Builders.', navFeatures: 'Features', navModules: 'Modules', modulesTitle: 'Explore Modules', examplesTitle: 'Examples for {module}', docTitle: 'Decaf - Hero Section', documentationTitle: 'Documentation Hub', showcaseTitle: 'What Decaf Does, In Code', appsTitle: 'Apps Built with Decaf', newsTitle: 'Latest Releases', communityTitle: 'Community', showcaseDetailTitle: 'Extensible Decoration' },
-  { code: 'en_en', hero: 'Brewed for Builders.', navFeatures: 'Features', navModules: 'Modules', modulesTitle: 'Explore Modules', examplesTitle: 'Examples for {module}', docTitle: 'Decaf - Hero Section', documentationTitle: 'Documentation Hub', showcaseTitle: 'What Decaf Does, In Code', appsTitle: 'Apps Built with Decaf', newsTitle: 'Latest Releases', communityTitle: 'Community', showcaseDetailTitle: 'Extensible Decoration' },
-  { code: 'pt_br', hero: 'Preparado para Criadores.', navFeatures: 'Recursos', navModules: 'Módulos', modulesTitle: 'Explorar Módulos', examplesTitle: 'Exemplos para {module}', docTitle: 'Decaf - Seção Hero', documentationTitle: 'Central de Documentação', showcaseTitle: 'O Que o Decaf Faz, em Código', appsTitle: 'Apps Feitas com Decaf', newsTitle: 'Últimos Lançamentos', communityTitle: 'Comunidade', showcaseDetailTitle: 'Decoração Extensível' },
-  { code: 'pt_pt', hero: 'Preparado para Criadores.', navFeatures: 'Funcionalidades', navModules: 'Módulos', modulesTitle: 'Explorar Módulos', examplesTitle: 'Exemplos para {module}', docTitle: 'Decaf - Secção Hero', documentationTitle: 'Central de Documentação', showcaseTitle: 'O Que o Decaf Faz, em Código', appsTitle: 'Apps Feitas com Decaf', newsTitle: 'Últimos Lançamentos', communityTitle: 'Comunidade', showcaseDetailTitle: 'Decoração Extensível' },
-];
-
 /**
- * The showcase highlight whose detail page (`/showcase/:id`) the suites exercise.
- * The id is a stable content id from `src/assets/data/showcase.json`.
+ * Localized copy the suites assert against, read from the rev-5 i18n resources.
+ * Only the strings a test actually asserts are listed; a page with no entry here
+ * is still rendered-checked (component + nav + clean console) by the e2e loop.
  */
-export const SHOWCASE_DETAIL_ID = 'extensible-decoration';
-
-export const pages = [
-  { name: 'index', appPath: '', mockFile: 'index.html' },
-  { name: 'modules', appPath: 'modules', mockFile: 'modules.html' },
-  { name: 'features', appPath: 'features', mockFile: 'features.html' },
-  { name: 'tutorials', appPath: 'tutorials', mockFile: 'tutorials.html' },
-  { name: 'examples', appPath: 'examples', mockFile: 'examples.html' },
+export const locales = [
+  {
+    code: 'en_us',
+    hero: 'Define it once. Ship it everywhere.',
+    modulesTitle: 'Explore modules',
+    documentationTitle: 'Documentation hub',
+    showcaseTitle: 'What decaf does, in code',
+    integrationsTitle: 'Every @decaf-ts/integrations entrypoint',
+    appsTitle: 'Apps built with decaf-ts',
+    newsTitle: 'Latest releases',
+    communityTitle: 'Build decaf with us',
+  },
+  {
+    code: 'en_en',
+    hero: 'Define it once. Ship it everywhere.',
+    modulesTitle: 'Explore modules',
+    documentationTitle: 'Documentation hub',
+    showcaseTitle: 'What decaf does, in code',
+    integrationsTitle: 'Every @decaf-ts/integrations entrypoint',
+    appsTitle: 'Apps built with decaf-ts',
+    newsTitle: 'Latest releases',
+    communityTitle: 'Build decaf with us',
+  },
+  {
+    code: 'pt_br',
+    hero: 'Defina uma vez. Entregue em todo o lado.',
+    modulesTitle: 'Explorar módulos',
+    documentationTitle: 'Centro de documentação',
+    showcaseTitle: 'O que o decaf faz, em código',
+    integrationsTitle: 'Todos os entrypoints de @decaf-ts/integrations',
+    appsTitle: 'Aplicações construídas com decaf-ts',
+    newsTitle: 'Últimos lançamentos',
+    communityTitle: 'Construa o decaf connosco',
+  },
+  {
+    code: 'pt_pt',
+    hero: 'Defina uma vez. Entregue em todo o lado.',
+    modulesTitle: 'Explorar módulos',
+    documentationTitle: 'Centro de documentação',
+    showcaseTitle: 'O que o decaf faz, em código',
+    integrationsTitle: 'Todos os entrypoints de @decaf-ts/integrations',
+    appsTitle: 'Aplicações construídas com decaf-ts',
+    newsTitle: 'Últimos lançamentos',
+    communityTitle: 'Construa o decaf connosco',
+  },
 ];
 
 /**
- * All routed SPA pages. The www-mock reference only ships the five round-1
- * pages (`index`, `modules`, `features`, `tutorials`, `examples`), so the round-2
- * routes (`documentation`, `showcase`, `showcase/:id`, `apps`, `news`) and
- * `community` are covered by the e2e + ui-i18n suites only, not by the visual diff.
+ * The pages the visual-regression suite compares. Only pages that still have a
+ * `www-mock` counterpart AND a rev-5 route are included; the round-1
+ * `tutorials`/`examples` routes were retired by the rev-5 shell, so their
+ * committed goldens are left in place but are no longer driven by `pages`.
+ */
+export const pages = [
+  { name: 'index', appPath: '', mockFile: 'index.html', selector: 'app-home-page' },
+  { name: 'modules', appPath: 'modules', mockFile: 'modules.html', selector: 'app-modules-page' },
+  { name: 'features', appPath: 'features', mockFile: 'features.html', selector: 'app-features-page' },
+];
+
+/**
+ * Every routed surface of the rev-5 shell (`src/app/app.routes.ts`). Each entry
+ * carries the page component selector the route renders, so a wait targets the
+ * actual rev-5 page (`app-home-page`, `app-modules-page`, …) instead of the
+ * retired `app-site-page` wrapper. The `selector` drives `waitForPage`; the
+ * `mockFile` is only consumed by the visual-diff suite (`null` = no mock).
  */
 export const appPages = [
   ...pages,
-  { name: 'documentation', appPath: 'documentation', mockFile: null as string | null },
-  { name: 'showcase', appPath: 'showcase', mockFile: null as string | null },
-  { name: 'showcase-detail', appPath: `showcase/${SHOWCASE_DETAIL_ID}`, mockFile: null as string | null },
-  { name: 'apps', appPath: 'apps', mockFile: null as string | null },
-  { name: 'news', appPath: 'news', mockFile: null as string | null },
-  { name: 'community', appPath: 'community', mockFile: null as string | null },
+  { name: 'integrations', appPath: 'integrations', mockFile: null as string | null, selector: 'app-integrations-page' },
+  { name: 'module-detail', appPath: 'modules/utils', mockFile: null as string | null, selector: 'app-module-detail-page' },
+  { name: 'plugins', appPath: 'plugins', mockFile: null as string | null, selector: 'app-plugins-page' },
+  { name: 'documentation', appPath: 'documentation', mockFile: null as string | null, selector: 'app-docs-page' },
+  { name: 'showcase', appPath: 'showcase', mockFile: null as string | null, selector: 'app-showcase-page' },
+  { name: 'user-stories', appPath: 'user-stories', mockFile: null as string | null, selector: 'app-user-stories-page' },
+  { name: 'license', appPath: 'license', mockFile: null as string | null, selector: 'app-license-page' },
+  { name: 'enterprise', appPath: 'enterprise', mockFile: null as string | null, selector: 'app-enterprise-page' },
+  { name: 'news', appPath: 'news', mockFile: null as string | null, selector: 'app-news-page' },
+  { name: 'community', appPath: 'community', mockFile: null as string | null, selector: 'app-community-page' },
+  { name: 'apps', appPath: 'apps', mockFile: null as string | null, selector: 'app-apps-page' },
+  { name: 'faq', appPath: 'faq', mockFile: null as string | null, selector: 'app-faq-page' },
+  { name: 'not-found', appPath: '__not-a-route__', mockFile: null as string | null, selector: 'app-not-found-page' },
 ];
 
 export const breakpoints = [
@@ -401,7 +497,9 @@ export async function freezeMarquees(page) {
       window.__decafResizeHandlers.forEach((fn) => {
         try {
           window.removeEventListener('resize', fn, { capture: false });
-        } catch {}
+        } catch {
+          /* handler already detached */
+        }
       });
     }
     return tracks.length;
@@ -705,7 +803,7 @@ export async function openApp(page, appPath, localeCode, options: { reportMode?:
     await installEmptyI18nRoutes(page);
   }
   await page.goto(APP_ROUTE(appPath, localeCode), { waitUntil: 'load' });
-  await page.waitForSelector('.site-nav__locale-button', { state: 'attached' });
+  await page.waitForSelector('.site-nav', { state: 'attached' });
   // The mock has no locale selector — hide the app's nav locale control so
   // it doesn't overlay the top-right corner in visual-diff captures.
   await page.addStyleTag({
@@ -725,26 +823,27 @@ export async function openApp(page, appPath, localeCode, options: { reportMode?:
 }
 
 /**
- * The locale codes in the order `SITE_LOCALES` declares them. The nav's locale
- * menu renders one option per code in this exact order with the translated display
- * name as its text (never the raw code), so the option is selected by index.
+ * The locale codes the shell resolves from `?lang=` (`WebAppLayoutComponent`).
+ * The rev-5 nav toggle only maps to `en_us` / `pt_pt`, so a UI switch collapses
+ * `en_*` to EN and `pt_*` to PT; the suites that need `en_en`/`pt_br` navigate
+ * through `?lang=` directly with {@link APP_ROUTE}.
  */
 export const SITE_LOCALE_CODES = ['en_en', 'en_us', 'pt_br', 'pt_pt'] as const;
 
 /**
- * Switch the built app to the requested locale through its button-based
- * locale menu. The nav chrome (`SiteNavComponent`) renders the language selector
- * inside the page hero as `.site-nav__locale-button` / `.site-nav__locale-option`
- * (the round-2 nav replaced the old layout-owned `.app-layout__locale-*` control).
+ * Switch the built app's language through the rev-5 `SiteNavComponent` toggle.
+ * The nav renders two language buttons (EN / PT) inside `.site-nav__locale`; the
+ * old `.site-nav__locale-button` / `.site-nav__locale-option` dropdown markup only
+ * survives in the unused `site-nav.component.html` and is never rendered.
  */
 export async function switchLocaleApp(page, localeCode) {
-  const button = page.locator('.site-nav__locale-button');
+  const label = localeCode.startsWith('pt') ? 'PT' : 'EN';
+  if (!SITE_LOCALE_CODES.includes(localeCode as (typeof SITE_LOCALE_CODES)[number])) {
+    throw new Error(`unsupported locale code: ${localeCode}`);
+  }
+  const button = page.locator('.site-nav__locale button').filter({ hasText: label }).first();
   await button.waitFor({ state: 'visible' });
   await button.click();
-  const index = SITE_LOCALE_CODES.indexOf(localeCode);
-  if (index < 0) throw new Error(`unsupported locale code: ${localeCode}`);
-  const option = page.locator('.site-nav__locale-option').nth(index);
-  await option.click();
   await page.waitForTimeout(600);
 }
 
@@ -771,6 +870,11 @@ export async function installEmptyI18nRoutes(page) {
   );
 }
 
+/**
+ * Returns the Playwright `expect` bound to a page, for visual assertions.
+ * @param {Object} page - The Playwright page.
+ * @returns {Object} The `expect` function to assert against.
+ */
 export function visualExpect(page) {
   return expect(page);
 }

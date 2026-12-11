@@ -1,8 +1,11 @@
 import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { filter } from 'rxjs';
 import { ContentService, SiteConfig } from '../../services/content.service';
+import { SloganService } from '../../services/slogans.service';
+import { scopeModuleFromUrl } from '../../services/slogan-selection';
 
 /**
  * @module app/components/SiteFooterComponent
@@ -84,6 +87,12 @@ interface FootLink {
 
         <div class="site-footer__bottom">
           <span>{{ 'footer.copyright' | translate }}</span>
+          @if (slogan) {
+            <p class="site-footer__slogan" data-testid="footer-slogan" [attr.lang]="sloganLang">
+              <span class="site-footer__slogan-label">{{ 'footer.slogan_label' | translate }}</span>
+              <span class="site-footer__slogan-text">{{ slogan }}</span>
+            </p>
+          }
         </div>
       </div>
     </footer>
@@ -93,9 +102,16 @@ export class SiteFooterComponent implements OnInit {
   /** @description The shared content gateway. */
   readonly content = inject(ContentService);
   private readonly translate = inject(TranslateService);
+  private readonly router = inject(Router);
+  private readonly slogans = inject(SloganService);
   private readonly destroyRef = inject(DestroyRef);
   /** @description The resolved site configuration, once loaded. */
   site?: SiteConfig;
+  /** @description The currently rendered rotating slogan. */
+  slogan: string | null = null;
+  /** @description Language of the current slogan, for assistive technology. */
+  sloganLang: 'en' | 'pt' = 'en';
+  private previousSlogan: string | null = null;
 
   /** @description The "Product" footer links. */
   readonly product: FootLink[] = [
@@ -133,13 +149,38 @@ export class SiteFooterComponent implements OnInit {
   ];
 
   /**
-   * @description Subscribes to the site config and the language-change stream so
-   * the footer re-renders on locale changes.
+   * @description Subscribes to the site config, navigation and language streams
+   * so the footer re-renders and rotates its slogan on every route/locale change.
    * @returns {void}
    */
   ngOnInit(): void {
     this.content.site.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((site) => (this.site = site));
-    this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => undefined);
+    this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => this.rotateSlogan());
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => this.rotateSlogan());
+    this.rotateSlogan();
+  }
+
+  /**
+   * @description Rotates the footer slogan for the active route scope and locale.
+   * @summary Generic pages draw from any module; `modules/:name` and
+   * `/integrations` pages draw only from that module. The previous slogan is
+   * excluded when alternatives exist so navigation never repeats it immediately.
+   * @returns {Promise<void>}
+   */
+  private async rotateSlogan(): Promise<void> {
+    const locale = this.content.lang === 'pt' ? 'pt' : 'en';
+    const module = scopeModuleFromUrl(this.router.url);
+    const next = await this.slogans.select({ module, locale, previous: this.previousSlogan });
+    if (next) {
+      this.previousSlogan = next;
+      this.slogan = next;
+      this.sloganLang = locale;
+    }
   }
 
   /**

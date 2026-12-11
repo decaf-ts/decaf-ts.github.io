@@ -1,0 +1,72 @@
+{
+ "generatedFrom": "source at monorepo HEAD",
+ "usedPreviousAsset": true,
+ "gaps": [
+  {
+   "module": "logging",
+   "export": "Styled String Builder",
+   "subpath": "./styled-string-builder",
+   "reason": "no source entrypoint at HEAD"
+  },
+  {
+   "module": "transactional-decorators",
+   "export": "Overrides",
+   "subpath": "./overrides",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "for-nest",
+   "export": "Decaf Model",
+   "subpath": "./decaf-model",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "integrations",
+   "export": "Triggers",
+   "subpath": "./triggers",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "integrations",
+   "export": "User Requests",
+   "subpath": "./user-requests",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "integrations",
+   "export": "Blob",
+   "subpath": "./blob",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "as-graph",
+   "export": "Shared",
+   "subpath": "./shared",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "for-angular",
+   "export": "Primitives",
+   "subpath": "./primitives",
+   "reason": "no source entrypoint at HEAD"
+  },
+  {
+   "module": "for-angular",
+   "export": "Slots",
+   "subpath": "./slots",
+   "reason": "no source entrypoint at HEAD"
+  },
+  {
+   "module": "with-ai",
+   "export": "Cli",
+   "subpath": "./cli",
+   "reason": "no grounded example and no exported symbol found"
+  },
+  {
+   "module": "for-nextjs",
+   "export": "Main entry",
+   "subpath": ".",
+   "reason": "submodule not materialized at HEAD: default create-next-app scaffold only, no src entrypoint"
+  }
+ ]
+}

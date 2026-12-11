@@ -1,0 +1,11 @@
+<div class="code-block code-block--example">
+  <div class="code-block__head">
+    <span class="code-block__title">{{ title || language }}</span>
+    <span class="code-block__lang">{{ language }}</span>
+  </div>
+  <pre
+    tabindex="0"
+    [attr.aria-label]="ariaLabel || (title || language)"
+    [attr.aria-roledescription]="'code sample'"
+  ><code [innerHTML]="html"></code></pre>
+</div>

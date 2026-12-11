@@ -1,66 +1,79 @@
 import { Injectable } from '@angular/core';
+import {
+  SloganCatalog,
+  SloganLocale,
+  selectSlogan,
+  sloganPool,
+  scopeModuleFromUrl,
+} from './slogan-selection';
 
 /**
  * @module app/services/SloganService
- * @description Picks per-module slogan texts from the build-time `assets/data/slogans.json`
- * catalog, mirroring the CLI module. Global pages get a random slogan; module pages get a
- * module-biased slogan (much higher probability of the current module's own slogans).
- */
-
-interface SloganEntry {
-  Slogan?: string;
-  text?: string;
-  Tags?: string;
-}
-
-/**
- * @description `SloganService` selects slogan strings from the per-module catalog asset.
- * @summary Loads `assets/data/slogans.json` (collected at build time from the installed
- * `@decaf-ts/*` deps) once and exposes {@link slogan} to pick a random global slogan or a
- * module-biased one for a given `@decaf-ts` module name, mirroring the CLI module's
- * weighted flattening. Entries are normalized so both `Slogan` and `text` fields resolve.
- * @class
- * @example
- * const slogan = await sloganService.slogan('for-angular');
+ * @description Loads the build-time `assets/data/slogans.json` slogan catalog and
+ * exposes the deterministic, scope-correct selection used by the footer.
+ * @summary Generic pages draw from every module; module pages draw only from the
+ * active module; selection excludes the previous slogan when alternatives exist.
+ * The selection policy itself is the pure {@link selectSlogan} function so it is
+ * unit-testable with an injected RNG.
  */
 @Injectable({
   providedIn: 'root',
 })
 export class SloganService {
-  private catalog?: Record<string, SloganEntry[]>;
-  private loading?: Promise<Record<string, SloganEntry[]>>;
+  private catalog?: SloganCatalog;
+  private loading?: Promise<SloganCatalog>;
 
   /**
-   * @description Weight (0..1) of the priority module's own slogans over the union.
+   * @description Selects the next slogan for a scope and locale.
+   * @param {Object} [options] - Selection options.
+   * @param {string|null} [options.module] - Active module scope (route-derived).
+   * @param {SloganLocale} [options.locale] - Active content language.
+   * @param {string|null} [options.previous] - Previously rendered slogan.
+   * @param {Function} [options.rng] - Injectable random source returning a number in `[0, 1)`.
+   * @returns {Promise<string|null>} The selected slogan, or `null` without a catalog.
    */
-  readonly moduleBias = 0.7;
-
-  /**
-   * @description Picks a slogan, biased towards `module` when provided.
-   * @param {string} [module] - Optional module name to bias the selection towards.
-   * @returns {Promise<string|null>} The selected slogan text, or `null` when no catalog.
-   */
-  async slogan(module?: string): Promise<string | null> {
+  async select(options: {
+    module?: string | null;
+    locale?: SloganLocale;
+    previous?: string | null;
+    rng?: () => number;
+  } = {}): Promise<string | null> {
     const catalog = await this.catalogPromise();
-    const modules = Object.keys(catalog);
-    if (!modules.length) return null;
-
-    let pool: SloganEntry[] = [];
-    if (module && catalog[module]?.length) {
-      if (Math.random() < this.moduleBias) {
-        pool = catalog[module];
-      }
-    }
-    if (!pool.length) {
-      const names = Object.values(catalog).filter((v) => v.length);
-      pool = names[Math.floor(Math.random() * names.length)];
-    }
-    const entry = pool[Math.floor(Math.random() * pool.length)];
-    if (!entry) return null;
-    return entry.Slogan || entry.text || null;
+    return selectSlogan(catalog, options);
   }
 
-  private async catalogPromise(): Promise<Record<string, SloganEntry[]>> {
+  /**
+   * @description Backwards-compatible alias of {@link select}.
+   * @param {string} [module] - Optional module scope.
+   * @param {SloganLocale} [locale] - Active content language.
+   * @param {string|null} [previous] - Previously rendered slogan.
+   * @returns {Promise<string|null>} The selected slogan, or `null`.
+   */
+  async slogan(module?: string, locale?: SloganLocale, previous?: string | null): Promise<string | null> {
+    return this.select({ module, locale, previous });
+  }
+
+  /**
+   * @description The eligible slogan pool for a scope and locale.
+   * @param {string|null} [module] - Active module scope (route-derived).
+   * @param {SloganLocale} [locale] - Active content language.
+   * @returns {Promise<string[]>} The de-duplicated eligible pool.
+   */
+  async pool(module: string | null | undefined, locale: SloganLocale = 'en'): Promise<string[]> {
+    const catalog = await this.catalogPromise();
+    return sloganPool(catalog, module, locale);
+  }
+
+  /**
+   * @description Derives the module scope from a route URL.
+   * @param {string} url - The active router URL.
+   * @returns {string|null} The scoped module, or `null` for a generic page.
+   */
+  scopeOf(url: string): string | null {
+    return scopeModuleFromUrl(url);
+  }
+
+  private async catalogPromise(): Promise<SloganCatalog> {
     if (this.catalog) return this.catalog;
     if (!this.loading) {
       this.loading = this.loadCatalog();
@@ -70,14 +83,14 @@ export class SloganService {
 
   /**
    * @description Loads the slogans catalog asset once, caching the result.
-   * @returns {Promise<Record<string, SloganEntry[]>>} The parsed catalog (empty on failure).
+   * @returns {Promise<SloganCatalog>} The parsed catalog (empty on failure).
    */
-  private async loadCatalog(): Promise<Record<string, SloganEntry[]>> {
-    let catalog: Record<string, SloganEntry[]> = {};
+  private async loadCatalog(): Promise<SloganCatalog> {
+    let catalog: SloganCatalog = {};
     try {
       const response = await fetch('assets/data/slogans.json');
       if (response.ok) {
-        catalog = (await response.json()) as Record<string, SloganEntry[]>;
+        catalog = (await response.json()) as SloganCatalog;
       }
     } catch {
       // missing/invalid catalog asset — fall back to an empty catalog

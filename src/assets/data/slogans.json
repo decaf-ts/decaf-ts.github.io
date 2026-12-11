@@ -2,19 +2,23 @@
  "global": [
   {
    "Slogan": "Decaf: less boilerplate, more shipping.",
-   "Tags": "Global, DX, Productivity"
+   "Tags": "Global, DX, Productivity",
+   "SloganPt": "Decaf: menos boilerplate, mais entregas."
   },
   {
    "Slogan": "One model. Every database. Every UI.",
-   "Tags": "Global, Cross-persistence, Cross-UI"
+   "Tags": "Global, Cross-persistence, Cross-UI",
+   "SloganPt": "Um modelo. Todas as bases de dados. Todas as UIs."
   },
   {
    "Slogan": "Decorate once, generate everywhere.",
-   "Tags": "Global, Decoration, Codegen"
+   "Tags": "Global, Decoration, Codegen",
+   "SloganPt": "TypeScript primeiro. Independente de framework."
   },
   {
    "Slogan": "TypeScript-first. Framework-agnostic.",
-   "Tags": "Global, TypeScript, Architecture"
+   "Tags": "Global, TypeScript, Architecture",
+   "SloganPt": "Modelos são a arquitetura."
   },
   {
    "Slogan": "Build boldly. Brewed for developers.",
@@ -36,11 +40,13 @@
  "utils": [
   {
    "Slogan": "No caffeine, no chaos. Just clean code.",
-   "Tags": "Coffee-themed, Calm, Tech"
+   "Tags": "Coffee-themed, Calm, Tech",
+   "SloganPt": "Sem cafeína, sem caos. Só código limpo."
   },
   {
    "Slogan": "Full flavor, no jitters. That's Decaf-TS.",
-   "Tags": "Coffee-themed, Cheerful"
+   "Tags": "Coffee-themed, Cheerful",
+   "SloganPt": "Sabor completo, sem nervos. É o Decaf-TS."
   },
   {
    "Slogan": "Chill fullstack. Powered by Decaf.",
@@ -190,11 +196,13 @@
  "logging": [
   {
    "Slogan": "Decaf‑TS logging: record your errors without racing your heart.",
-   "Tags": "Logging, Calm, Coffee‑themed"
+   "Tags": "Logging, Calm, Coffee‑themed",
+   "SloganPt": "Logging Decaf-TS: registe os erros sem acelerar o coração."
   },
   {
    "Slogan": "Log entries that whisper, not scream — decaf edition.",
-   "Tags": "Logging, Chill, Humor"
+   "Tags": "Logging, Chill, Humor",
+   "SloganPt": "Registos que sussurram, não gritam — edição decaf."
   },
   {
    "Slogan": "When your logs relax, your dev workflow rejoices.",
@@ -372,21 +380,25 @@
  "testing": [
   {
    "Slogan": "Decaf-TS testing: evidence, not guesswork.",
-   "Tags": "Testing, Evidence, DX"
+   "Tags": "Testing, Evidence, DX",
+   "SloganPt": "Testes Decaf-TS: evidência, não adivinhação."
   },
   {
    "Slogan": "Fail loudly, report clearly.",
-   "Tags": "Testing, Reports, Calm"
+   "Tags": "Testing, Reports, Calm",
+   "SloganPt": "Falhe alto, reporte com clareza."
   }
  ],
  "decoration": [
   {
    "Slogan": "Decaf-TS Decoration: Metadata, but make it fabulous.",
-   "Tags": "Decorators, Fun, Metadata"
+   "Tags": "Decorators, Fun, Metadata",
+   "SloganPt": "Decore o código como se fosse a uma festa TypeScript."
   },
   {
    "Slogan": "Decorate your code like it's going to a TypeScript prom.",
-   "Tags": "TS, Humor, Annotation"
+   "Tags": "TS, Humor, Annotation",
+   "SloganPt": "Metadados, mas com estilo."
   },
   {
    "Slogan": "Add some flair. Annotate with care.",
@@ -580,11 +592,13 @@
  "decorator-validation": [
   {
    "Slogan": "Decorator‑validation: where your models learn self‑control rather than caffeine spikes.",
-   "Tags": "Validation, Coffee‑themed, Models"
+   "Tags": "Validation, Coffee‑themed, Models",
+   "SloganPt": "Validação à porta de casa, sem drama em produção."
   },
   {
    "Slogan": "Strongly‑typed validation so your objects don’t tremble like your espresso shot.",
-   "Tags": "Typing, Validation, Coffee‑themed"
+   "Tags": "Typing, Validation, Coffee‑themed",
+   "SloganPt": "Modelos válidos, noites tranquilas."
   },
   {
    "Slogan": "Decorators that check your email, not your heartbeat.",
@@ -754,11 +768,13 @@
  "injectable-decorators": [
   {
    "Slogan": "Injectable‑Decorators: for dependency injection without the caffeine crash.",
-   "Tags": "DI, Coffee‑themed, Chill"
+   "Tags": "DI, Coffee‑themed, Chill",
+   "SloganPt": "Injeção de dependências sem fios cruzados."
   },
   {
    "Slogan": "Services that stay calm and single‑toned.",
-   "Tags": "Singleton, Calm, Technical"
+   "Tags": "Singleton, Calm, Technical",
+   "SloganPt": "Singletons calmos, testes limpos."
   },
   {
    "Slogan": "Injectables with latte‑style smoothness.",
@@ -940,11 +956,13 @@
  "as-zod": [
   {
    "Slogan": "as-zod: Turn your models into schemas without turning your code into chaos.",
-   "Tags": "Zod, Validation, Calm"
+   "Tags": "Zod, Validation, Calm",
+   "SloganPt": "Os seus tipos TypeScript merecem mais do que surpresas em runtime."
   },
   {
    "Slogan": "Bridge your data types to runtime safety — decaf style.",
-   "Tags": "Zod, TypeSafety, Coffee-themed"
+   "Tags": "Zod, TypeSafety, Coffee-themed",
+   "SloganPt": "Modelos decorados, esquemas Zod — uma só verdade."
   },
   {
    "Slogan": "Your TypeScript types deserve more than caffeine-fuelled runtime surprises.",
@@ -1134,11 +1152,13 @@
  "db-decorators": [
   {
    "Slogan": "db‑decorators: So your models wear suits, not roller‑skates.",
-   "Tags": "Decorators, Models, Style"
+   "Tags": "Decorators, Models, Style",
+   "SloganPt": "O guarda-roupa do seu modelo: arrumado, tipado, decaf."
   },
   {
    "Slogan": "Decorate your data so your code doesn’t caffeinate itself.",
-   "Tags": "Decorators, Calm, Coffee‑themed"
+   "Tags": "Decorators, Calm, Coffee‑themed",
+   "SloganPt": "Decore os dados para o código não precisar de cafeína."
   },
   {
    "Slogan": "From @entity to @column — make your data look sharp in decaf mode.",
@@ -1304,11 +1324,13 @@
  "transactional-decorators": [
   {
    "Slogan": "Transactional‑Decorators: commit your code without committing your caffeine overdose.",
-   "Tags": "Transactions, Coffee‑themed, Calm"
+   "Tags": "Transactions, Coffee‑themed, Calm",
+   "SloganPt": "Transações que fecham a porta antes de o caos entrar."
   },
   {
    "Slogan": "Decorate your methods with @transactional like you garnish your latte.",
-   "Tags": "Decorators, Fun, Technical"
+   "Tags": "Decorators, Fun, Technical",
+   "SloganPt": "Bloqueios coordenados, contexto tranquilo."
   },
   {
    "Slogan": "Begin transaction. Sip decaf. Then commit without the crash.",
@@ -1478,11 +1500,13 @@
  "core": [
   {
    "Slogan": "Decaf‑TS Core: the calm under‑layer your stack didn’t know it needed.",
-   "Tags": "Core, Calm, Coffee‑themed"
+   "Tags": "Core, Calm, Coffee‑themed",
+   "SloganPt": "Adaptadores ligam-se. Você relaxa. É assim tão decaf."
   },
   {
    "Slogan": "Build strong models. Then sit back and sip your decaf.",
-   "Tags": "Models, Coffee‑themed, Developer"
+   "Tags": "Models, Coffee‑themed, Developer",
+   "SloganPt": "Persistência, repositórios e serviços — o centro calmo."
   },
   {
    "Slogan": "Repository pattern without the caffeine crash.",
@@ -1664,21 +1688,25 @@
  "crypto": [
   {
    "Slogan": "Encrypt the field, not the whole app.",
-   "Tags": "Crypto, Security, Decorators"
+   "Tags": "Crypto, Security, Decorators",
+   "SloganPt": "Cifre o campo, não a aplicação inteira."
   },
   {
    "Slogan": "Secrets stay secret. Even at rest.",
-   "Tags": "Crypto, Security, Encryption"
+   "Tags": "Crypto, Security, Encryption",
+   "SloganPt": "Segredos ficam secretos. Mesmo em repouso."
   }
  ],
  "for-http": [
   {
    "Slogan": "Decaf‑TS for HTTP: Sip APIs, not jitters.",
-   "Tags": "HTTP, Calm, Coffee-themed"
+   "Tags": "HTTP, Calm, Coffee-themed",
+   "SloganPt": "HTTP adapter: a versão decaf da ligação ao backend."
   },
   {
    "Slogan": "REST endpoints so smooth you’d call them latte‑level.",
-   "Tags": "REST, Coffee-themed, Fun"
+   "Tags": "REST, Coffee-themed, Fun",
+   "SloganPt": "REST tipado, sem correria."
   },
   {
    "Slogan": "Brewed for your API layer: no caffeine required.",
@@ -1876,11 +1904,13 @@
  "ui-decorators": [
   {
    "Slogan": "UI‑Decorators: Where your models dress up for the interface, decaf style.",
-   "Tags": "UI, Coffee‑themed, Decorators"
+   "Tags": "UI, Coffee‑themed, Decorators",
+   "SloganPt": "UI-Adapters opcionais. Decaf-calm obrigatório."
   },
   {
    "Slogan": "Define UI behaviour in your model. Sip decaf while your interface renders.",
-   "Tags": "UI, Productivity, Coffee‑themed"
+   "Tags": "UI, Productivity, Coffee‑themed",
+   "SloganPt": "Um modelo, todas as telas."
   },
   {
    "Slogan": "Decorators that map your data to UI components, not caffeine buzz.",
@@ -2062,11 +2092,13 @@
  "cli": [
   {
    "Slogan": "CLI: Your code’s command‑line calm in a caffeinated world.",
-   "Tags": "CLI, Coffee‑themed, Developer"
+   "Tags": "CLI, Coffee‑themed, Developer",
+   "SloganPt": "Scripts que servem funcionalidades, não adrenalina."
   },
   {
    "Slogan": "Run commands, not your heartbeat.",
-   "Tags": "CLI, Calm, Humor"
+   "Tags": "CLI, Calm, Humor",
+   "SloganPt": "Comandos claros, terminal calmo."
   },
   {
    "Slogan": "Install once. Ship features forever. No caffeine required.",
@@ -2256,11 +2288,13 @@
  "for-couchdb": [
   {
    "Slogan": "Put your data on the Couch — it deserves a break.",
-   "Tags": "CouchDB, Chill, Fun"
+   "Tags": "CouchDB, Chill, Fun",
+   "SloganPt": "CouchDB adapter: persistência com revisões e sem pressa."
   },
   {
    "Slogan": "Decaf-TS + CouchDB: the most relaxed stack in tech.",
-   "Tags": "CouchDB, Coffee-themed, Calm"
+   "Tags": "CouchDB, Coffee-themed, Calm",
+   "SloganPt": "Documentos sincronizados, mente descansada."
   },
   {
    "Slogan": "No stress, no schema — just smooth storage.",
@@ -2366,11 +2400,13 @@
  "for-nano": [
   {
    "Slogan": "Decaf-TS + Nano: the smallest way to connect with the chillest database.",
-   "Tags": "Nano, CouchDB, Fun, Decaf-TS"
+   "Tags": "Nano, CouchDB, Fun, Decaf-TS",
+   "SloganPt": "Decaf-TS + Nano: a forma mais pequena de ligar à base mais calma."
   },
   {
    "Slogan": "Decaf-TS + Big things come in Nano packages.",
-   "Tags": "Nano, Tech, Playful, Decaf-TS"
+   "Tags": "Nano, Tech, Playful, Decaf-TS",
+   "SloganPt": "Cliente minúsculo. Calma enorme."
   },
   {
    "Slogan": "Decaf-TS + Tiny client. Massive chill.",
@@ -2440,11 +2476,13 @@
  "for-pouch": [
   {
    "Slogan": "Decaf‑TS for Pouch: Your local DB, minus the caffeine crash.",
-   "Tags": "PouchDB, Coffee‑themed, LocalStorage"
+   "Tags": "PouchDB, Coffee‑themed, LocalStorage",
+   "SloganPt": "PouchDB adapter: a versão decaf do hustle local de dados."
   },
   {
    "Slogan": "Store it offline, sync it later, keep your heart rate steady.",
-   "Tags": "Offline, Sync, Calm"
+   "Tags": "Offline, Sync, Calm",
+   "SloganPt": "Dados locais que ficam onde devem."
   },
   {
    "Slogan": "PouchDB adapter: the decaf version of local data hustle.",
@@ -2626,11 +2664,13 @@
  "for-typeorm": [
   {
    "Slogan": "Decaf‑TS for TypeORM: get your ORM on… without the caffeine jitters.",
-   "Tags": "TypeORM, Coffee‑themed, ORM"
+   "Tags": "TypeORM, Coffee‑themed, ORM",
+   "SloganPt": "TypeORM adapter: os seus modelos em modo decaf total."
   },
   {
    "Slogan": "Relational database? More like relaxational database.",
-   "Tags": "Relational, Chill, Humor"
+   "Tags": "Relational, Chill, Humor",
+   "SloganPt": "SQL tipado, sem duplicação."
   },
   {
    "Slogan": "TypeORM adapter: your models in full decaf mode.",
@@ -2824,11 +2864,13 @@
  "for-fabric": [
   {
    "Slogan": "Decaf‑TS for Fabric: chaincode without the caffeine frenzy.",
-   "Tags": "Blockchain, SmartContracts, Coffee‑themed"
+   "Tags": "Blockchain, SmartContracts, Coffee‑themed",
+   "SloganPt": "Fabric adapter: onde os dados encontram governança e decaf."
   },
   {
    "Slogan": "Deploy your ledger while sipping decaf — no jitters, just consensus.",
-   "Tags": "Ledger, Calm, Blockchain"
+   "Tags": "Ledger, Calm, Blockchain",
+   "SloganPt": "Contratos e chaincode, com calma."
   },
   {
    "Slogan": "Smart contracts so smooth you’ll forget you’re on‑chain.",
@@ -3006,11 +3048,13 @@
  "for-nest": [
   {
    "Slogan": "Decaf‑TS for Nest: Serve your backend like a barista serves espresso.",
-   "Tags": "NestJS, Coffee‑themed, Backend"
+   "Tags": "NestJS, Coffee‑themed, Backend",
+   "SloganPt": "Guards, interceptors e paz de espírito decaf."
   },
   {
    "Slogan": "Keep the jitters out of your controllers. Code in decaf mode.",
-   "Tags": "NestJS, Calm, Coffee‑themed"
+   "Tags": "NestJS, Calm, Coffee‑themed",
+   "SloganPt": "NestJS com contexto e sem fricção."
   },
   {
    "Slogan": "Dependency injection? More like decaf injection—no crash afterwards.",
@@ -3196,11 +3240,13 @@
  "styles": [
   {
    "Slogan": "Styles: because your code deserves to wear something other than default.",
-   "Tags": "Styles, Coffee‑themed, DevX"
+   "Tags": "Styles, Coffee‑themed, DevX",
+   "SloganPt": "Estilos partilhados, paleta calma."
   },
   {
    "Slogan": "CSS? More like Calm Style Sheets.",
-   "Tags": "CSS, Calm, Styles"
+   "Tags": "CSS, Calm, Styles",
+   "SloganPt": "Tokens de design, uma só fonte de verdade."
   },
   {
    "Slogan": "Design your UI while your heart rate stays unchanged.",
@@ -3386,31 +3432,37 @@
  "integrations": [
   {
    "Slogan": "Wire the platform, not the feature.",
-   "Tags": "Integrations, Platform, DX"
+   "Tags": "Integrations, Platform, DX",
+   "SloganPt": "Ligue a plataforma, não a funcionalidade."
   },
   {
    "Slogan": "Keycloak, Docker, blobs and flags — one layer.",
-   "Tags": "Integrations, Services"
+   "Tags": "Integrations, Services",
+   "SloganPt": "Keycloak, Docker, blobs e flags — uma só camada."
   }
  ],
  "as-graph": [
   {
    "Slogan": "Graphs you can reason about.",
-   "Tags": "Graph, Workflow, Architecture"
+   "Tags": "Graph, Workflow, Architecture",
+   "SloganPt": "Grafos que consegue raciocinar."
   },
   {
    "Slogan": "Nodes, ports and edges — typed.",
-   "Tags": "Graph, Types, Workflow"
+   "Tags": "Graph, Types, Workflow",
+   "SloganPt": "Nós, portas e arestas — tipados."
   }
  ],
  "for-angular": [
   {
    "Slogan": "Decaf‑TS for Angular: build components, not caffeine panic.",
-   "Tags": "Angular, Coffee‑themed, Frontend"
+   "Tags": "Angular, Coffee‑themed, Frontend",
+   "SloganPt": "Quando a UI se adapta, você relaxa."
   },
   {
    "Slogan": "Templates that flow smoother than your decaf espresso.",
-   "Tags": "Templates, Chill, Coffee‑themed"
+   "Tags": "Templates, Chill, Coffee‑themed",
+   "SloganPt": "Componentes standalone, modelos como contrato."
   },
   {
    "Slogan": "Modules, components and services—all served decaffeinated.",
@@ -3588,11 +3640,13 @@
  "for-react-native": [
   {
    "Slogan": "Decaf-TS for React Native: mobile dev without the caffeine jitters.",
-   "Tags": "React Native, Mobile, Coffee-themed"
+   "Tags": "React Native, Mobile, Coffee-themed",
+   "SloganPt": "Adapter React Native que saboreia, não atropela."
   },
   {
    "Slogan": "Build beautifully, run smoothly, stay decaf.",
-   "Tags": "Mobile, Calm, Developer"
+   "Tags": "Mobile, Calm, Developer",
+   "SloganPt": "Mobile decaf, do modelo ao ecrã."
   },
   {
    "Slogan": "Native apps, decaffeinated stack.",
@@ -3786,61 +3840,97 @@
  "for-drizzle": [
   {
    "Slogan": "SQL, decorated — not duplicated.",
-   "Tags": "Drizzle, Persistence, Decorators"
+   "Tags": "Drizzle, Persistence, Decorators",
+   "SloganPt": "SQL decorado — não duplicado."
   },
   {
    "Slogan": "Your schema, your queries, decaf models.",
-   "Tags": "Drizzle, SQL, Repository"
+   "Tags": "Drizzle, SQL, Repository",
+   "SloganPt": "O seu esquema, as suas queries, modelos decaf."
   }
  ],
  "weaver": [
   {
    "Slogan": "Weave Fabric contracts from TypeScript.",
-   "Tags": "Fabric, Weaver, Chaincode"
+   "Tags": "Fabric, Weaver, Chaincode",
+   "SloganPt": "Tecer contratos Fabric a partir de TypeScript."
   },
   {
    "Slogan": "Chaincode without the chain of pain.",
-   "Tags": "Fabric, Blockchain, DX"
+   "Tags": "Fabric, Blockchain, DX",
+   "SloganPt": "Chaincode sem a corrente de dor."
   }
  ],
  "with-ai": [
   {
    "Slogan": "Your AI harness, fluent in decaf.",
-   "Tags": "AI, Skills, Agents"
+   "Tags": "AI, Skills, Agents",
+   "SloganPt": "O seu harness de IA, fluente em decaf."
   },
   {
    "Slogan": "Skills, agents and MCP — shipped with the framework.",
-   "Tags": "AI, MCP, Tooling"
+   "Tags": "AI, MCP, Tooling",
+   "SloganPt": "Skills, agentes e MCP — incluídos no framework."
   }
  ],
  "reusable-actions": [
   {
    "Slogan": "CI that writes itself once and runs everywhere.",
-   "Tags": "CI/CD, Actions, Reuse"
+   "Tags": "CI/CD, Actions, Reuse",
+   "SloganPt": "CI que se escreve uma vez e corre em todo o lado."
   },
   {
    "Slogan": "One workflow, every repository.",
-   "Tags": "CI/CD, GitHub Actions, DX"
+   "Tags": "CI/CD, GitHub Actions, DX",
+   "SloganPt": "Um workflow, todos os repositórios."
   }
  ],
  "for-nextjs": [
   {
    "Slogan": "Server components, decaf models.",
-   "Tags": "Next.js, React, UI"
+   "Tags": "Next.js, React, UI",
+   "SloganPt": "Server components, modelos decaf."
   },
   {
    "Slogan": "The same model renders on the Next edge.",
-   "Tags": "Next.js, Cross-UI, Rendering"
+   "Tags": "Next.js, Cross-UI, Rendering",
+   "SloganPt": "O mesmo modelo renderiza no edge do Next."
+  }
+ ],
+ "for-express": [
+  {
+   "Slogan": "Express routes, decaf calm.",
+   "Tags": "Express, HTTP, Backend",
+   "SloganPt": "Rotas Express, calma decaf."
+  },
+  {
+   "Slogan": "Middleware without the meltdown.",
+   "Tags": "Express, Middleware, DX",
+   "SloganPt": "Middleware sem derretimento."
+  }
+ ],
+ "for-os": [
+  {
+   "Slogan": "Operating-system plumbing, decaf mode.",
+   "Tags": "OS, Tooling, Typed",
+   "SloganPt": "Canalização do sistema operativo, em modo decaf."
+  },
+  {
+   "Slogan": "Files, processes and paths — typed.",
+   "Tags": "OS, Filesystem, Types",
+   "SloganPt": "Ficheiros, processos e caminhos — tipados."
   }
  ],
  "for-react": [
   {
    "Slogan": "React views straight from the model.",
-   "Tags": "React, UI, Rendering"
+   "Tags": "React, UI, Rendering",
+   "SloganPt": "Vistas React directamente do modelo."
   },
   {
    "Slogan": "Hooks and forms, generated from decorators.",
-   "Tags": "React, Hooks, Forms"
+   "Tags": "React, Hooks, Forms",
+   "SloganPt": "Hooks e formulários gerados a partir de decoradores."
   }
  ]
 }

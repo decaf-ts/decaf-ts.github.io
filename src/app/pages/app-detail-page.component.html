@@ -1,0 +1,158 @@
+@if (app) {
+  <header class="page-head">
+    <div class="container">
+      <a class="link" routerLink="/apps">← {{ 'apps.detail_back' | translate }}</a>
+      <div class="between wrap mt-16">
+        <div>
+          <span class="eyebrow">{{ 'apps.kicker' | translate }}</span>
+          <h1 class="mt-8">{{ app.name }}</h1>
+          <p class="lead">{{ text(app.tagline) }}</p>
+        </div>
+        <span [class]="'badge app-badge badge--' + evidenceStatus">
+          {{ statusLabel(evidenceStatus) }}
+        </span>
+      </div>
+      <div class="row mt-24 wrap">
+        @if (app.site) {
+          <a class="btn btn--sm" [href]="app.site" target="_blank" rel="noopener noreferrer">{{ 'apps.visit' | translate }}</a>
+        }
+        @if (app.repo) {
+          <a class="btn btn--secondary btn--sm" [href]="app.repo" target="_blank" rel="noopener noreferrer">{{
+            'apps.view_code' | translate
+          }}</a>
+        }
+        @if (app.docs) {
+          <a class="link" [href]="app.docs" target="_blank" rel="noopener noreferrer">{{ 'documentation.open_docs' | translate }}</a>
+        }
+        <span class="chip">{{ app.captures?.length || 0 }} {{ 'apps.captures' | translate }}</span>
+      </div>
+      @if (app.evidenceNote) {
+        <p class="muted mt-16 app-evidence-note">{{ text(app.evidenceNote) }}</p>
+      }
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="container app-intro">
+      <article class="prose">
+        <h2>{{ 'apps.overview' | translate }}</h2>
+        <div class="muted" [innerHTML]="text(app.overview || app.description) | markdown"></div>
+
+        @if (app.workflows?.length) {
+          <h2 class="mt-32">{{ 'apps.workflows' | translate }}</h2>
+          @for (workflow of app.workflows; track $index) {
+            <article class="app-flow">
+              <h3>{{ text(workflow.title) }}</h3>
+              @if (workflow.summary) {
+                <p class="muted app-flow__summary">{{ text(workflow.summary) }}</p>
+              }
+              <ol class="app-flow__steps">
+                @for (step of workflow.steps; track $index) {
+                  <li>{{ text(step) }}</li>
+                }
+              </ol>
+            </article>
+          }
+        }
+      </article>
+
+      <aside class="stack">
+        <div class="card">
+          <span class="eyebrow">{{ 'apps.built_with' | translate }}</span>
+          <ul class="app-stack mt-16">
+            @for (name of app.modules || []; track name) {
+              <li>
+                @if (hasModule(name)) {
+                  <a class="chip mono" [routerLink]="['/modules', name]">{{ name }}</a>
+                } @else {
+                  <span class="chip mono">{{ name }}</span>
+                }
+              </li>
+            }
+          </ul>
+          @if (app.stackNote) {
+            <p class="muted mt-16">{{ text(app.stackNote) }}</p>
+          }
+        </div>
+        <div class="card app-evidence">
+          <span class="eyebrow">{{ 'apps.evidence' | translate }}</span>
+          <p class="mt-8">
+            <span [class]="'status status--' + evidenceStatus">{{ statusLabel(evidenceStatus) }}</span>
+          </p>
+          @if (app.evidenceNote) {
+            <p class="muted mt-8">{{ text(app.evidenceNote) }}</p>
+          }
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  @if (app.features?.length) {
+    <section class="section section--subtle" id="capabilities">
+      <div class="container">
+        <span class="eyebrow">{{ 'apps.capabilities' | translate }}</span>
+        <h2 class="h2 mt-8">{{ 'apps.capabilities' | translate }}</h2>
+        <p class="lead mt-16">{{ 'apps.capabilities_lead' | translate }}</p>
+        <div class="grid grid-2 mt-32">
+          @for (feature of app.features; track $index) {
+            <article class="card app-feature">
+              <div class="between wrap">
+                <h3>{{ text(feature.title) }}</h3>
+                <span [class]="'badge app-badge badge--' + (feature.status || 'real')">{{
+                  statusLabel(feature.status || 'real')
+                }}</span>
+              </div>
+              <p class="muted mt-8">{{ text(feature.description) }}</p>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="section" id="captures">
+    <div class="container">
+      <span class="eyebrow">{{ 'apps.captures' | translate }}</span>
+      <h2 class="h2 mt-8">{{ 'apps.captures' | translate }}</h2>
+      <p class="lead mt-16">{{ 'apps.captures_lead' | translate }}</p>
+
+      @if (app.captures?.length) {
+        <div class="app-gallery mt-32">
+          @for (capture of app.captures; track capture.file) {
+            <figure class="capture app-capture">
+              <div class="capture__bar" aria-hidden="true">
+                <span class="capture__dot"></span><span class="capture__dot"></span><span class="capture__dot"></span>
+              </div>
+              <img [src]="capturePath(capture)" [alt]="captureCaption(capture)" loading="lazy" />
+              <figcaption class="capture__caption">
+                <span>{{ captureCaption(capture) }}</span>
+                <span [class]="'status status--' + captureStatus(capture)">{{
+                  statusLabel(captureStatus(capture))
+                }}</span>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      } @else {
+        <div class="app-gap mt-32">
+          <h3>{{ 'apps.no_captures' | translate }}</h3>
+          <p class="muted mt-8">{{ text(app.evidenceNote) }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <a class="btn btn--secondary" routerLink="/apps">← {{ 'apps.detail_back' | translate }}</a>
+    </div>
+  </section>
+} @else {
+  <section class="section">
+    <div class="container">
+      <h1 class="h2">{{ 'not_found.title' | translate }}</h1>
+      <p class="muted mt-8">{{ 'not_found.description' | translate }}</p>
+      <a class="btn mt-24" routerLink="/apps">{{ 'apps.detail_back' | translate }}</a>
+    </div>
+  </section>
+}

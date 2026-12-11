@@ -1,61 +1,735 @@
 [
   {
     "id": "flipbored",
+    "order": 0,
     "name": "flipbored",
-    "status": "on-hold",
+    "status": "real",
+    "evidenceStatus": "real",
+    "evidenceNote": {
+      "en": "Capabilities and captures are grounded in the flipbored repository (README and its own usage-guide captures at HEAD). The one-command demo needs Docker + FreshRSS.",
+      "pt": "As capacidades e capturas baseiam-se no repositório flipbored (README e as suas próprias capturas do guia de utilização no HEAD). A demonstração de um comando requer Docker + FreshRSS."
+    },
     "tagline": {
       "en": "A model-driven RSS magazine reader.",
       "pt": "Um leitor de revistas RSS orientado por modelo."
     },
     "description": {
-      "en": "Angular front end, HTTP data layer, PouchDB persistence and model-driven forms on the decaf stack. Walkthroughs and screenshots are published when the app stabilizes.",
-      "pt": "Front end Angular, camada de dados HTTP, persistência PouchDB e formulários orientados por modelo na stack decaf. Walkthroughs e capturas são publicados quando a aplicação estabilizar."
+      "en": "An Angular + decaf reader that turns Google Reader / FreshRSS subscriptions into a paginated magazine deck, an immersive article reader, magazines and editions, with PouchDB persistence and model-driven forms.",
+      "pt": "Um leitor Angular + decaf que transforma subscrições Google Reader / FreshRSS num baralho de revista paginado, num leitor de artigos imersivo, em revistas e edições, com persistência PouchDB e formulários orientados por modelo."
+    },
+    "overview": {
+      "en": "**flipbored** is a universal RSS magazine reader built on the decaf-ts stack. Feeds and articles are decaf models validated with `decorator-validation`; the Google Reader API is reached through a `for-http` client; the local Pouch backend persists through `for-pouch`; and the Angular UI is generated and driven by `ui-decorators`.\n\nThe product's defining interaction is the **flip deck**: a paginated magazine whose pages fold along the mid-screen axis by drag, swipe or keyboard, with a configurable flip direction. Editions, topics and magazines all reuse that deck, and the article reader layers its own horizontal navigation on top.",
+      "pt": "O **flipbored** é um leitor universal de revistas RSS construído sobre a stack decaf-ts. Feeds e artigos são modelos decaf validados com `decorator-validation`; a API Google Reader é acedida por um cliente `for-http`; o backend Pouch local persiste através de `for-pouch`; e a UI Angular é gerada e conduzida por `ui-decorators`.\n\nA interação que define o produto é o **flip deck**: uma revista paginada cujas páginas se dobram no eixo central por arrasto, gesto ou teclado, com direção de viragem configurável. Edições, tópicos e revistas reutilizam esse baralho, e o leitor de artigos acrescenta a sua própria navegação horizontal."
     },
     "repo": "https://github.com/decaf-ts/flipbored",
+    "docs": "https://decaf-ts.github.io/flipbored/",
     "modules": [
+      "core",
+      "db-decorators",
+      "decoration",
+      "decorator-validation",
       "for-angular",
       "for-http",
       "for-pouch",
-      "ui-decorators"
+      "logging",
+      "ui-decorators",
+      "utils"
+    ],
+    "stackNote": {
+      "en": "Models and validation, a for-http Google Reader client, PouchDB persistence and a for-angular / ui-decorators interface.",
+      "pt": "Modelos e validação, um cliente Google Reader for-http, persistência PouchDB e uma interface for-angular / ui-decorators."
+    },
+    "features": [
+      {
+        "title": {
+          "en": "Page-turn flip deck",
+          "pt": "Baralho com viragem de página"
+        },
+        "description": {
+          "en": "The home and edition deck is a paginated magazine: drag, swipe or use the arrow keys to fold the current page away along the mid-screen axis, with an Up/down, Left/right or Both flip-direction setting.",
+          "pt": "O baralho da página inicial e das edições é uma revista paginada: arraste, deslize ou use as setas para dobrar a página atual no eixo central, com direção de viragem Cima/baixo, Esquerda/direita ou Ambas."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Editions: Today, Unread, Saved, Folder, Feed",
+          "pt": "Edições: Hoje, Não lidas, Guardadas, Pasta, Feed"
+        },
+        "description": {
+          "en": "Every collection reuses the same deck. Unread and Saved are computed from the read/star state you change in the reader, and folder/feed editions are addressable deep links.",
+          "pt": "Cada coleção reutiliza o mesmo baralho. Não lidas e Guardadas são calculadas a partir do estado de leitura/favorito que altera no leitor, e as edições de pasta/feed são ligações profundas endereçáveis."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Immersive article reader",
+          "pt": "Leitor de artigos imersivo"
+        },
+        "description": {
+          "en": "A scrollable article view with kicker, headline, deck, byline, tags, hero image and a fixed reading-progress bar. Horizontal gestures move to the next/previous article; the toolbar handles save, share and fullscreen images.",
+          "pt": "Uma vista de artigo com deslocamento vertical, kicker, título, deck, assinatura, etiquetas, imagem de destaque e uma barra fixa de progresso de leitura. Os gestos horizontais passam para o artigo seguinte/anterior; a barra de ferramentas trata de guardar, partilhar e imagens em ecrã inteiro."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Magazines and topic binding",
+          "pt": "Revistas e ligação a tópicos"
+        },
+        "description": {
+          "en": "Stories can be added to magazines; the home marquee rail binds the same deck to a topic or magazine (`/home?t=` / `/home?m=`) without jumping to Explore.",
+          "pt": "As histórias podem ser adicionadas a revistas; a faixa marquee da página inicial liga o mesmo baralho a um tópico ou revista (`/home?t=` / `/home?m=`) sem saltar para Explorar."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Sources, Explore, Following and accounts",
+          "pt": "Fontes, Explorar, A seguir e contas"
+        },
+        "description": {
+          "en": "Manage feeds and their categories, filter the backend catalogue in Explore, see what the reader follows, and manage the persisted reader connections and subscriptions.",
+          "pt": "Gira feeds e as suas categorias, filtre o catálogo do backend em Explorar, veja o que o leitor segue e gira as ligações de leitor e subscrições persistidas."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Model-driven data layer",
+          "pt": "Camada de dados orientada por modelo"
+        },
+        "description": {
+          "en": "Decaf models with decorator validation, a for-http Google Reader client and for-pouch persistence, plus a bundled 107-feed / 1775-article catalog snapshot for offline development.",
+          "pt": "Modelos decaf com validação por decoradores, um cliente Google Reader for-http e persistência for-pouch, além de um catálogo incluído com 107 feeds / 1775 artigos para desenvolvimento offline."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Settings and plugins",
+          "pt": "Definições e plugins"
+        },
+        "description": {
+          "en": "Reading, typography, story clustering, sync, plugin and account settings persist locally; the freedium plugin is an example extension point.",
+          "pt": "As definições de leitura, tipografia, agrupamento de histórias, sincronização, plugins e conta persistem localmente; o plugin freedium é um exemplo de ponto de extensão."
+        },
+        "status": "real"
+      }
+    ],
+    "workflows": [
+      {
+        "title": {
+          "en": "Read the daily edition",
+          "pt": "Ler a edição diária"
+        },
+        "summary": {
+          "en": "Open the deck, flip through the edition and read an article.",
+          "pt": "Abra o baralho, folheie a edição e leia um artigo."
+        },
+        "steps": [
+          {
+            "en": "Open `/today` (or the home deck) to get the current edition across feeds.",
+            "pt": "Abra `/today` (ou o baralho inicial) para obter a edição atual de todos os feeds."
+          },
+          {
+            "en": "Drag/swipe or use the arrow keys to turn pages; the direction follows your setting.",
+            "pt": "Arraste/deslize ou use as setas para virar páginas; a direção segue a sua definição."
+          },
+          {
+            "en": "Tap a story to open the article reader and scroll vertically to read.",
+            "pt": "Toque numa história para abrir o leitor e desloque-se verticalmente para ler."
+          },
+          {
+            "en": "Swipe horizontally or use ←/→ for the previous/next article, and star to save it.",
+            "pt": "Deslize horizontalmente ou use ←/→ para o artigo anterior/seguinte, e marque para o guardar."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Connect a real backend",
+          "pt": "Ligar um backend real"
+        },
+        "summary": {
+          "en": "Point flipbored at any FreshRSS instance speaking the Google Reader API.",
+          "pt": "Aponte o flipbored para qualquer instância FreshRSS que fale a API Google Reader."
+        },
+        "steps": [
+          {
+            "en": "Open `/connect` in the app, or set `FLIPBORED_BASE_URL`, `FLIPBORED_TOKEN` and the account name before building.",
+            "pt": "Abra `/connect` na aplicação, ou defina `FLIPBORED_BASE_URL`, `FLIPBORED_TOKEN` e o nome da conta antes de compilar."
+          },
+          {
+            "en": "Enter the server address, username and access token.",
+            "pt": "Introduza o endereço do servidor, o nome de utilizador e o token de acesso."
+          },
+          {
+            "en": "The connection is persisted (without the token) and becomes the active reader.",
+            "pt": "A ligação é persistida (sem o token) e torna-se o leitor ativo."
+          },
+          {
+            "en": "Seed or refresh the feed catalogue; articles materialize from the backend.",
+            "pt": "Semeie ou atualize o catálogo de feeds; os artigos surgem do backend."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Curate sources and magazines",
+          "pt": "Curadoria de fontes e revistas"
+        },
+        "summary": {
+          "en": "Shape the catalogue and group stories into magazines.",
+          "pt": "Molde o catálogo e agrupe histórias em revistas."
+        },
+        "steps": [
+          {
+            "en": "Open Sources to see subscribed feeds and their categories.",
+            "pt": "Abra Fontes para ver os feeds subscritos e as suas categorias."
+          },
+          {
+            "en": "Use Explore to filter the backend catalogue by category and subscribe.",
+            "pt": "Use Explorar para filtrar o catálogo do backend por categoria e subscrever."
+          },
+          {
+            "en": "Add stories to a magazine so they appear in the magazine tab of the deck.",
+            "pt": "Adicione histórias a uma revista para que apareçam no separador de revistas do baralho."
+          }
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "file": "17-flipbored-today.png",
+        "status": "real",
+        "note": {
+          "en": "The Today edition: top bar, marquee topic tabs and the flip deck.",
+          "pt": "A edição Hoje: barra superior, separadores de tópicos em marquee e o flip deck."
+        }
+      },
+      {
+        "file": "18-flipbored-article.png",
+        "status": "real",
+        "note": {
+          "en": "The immersive article reader with toolbar and hero image.",
+          "pt": "O leitor de artigos imersivo com barra de ferramentas e imagem de destaque."
+        }
+      },
+      {
+        "file": "19-flipbored-sources.png",
+        "status": "real",
+        "note": {
+          "en": "Sources: subscribed feeds and their categories.",
+          "pt": "Fontes: feeds subscritos e as suas categorias."
+        }
+      },
+      {
+        "file": "20-flipbored-accounts.png",
+        "status": "real",
+        "note": {
+          "en": "Accounts: the persisted reader connections.",
+          "pt": "Contas: as ligações de leitor persistidas."
+        }
+      },
+      {
+        "file": "21-flipbored-following.png",
+        "status": "real",
+        "note": {
+          "en": "Following: the accounts and feeds this reader follows.",
+          "pt": "A seguir: as contas e feeds que este leitor segue."
+        }
+      }
     ]
   },
   {
     "id": "harness",
+    "order": 1,
     "name": "harness",
-    "status": "on-hold",
+    "status": "real",
+    "evidenceStatus": "real",
+    "evidenceNote": {
+      "en": "Features are grounded in the @decaf-ts/harness source and README at HEAD; the 16 SAA-3399 captures include two honestly-labelled partial states.",
+      "pt": "As funcionalidades baseiam-se no código e README de @decaf-ts/harness no HEAD; as 16 capturas SAA-3399 incluem dois estados parciais honestamente rotulados."
+    },
     "tagline": {
       "en": "A plugin-based AI workbench with chat, agents, workflows and a board.",
       "pt": "Um workbench de IA baseado em plugins com chat, agentes, workflows e um board."
     },
     "description": {
-      "en": "The reference product behind the screenshots on this site. Its walkthrough is on hold until the client and API boot stabilize.",
-      "pt": "O produto de referência por trás das capturas neste site. O seu walkthrough está em espera até o cliente e o boot da API estabilizarem."
+      "en": "A client-server AI harness: a for-nest backend, a for-angular frontend and a shared framework-free core, with durable sessions, a plugin system, Studio agents and a typed workflow engine.",
+      "pt": "Um harness de IA cliente-servidor: backend for-nest, frontend for-angular e um núcleo partilhado independente de framework, com sessões duráveis, sistema de plugins, agentes Studio e um motor de workflows tipado."
+    },
+    "overview": {
+      "en": "**@decaf-ts/harness** packages a complete agent-chat product on decaf-ts. The core runtime (event bus, registry, session log, LLM seam, tool pipeline, agent loop, skill registry, AI plane and workflow engine) is shared by a `for-nest` server and a `for-angular` client.\n\nEverything is extendable through plugins: tools, prompt sections, event listeners, models, skills and server surfaces are reversible effects composed into profiles. The Studio plane adds publishable/versioned agents with a test bench, and the workflow plane executes typed block graphs with immutable publishes and fail-closed human gates.",
+      "pt": "**@decaf-ts/harness** empacota um produto completo de chat com agentes sobre decaf-ts. O runtime central (event bus, registo, registo de sessões, camada LLM, pipeline de ferramentas, ciclo do agente, registo de skills, plano de IA e motor de workflows) é partilhado por um servidor `for-nest` e um cliente `for-angular`.\n\nTudo é extensível por plugins: ferramentas, secções de prompt, ouvintes de eventos, modelos, skills e superfícies de servidor são efeitos reversíveis compostos em perfis. O plano Studio acrescenta agentes publicáveis/versionados com um test bench, e o plano de workflows executa grafos de blocos tipados com publicações imutáveis e gates humanos fail-closed."
     },
     "repo": "https://github.com/decaf-ts/harness",
+    "docs": "https://decaf-ts.github.io/harness/",
     "modules": [
-      "for-nest",
+      "as-graph",
+      "core",
+      "db-decorators",
+      "decoration",
+      "decorator-validation",
       "for-angular",
+      "for-nest",
+      "injectable-decorators",
+      "integrations",
+      "logging",
       "ui-decorators",
-      "as-graph"
+      "utils"
+    ],
+    "stackNote": {
+      "en": "A for-nest backend and a for-angular client over a shared framework-free core, with decaf persistence, decorated models and injectable registries.",
+      "pt": "Backend for-nest e cliente for-angular sobre um núcleo partilhado independente de framework, com persistência decaf, modelos decorados e registos injetáveis."
+    },
+    "features": [
+      {
+        "title": {
+          "en": "Chat with tool and reasoning rendering",
+          "pt": "Chat com renderização de ferramentas e raciocínio"
+        },
+        "description": {
+          "en": "The chat surface renders a session rail, user/assistant bubbles, reasoning blocks, executed tool calls and the composer in the app chrome.",
+          "pt": "A superfície de chat renderiza uma faixa de sessões, balões utilizador/assistente, blocos de raciocínio, chamadas de ferramentas executadas e o compositor no chrome da aplicação."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Plugin system",
+          "pt": "Sistema de plugins"
+        },
+        "description": {
+          "en": "Built-in npm plugins add terminal, workflow, files, gen-ui, memory, modlens, office, Studio, board, projects, workspaces, providers, runners and cost surfaces through a manifest + reversible-effects loader.",
+          "pt": "Plugins npm incluídos acrescentam terminal, workflow, ficheiros, gen-ui, memória, modlens, office, Studio, board, projetos, workspaces, providers, runners e custos através de um loader de manifesto + efeitos reversíveis."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Studio agents and workflows",
+          "pt": "Agentes e workflows Studio"
+        },
+        "description": {
+          "en": "Publishable, versioned agent profiles with a one-shot test bench, and a typed nine-block workflow engine with immutable hash-addressed publishes and fail-closed human gates.",
+          "pt": "Perfis de agente publicáveis e versionados com test bench de uma só execução, e um motor de workflows de nove blocos tipados com publicações imutáveis endereçadas por hash e gates humanos fail-closed."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Terminal, files, board and workspaces",
+          "pt": "Terminal, ficheiros, board e workspaces"
+        },
+        "description": {
+          "en": "First-party plugins provide a live terminal with shell approvals, workspace file trees, a kanban board with Jira/GitHub import actions and workspace configuration.",
+          "pt": "Plugins de primeira parte fornecem um terminal vivo com aprovações de shell, árvores de ficheiros de workspace, um board kanban com ações de importação Jira/GitHub e configuração de workspaces."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Durable append-only sessions",
+          "pt": "Sessões duráveis append-only"
+        },
+        "description": {
+          "en": "Conversations are a SessionEvent log written through the decaf ModelService stack; live updates ride the event bus and SSE. The UI shows the session rail, but the append-only log itself is backend behaviour.",
+          "pt": "As conversas são um registo SessionEvent escrito através da stack ModelService decaf; as atualizações ao vivo viajam pelo event bus e SSE. A UI mostra a faixa de sessões, mas o registo append-only é comportamento de backend."
+        },
+        "status": "partial"
+      },
+      {
+        "title": {
+          "en": "AI plane: providers, routing and cost",
+          "pt": "Plano de IA: providers, routing e custo"
+        },
+        "description": {
+          "en": "Provider descriptors, primary/cheap/fallback routing with recorded triggers, and a per-call cost ledger, surfaced by the providers, runners and cost plugins.",
+          "pt": "Descritores de provider, routing primary/cheap/fallback com gatilhos registados e um livro de custos por chamada, expostos pelos plugins providers, runners e cost."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Settings and profiles",
+          "pt": "Definições e perfis"
+        },
+        "description": {
+          "en": "Model/provider/guard/theme/language settings persist per section; bundles compose into base and web profiles, with configuration immutable at runtime.",
+          "pt": "Definições de modelo/provider/guard/tema/idioma persistem por secção; bundles compõem perfis base e web, com configuração imutável em runtime."
+        },
+        "status": "real"
+      }
+    ],
+    "workflows": [
+      {
+        "title": {
+          "en": "Run a chat with tools",
+          "pt": "Executar um chat com ferramentas"
+        },
+        "summary": {
+          "en": "Send a prompt and follow the reasoning, tool call and streamed answer.",
+          "pt": "Envie um prompt e acompanhe o raciocínio, a chamada de ferramenta e a resposta em streaming."
+        },
+        "steps": [
+          {
+            "en": "Open or create a durable session from the session rail.",
+            "pt": "Abra ou crie uma sessão durável a partir da faixa de sessões."
+          },
+          {
+            "en": "Write a prompt in the composer and send it.",
+            "pt": "Escreva um prompt no compositor e envie."
+          },
+          {
+            "en": "The assistant streams reasoning and executes tool calls (for example workspace.files).",
+            "pt": "O assistente transmite raciocínio e executa chamadas de ferramentas (por exemplo workspace.files)."
+          },
+          {
+            "en": "The turn is appended to the session log and the UI updates over SSE.",
+            "pt": "O turno é acrescentado ao registo da sessão e a UI atualiza via SSE."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Publish and test a Studio agent",
+          "pt": "Publicar e testar um agente Studio"
+        },
+        "summary": {
+          "en": "Author an agent profile and validate it in the test bench before publishing.",
+          "pt": "Crie um perfil de agente e valide-o no test bench antes de publicar."
+        },
+        "steps": [
+          {
+            "en": "Open `/agents` and create or select an agent.",
+            "pt": "Abra `/agents` e crie ou selecione um agente."
+          },
+          {
+            "en": "Fill in name, prompt/persona, provider, model, cheap/fallback models, tools, memory and handoff.",
+            "pt": "Preencha nome, prompt/persona, provider, modelo, modelos cheap/fallback, ferramentas, memória e handoff."
+          },
+          {
+            "en": "Run the one-shot test bench and inspect provider, model, tokens, cost and output.",
+            "pt": "Execute o test bench de uma só execução e inspecione provider, modelo, tokens, custo e saída."
+          },
+          {
+            "en": "Publish a version; agent blocks resolve it by id in workflows.",
+            "pt": "Publique uma versão; os blocos de agente resolvem-na por id nos workflows."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Build and run a workflow",
+          "pt": "Construir e executar um workflow"
+        },
+        "summary": {
+          "en": "Compose a typed block graph and run it with human gates.",
+          "pt": "Componha um grafo de blocos tipados e execute-o com gates humanos."
+        },
+        "steps": [
+          {
+            "en": "Open `/workflows` and drag blocks from the palette onto the canvas.",
+            "pt": "Abra `/workflows` e arraste blocos da paleta para o canvas."
+          },
+          {
+            "en": "Select a block and configure it in the inspector (prompt, model, agent, inputs).",
+            "pt": "Selecione um bloco e configure-o no inspetor (prompt, modelo, agente, entradas)."
+          },
+          {
+            "en": "Publish an immutable version, then run it; human gates wait for explicit approval.",
+            "pt": "Publique uma versão imutável e execute-a; os gates humanos aguardam aprovação explícita."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Install a plugin",
+          "pt": "Instalar um plugin"
+        },
+        "summary": {
+          "en": "Add a plugin package and let it contribute tools and surfaces.",
+          "pt": "Adicione um pacote de plugin e deixe-o contribuir com ferramentas e superfícies."
+        },
+        "steps": [
+          {
+            "en": "Build the plugin workspace package (`npm run build:plugins`).",
+            "pt": "Compile o pacote de workspace do plugin (`npm run build:plugins`)."
+          },
+          {
+            "en": "Allowlist it in the harness plugin config and boot the server.",
+            "pt": "Adicione-o à allowlist na configuração de plugins do harness e inicie o servidor."
+          },
+          {
+            "en": "Open `/plugins` to confirm it is active and inspect its contributed surfaces.",
+            "pt": "Abra `/plugins` para confirmar que está ativo e inspecionar as superfícies contribuídas."
+          }
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "file": "01-chat-rich.png",
+        "status": "real",
+        "note": {
+          "en": "Rich chat with reasoning, an executed tool call and the session rail.",
+          "pt": "Chat rico com raciocínio, uma chamada de ferramenta executada e a faixa de sessões."
+        }
+      },
+      {
+        "file": "04-plugins.png",
+        "status": "real",
+        "note": {
+          "en": "Plugins surface with active/inactive plugin cards.",
+          "pt": "Superfície de plugins com cartões de plugins ativos/inativos."
+        }
+      },
+      {
+        "file": "05-settings.png",
+        "status": "real",
+        "note": {
+          "en": "Settings: model, provider, guard, theme and language.",
+          "pt": "Definições: modelo, provider, guard, tema e idioma."
+        }
+      },
+      {
+        "file": "06-terminal.png",
+        "status": "real",
+        "note": {
+          "en": "Terminal with a pending shell-approval interaction.",
+          "pt": "Terminal com uma interação pendente de aprovação de shell."
+        }
+      },
+      {
+        "file": "09-kanban-board.png",
+        "status": "real",
+        "note": {
+          "en": "Kanban board with Backlog → Done columns and import actions.",
+          "pt": "Board kanban com colunas Backlog → Done e ações de importação."
+        }
+      },
+      {
+        "file": "11-agent-library.png",
+        "status": "real",
+        "note": {
+          "en": "Studio agent library with the selected agent editor.",
+          "pt": "Biblioteca de agentes Studio com o editor do agente selecionado."
+        }
+      },
+      {
+        "file": "12-agent-editor.png",
+        "status": "real",
+        "note": {
+          "en": "Agent editor plus a populated test-bench run.",
+          "pt": "Editor de agente mais uma execução preenchida do test bench."
+        }
+      },
+      {
+        "file": "13-workflow-canvas.png",
+        "status": "real",
+        "note": {
+          "en": "Workflow canvas with the block palette and a five-node pipeline.",
+          "pt": "Canvas de workflow com a paleta de blocos e um pipeline de cinco nós."
+        }
+      },
+      {
+        "file": "16-workspaces.png",
+        "status": "real",
+        "note": {
+          "en": "Workspaces: configuration, file tree and rendered README.",
+          "pt": "Workspaces: configuração, árvore de ficheiros e README renderizado."
+        }
+      }
     ]
   },
   {
     "id": "docaf",
+    "order": 2,
     "name": "docaf",
-    "status": "on-hold",
+    "status": "real",
+    "evidenceStatus": "partial",
+    "evidenceNote": {
+      "en": "docaf is a documentation generator, not a consumer app. This page is grounded in its README/CLI docs and the documentation UI it generates for itself; no app-style end-user workflow is implied.",
+      "pt": "O docaf é um gerador de documentação, não uma aplicação de consumidor. Esta página baseia-se no seu README/CLI e na UI de documentação que gera para si próprio; não implica um fluxo de utilizador final tipo aplicação."
+    },
     "tagline": {
       "en": "Decaf-native documentation generation.",
       "pt": "Geração de documentação nativa decaf."
     },
     "description": {
-      "en": "A documentation generator for decaf projects. Cards stay in a coming-soon state until the app stabilizes.",
-      "pt": "Um gerador de documentação para projetos decaf. Os cartões ficam em estado coming-soon até a aplicação estabilizar."
+      "en": "A Decaf-native documentation generator and runtime, ported from BetterDocs: one TypeScript compiler program extracts sources into Decaf models, a portable snapshot is written, and the Angular renderer builds the published site from it.",
+      "pt": "Um gerador e runtime de documentação nativo decaf, portado do BetterDocs: um único programa do compilador TypeScript extrai as fontes para modelos Decaf, é escrito um snapshot portátil, e o renderer Angular constrói o site publicado a partir dele."
+    },
+    "overview": {
+      "en": "**@decaf-ts/docaf** documents the Decaf ecosystem and documents itself. It extracts TypeScript with a single compiler program, publishes the documentation as data-only Decaf models (`DocletModel`, `DocPageModel`, `DocSectionModel`) backed by RamAdapter repositories, and writes a target-independent snapshot to `.decaf-docs/snapshot.json`.\n\nRenderer targets build the user-facing site from that snapshot in an isolated staging directory and never mutate it. The package ships the `decaf docs` CLI module, a portable browser runtime and a non-root Docker image.",
+      "pt": "**@decaf-ts/docaf** documenta o ecossistema Decaf e documenta-se a si próprio. Extrai TypeScript com um único programa do compilador, publica a documentação como modelos Decaf apenas de dados (`DocletModel`, `DocPageModel`, `DocSectionModel`) suportados por repositórios RamAdapter, e escreve um snapshot independente do alvo em `.decaf-docs/snapshot.json`.\n\nOs alvos de renderer constroem o site a partir desse snapshot num diretório de staging isolado e nunca o alteram. O pacote inclui o módulo CLI `decaf docs`, um runtime portátil de browser e uma imagem Docker não-root."
     },
     "repo": "https://github.com/decaf-ts/docaf",
+    "site": "https://decaf-ts.github.io/docaf/",
+    "docs": "https://decaf-ts.github.io/docaf/",
     "modules": [
-      "ui-decorators",
+      "as-zod",
+      "cli",
+      "core",
+      "db-decorators",
+      "decoration",
+      "decorator-validation",
       "for-angular",
-      "cli"
+      "for-http",
+      "injectable-decorators",
+      "integrations",
+      "logging",
+      "styles",
+      "transactional-decorators",
+      "ui-decorators",
+      "utils"
+    ],
+    "stackNote": {
+      "en": "A Decaf model pipeline and snapshot runtime with an Angular renderer, exposed through the decaf CLI module.",
+      "pt": "Um pipeline de modelos Decaf e runtime de snapshot com renderer Angular, exposto através do módulo CLI decaf."
+    },
+    "features": [
+      {
+        "title": {
+          "en": "Single-program TypeScript extraction",
+          "pt": "Extração TypeScript num único programa"
+        },
+        "description": {
+          "en": "One compiler program extracts the documented sources into Decaf models instead of running BetterDocs/JSDoc/TAFFY templating.",
+          "pt": "Um único programa do compilador extrai as fontes documentadas para modelos Decaf em vez de executar templating BetterDocs/JSDoc/TAFFY."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Target-independent snapshot",
+          "pt": "Snapshot independente do alvo"
+        },
+        "description": {
+          "en": "The docs are published as data-only Decaf models and written to a portable `.decaf-docs/snapshot.json` that renderers consume read-only.",
+          "pt": "A documentação é publicada como modelos Decaf apenas de dados e escrita num `.decaf-docs/snapshot.json` portátil que os renderers consomem em modo só-leitura."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Angular documentation renderer",
+          "pt": "Renderer de documentação Angular"
+        },
+        "description": {
+          "en": "The Angular renderer builds a searchable API site from the snapshot in an isolated staging directory, with navigation, class/interface pages and source links.",
+          "pt": "O renderer Angular constrói um site de API pesquisável a partir do snapshot num diretório de staging isolado, com navegação, páginas de classe/interface e ligações ao código."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "CLI: init, snapshot, build",
+          "pt": "CLI: init, snapshot, build"
+        },
+        "description": {
+          "en": "`docaf init|snapshot|build` (or `decaf docs ...`) covers validating sources, publishing the snapshot and building renderer output; every setting is a CLI argument.",
+          "pt": "`docaf init|snapshot|build` (ou `decaf docs ...`) cobre validar fontes, publicar o snapshot e compilar a saída do renderer; cada definição é um argumento CLI."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Docker, theming and Mermaid",
+          "pt": "Docker, temas e Mermaid"
+        },
+        "description": {
+          "en": "A non-root Docker image runs the CLI against mounted source/output folders; the renderer supports theming, markdown/Mermaid and component previews.",
+          "pt": "Uma imagem Docker não-root executa a CLI contra pastas de origem/saída montadas; o renderer suporta temas, markdown/Mermaid e pré-visualizações de componentes."
+        },
+        "status": "real"
+      },
+      {
+        "title": {
+          "en": "Dogfooded on itself",
+          "pt": "Usado em si próprio"
+        },
+        "description": {
+          "en": "The published docaf site is generated by `decaf docs build`, so the captures on this page are the product's real output.",
+          "pt": "O site publicado do docaf é gerado por `decaf docs build`, pelo que as capturas nesta página são a saída real do produto."
+        },
+        "status": "real"
+      }
+    ],
+    "workflows": [
+      {
+        "title": {
+          "en": "Generate documentation for a project",
+          "pt": "Gerar documentação para um projeto"
+        },
+        "summary": {
+          "en": "From a tsconfig to a published Angular docs site.",
+          "pt": "De um tsconfig a um site de documentação Angular publicado."
+        },
+        "steps": [
+          {
+            "en": "Install `@decaf-ts/docaf` in the project and provide a `tsconfig.json`.",
+            "pt": "Instale `@decaf-ts/docaf` no projeto e forneça um `tsconfig.json`."
+          },
+          {
+            "en": "Run `docaf init` to validate the source selection.",
+            "pt": "Execute `docaf init` para validar a seleção de fontes."
+          },
+          {
+            "en": "Run `docaf snapshot` to extract and publish the portable snapshot.",
+            "pt": "Execute `docaf snapshot` para extrair e publicar o snapshot portátil."
+          },
+          {
+            "en": "Run `docaf build` to render the Angular site into the configured output directory.",
+            "pt": "Execute `docaf build` para renderizar o site Angular no diretório de saída configurado."
+          }
+        ]
+      },
+      {
+        "title": {
+          "en": "Build docs from the container image",
+          "pt": "Compilar documentação a partir da imagem de contentor"
+        },
+        "summary": {
+          "en": "Run the same pipeline without a host Node install.",
+          "pt": "Execute o mesmo pipeline sem uma instalação Node no host."
+        },
+        "steps": [
+          {
+            "en": "Mount the project source and an output folder into the docaf image.",
+            "pt": "Monte a origem do projeto e uma pasta de saída na imagem docaf."
+          },
+          {
+            "en": "Run `docaf build` as the non-root container user.",
+            "pt": "Execute `docaf build` como o utilizador não-root do contentor."
+          },
+          {
+            "en": "Serve the generated output directory.",
+            "pt": "Sirva o diretório de saída gerado."
+          }
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "file": "22-docaf-home.png",
+        "status": "real",
+        "note": {
+          "en": "The documentation site docaf generates for itself: navigation, search and API landing page.",
+          "pt": "O site de documentação que o docaf gera para si próprio: navegação, pesquisa e página inicial da API."
+        }
+      },
+      {
+        "file": "23-docaf-class.png",
+        "status": "real",
+        "note": {
+          "en": "A generated class reference page with members, signatures and source links.",
+          "pt": "Uma página de referência de classe gerada com membros, assinaturas e ligações ao código."
+        }
+      }
     ]
   }
 ]

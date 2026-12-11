@@ -25,10 +25,11 @@
 // the primary selector automatically (see `applyReportOverlay`).
 //
 // Completeness rule: SCENARIOS must list every page AND every distinct variant a
-// real user can reach. The routed surfaces are the 11 routes in
-// `src/app/app.routes.ts`; `showcase/:id` has a successful (known highlight) and a
-// not-found (unknown id) variant, and the nav locale menu is a popup variant, so
-// the 13 scenarios below cover every distinct rendered surface.
+// real user can reach. The routed surfaces are the rev-5 routes in
+// `src/app/app.routes.ts`; a known and an unknown `modules/:name` render the
+// module detail and its not-found state, the wildcard renders the 404 page, and
+// the nav EN/PT toggle is a control variant, so the scenarios below cover every
+// distinct rendered surface.
 
 import { test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -37,7 +38,6 @@ import { fileURLToPath } from 'node:url';
 
 import {
   APP_ROUTE,
-  SHOWCASE_DETAIL_ID,
   installAppFontRoutes,
   installEmptyI18nRoutes,
 } from './fixtures';
@@ -95,48 +95,70 @@ interface PageScenario {
   description: string;
   /** Route path relative to the app root (`''` for the index). */
   appPath: string;
+  /** Page component selector the route renders (drives the readiness wait). */
+  selector: string;
   /** Optional extra interaction after the page settles. */
   after?: (page: Page) => Promise<void>;
 }
 
 const SCENARIOS: PageScenario[] = [
-  { id: 'index', description: 'Home -- hero, module marquee and CTA', appPath: '' },
-  { id: 'modules', description: 'Modules -- browsable module grid', appPath: 'modules' },
-  { id: 'features', description: 'Features -- feature highlights', appPath: 'features' },
-  { id: 'tutorials', description: 'Tutorials -- guided tutorial list', appPath: 'tutorials' },
-  { id: 'examples', description: 'Examples -- code examples list', appPath: 'examples' },
+  { id: 'index', description: 'Home -- hero, feature highlights and CTA', appPath: '', selector: 'app-home-page' },
+  { id: 'features', description: 'Features -- feature highlights', appPath: 'features', selector: 'app-features-page' },
+  { id: 'modules', description: 'Modules -- browsable module grid', appPath: 'modules', selector: 'app-modules-page' },
+  {
+    id: 'integrations',
+    description: 'Integrations -- grounded @decaf-ts/integrations catalogue',
+    appPath: 'integrations',
+    selector: 'app-integrations-page',
+  },
+  {
+    id: 'module-detail',
+    description: 'Module detail (utils) -- module overview and API surface',
+    appPath: 'modules/utils',
+    selector: 'app-module-detail-page',
+  },
+  {
+    id: 'module-detail-not-found',
+    description: 'Module detail -- unknown module renders the not-found state',
+    appPath: 'modules/__ui-i18n-unknown__',
+    selector: 'app-module-detail-page',
+  },
+  { id: 'plugins', description: 'Plugins -- plugin package catalogue', appPath: 'plugins', selector: 'app-plugins-page' },
   {
     id: 'documentation',
-    description: 'Documentation hub -- round-2 documentation landing page',
+    description: 'Documentation hub -- module documentation index',
     appPath: 'documentation',
+    selector: 'app-docs-page',
+  },
+  { id: 'showcase', description: 'Showcase -- highlights grid and live demos', appPath: 'showcase', selector: 'app-showcase-page' },
+  {
+    id: 'user-stories',
+    description: 'User stories -- testimonials from Decaf teams',
+    appPath: 'user-stories',
+    selector: 'app-user-stories-page',
+  },
+  { id: 'license', description: 'License & access -- licensing and pricing', appPath: 'license', selector: 'app-license-page' },
+  { id: 'enterprise', description: 'Enterprise -- commercial offering', appPath: 'enterprise', selector: 'app-enterprise-page' },
+  { id: 'news', description: 'News -- latest releases page', appPath: 'news', selector: 'app-news-page' },
+  { id: 'community', description: 'Community -- round-2 community page', appPath: 'community', selector: 'app-community-page' },
+  { id: 'apps', description: 'Apps -- apps built with Decaf', appPath: 'apps', selector: 'app-apps-page' },
+  { id: 'faq', description: 'FAQ -- frequently asked questions', appPath: 'faq', selector: 'app-faq-page' },
+  {
+    id: 'not-found',
+    description: 'Wildcard 404 -- unmatched route renders the not-found page',
+    appPath: '__ui-i18n-unknown-route__',
+    selector: 'app-not-found-page',
   },
   {
-    id: 'showcase',
-    description: 'Showcase -- round-2 highlights grid',
-    appPath: 'showcase',
-  },
-  {
-    id: 'showcase-detail',
-    description: `Showcase detail (${SHOWCASE_DETAIL_ID}) -- highlight with live demo and code`,
-    appPath: `showcase/${SHOWCASE_DETAIL_ID}`,
-  },
-  {
-    id: 'showcase-detail-not-found',
-    description: 'Showcase detail -- unknown id renders the not-found state',
-    appPath: 'showcase/__ui-i18n-unknown__',
-  },
-  { id: 'apps', description: 'Apps -- round-2 apps built with Decaf', appPath: 'apps' },
-  { id: 'news', description: 'News -- latest releases page', appPath: 'news' },
-  { id: 'community', description: 'Community -- round-2 community page', appPath: 'community' },
-  {
-    id: 'locale-menu',
-    description: 'Navigation locale menu -- open language popup',
+    id: 'locale-toggle',
+    description: 'Navigation EN/PT language toggle -- PT active',
     appPath: 'documentation',
+    selector: 'app-docs-page',
     after: async (page) => {
-      const button = page.locator('.site-nav__locale-button');
-      await button.waitFor({ state: 'visible' });
-      await button.click();
-      await page.waitForSelector('.site-nav__locale-option', { state: 'visible' });
+      const pt = page.locator('.site-nav__locale button').filter({ hasText: 'PT' }).first();
+      await pt.waitFor({ state: 'visible' });
+      await pt.click();
+      await page.waitForTimeout(400);
     },
   },
 ];
@@ -149,6 +171,14 @@ interface ScreenshotRecord {
   numbering?: Array<{ number: number; key: string }>;
 }
 
+/**
+ * Numbers and outlines every visible translated element in "report" mode.
+ * @summary Prefers the `.dcf-translation-key` wrappers when present; otherwise
+ * falls back to the innermost visible elements whose text equals a known key. Draws
+ * a numbered badge and an outline for each and returns the numbering.
+ * @param {Page} page - The Playwright page.
+ * @returns {Promise<Array<{number: number, key: string}>>} The applied numbering.
+ */
 async function applyReportOverlay(
   page: Page,
 ): Promise<Array<{ number: number; key: string }>> {
@@ -211,6 +241,13 @@ async function applyReportOverlay(
   );
 }
 
+/**
+ * Opens a screenshot scenario with a deterministic RNG and the required routes,
+ * then waits for its target element and settle delay.
+ * @param {Page} page - The Playwright page.
+ * @param {PageScenario} scenario - The scenario to open.
+ * @returns {Promise<void>}
+ */
 async function openScenario(page: Page, scenario: PageScenario): Promise<void> {
   await page.addInitScript(() => {
     Math.random = () => 0;
@@ -222,7 +259,7 @@ async function openScenario(page: Page, scenario: PageScenario): Promise<void> {
     await installEmptyI18nRoutes(page);
   }
   await page.goto(APP_ROUTE(scenario.appPath, 'en_us'), { waitUntil: 'load' });
-  await page.waitForSelector('app-site-page, app-showcase-detail', {
+  await page.waitForSelector(scenario.selector, {
     state: 'attached',
     timeout: 15_000,
   });

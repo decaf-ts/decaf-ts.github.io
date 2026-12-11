@@ -27,6 +27,7 @@ const workspaceRoot = path.resolve(root, '..');
 const scopeDir = path.join(root, 'node_modules', '@decaf-ts');
 const dataDir = path.join(root, 'src', 'assets', 'data');
 const slogansTarget = path.join(dataDir, 'slogans.json');
+const slogansPtTarget = path.join(path.resolve(__dirname), 'catalogs', 'slogans-pt.json');
 const versionsTarget = path.join(dataDir, 'module-versions.json');
 const modulesTarget = path.join(dataDir, 'modules.json');
 const autoModulesTarget = path.join(dataDir, 'modules.auto.json');
@@ -54,6 +55,12 @@ const NEWS_COPY_DEFAULTS = {
 };
 const newsCopy = readJson(newsCopyTarget, {});
 const newsRules = { ...NEWS_COPY_DEFAULTS, ...((newsCopy && newsCopy.editorialRules) || {}) };
+
+// Authored Portuguese slogan pools keyed by module name. The installed decaf
+// packages only publish English slogans, so the site's bilingual footer draws
+// its PT pool from this catalogue and attaches each string to the same-index
+// English entry as `SloganPt`.
+const slogansPt = readJson(slogansPtTarget, {});
 
 // Workspace-only repos that are not published documentation modules: the site
 // itself, the template/tooling, and the untracked company app. The roster is
@@ -153,6 +160,14 @@ const MODULE_SLOGANS = {
   'for-nextjs': [
     { Slogan: 'Server components, decaf models.', Tags: 'Next.js, React, UI' },
     { Slogan: 'The same model renders on the Next edge.', Tags: 'Next.js, Cross-UI, Rendering' },
+  ],
+  'for-express': [
+    { Slogan: 'Express routes, decaf calm.', Tags: 'Express, HTTP, Backend' },
+    { Slogan: 'Middleware without the meltdown.', Tags: 'Express, Middleware, DX' },
+  ],
+  'for-os': [
+    { Slogan: 'Operating-system plumbing, decaf mode.', Tags: 'OS, Tooling, Typed' },
+    { Slogan: 'Files, processes and paths — typed.', Tags: 'OS, Filesystem, Types' },
   ],
   'for-react': [
     { Slogan: 'React views straight from the model.', Tags: 'React, UI, Rendering' },
@@ -571,6 +586,25 @@ function dedupeSlogans(list) {
 }
 
 /**
+ * @description Attaches the authored Portuguese slogan to English entries.
+ * @summary The PT catalogue is index-aligned with the merged module list: the
+ * first PT line translates the module's first slogan, the second the second,
+ * and so on. Entries with no authored PT line keep only the English form, and
+ * the selector falls back to English for them. Idempotent.
+ * @param {string} name - The module name.
+ * @param {Array<{Slogan?: string, text?: string}>} list - The deduped English entries.
+ * @returns {Array<{Slogan?: string, SloganPt?: string, text?: string}>} The entries
+ * with `SloganPt` attached where available.
+ */
+function attachPtSlogans(name, list) {
+  const pt = Array.isArray(slogansPt[name]) ? slogansPt[name] : [];
+  return dedupeSlogans(list).map((entry, index) => {
+    const translated = pt[index];
+    return translated ? { ...entry, SloganPt: translated } : entry;
+  });
+}
+
+/**
  * @description Builds a minimal module record for a roster entry the content team
  * has not described yet.
  * @summary Derives the docs link from the GitHub Pages allow-list (falling back to
@@ -708,10 +742,10 @@ const autoModules = roster
 
 // Never persist content for a module that is not in the roster: a deprecated
 // submodule must not survive in the slogans or versions assets either.
-const rosterSlogans = { global: slogans.global || GLOBAL_SLOGANS };
+const rosterSlogans = { global: attachPtSlogans('global', slogans.global || GLOBAL_SLOGANS) };
 for (const name of authoredNames) {
   if (Array.isArray(slogans[name]) && slogans[name].length) {
-    rosterSlogans[name] = dedupeSlogans(slogans[name]);
+    rosterSlogans[name] = attachPtSlogans(name, slogans[name]);
   }
 }
 

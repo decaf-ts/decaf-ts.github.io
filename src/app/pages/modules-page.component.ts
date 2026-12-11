@@ -68,7 +68,7 @@ import { SeoService } from '../services/seo.service';
           @for (mod of filtered; track mod.name) {
             <article class="module-card">
               <div class="module-card__top">
-                <h3><a [routerLink]="['/modules', mod.name]">{{ content.locale(mod.title) }}</a></h3>
+                <h3><a [routerLink]="moduleLink(mod)">{{ content.locale(mod.title) }}</a></h3>
                 <span class="badge" [class.badge--ai]="isAi(mod)" [class.badge--free]="!isAi(mod)">{{
                   isAi(mod) ? content.locale(site?.labels?.commercial) : 'MPL-2.0'
                 }}</span>
@@ -76,6 +76,9 @@ import { SeoService } from '../services/seo.service';
               <span class="module-card__pkg">{{ mod.package }}</span>
               <p class="module-card__summary">{{ content.locale(mod.summary) }}</p>
               <div class="module-card__links">
+                @if (mod.name === 'integrations') {
+                  <a class="link" [routerLink]="['/integrations']">{{ 'modules.view_integrations' | translate }} →</a>
+                }
                 @if (mod.links.repo) {
                   <a class="link" [href]="mod.links.repo" target="_blank" rel="noopener noreferrer">{{ 'modules.view_repo' | translate }}</a>
                 }
@@ -151,6 +154,16 @@ export class ModulesPageComponent implements OnInit {
    */
   setQuery(value: string): void {
     this.query = value;
+  }
+
+  /**
+   * @description The route of a module card: the dedicated integrations
+   * catalogue for the `integrations` module, otherwise the module detail page.
+   * @param {ModuleDoc} mod - The module to link.
+   * @returns {string[]} The router link segments.
+   */
+  moduleLink(mod: ModuleDoc): string[] {
+    return mod.name === 'integrations' ? ['/integrations'] : ['/modules', mod.name];
   }
 
   /**

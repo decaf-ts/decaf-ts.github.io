@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.code-block--example .code-block__title {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.code-block--example pre {
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+.code-block--example code {
+  font-family: var(--font-mono);
+  white-space: pre;
+}
+
+.code-block__lang {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
