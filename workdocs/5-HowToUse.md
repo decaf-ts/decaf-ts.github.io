@@ -3,7 +3,8 @@
 #### Prerequisites
 
 - Node.js `>=20.0.0` and npm `>=10.0.0`, matching the `engines` field in `package.json`.
-- A checkout of the `decaf-ts` umbrella workspace with this repository at `./web-page`, the sibling modules installed, and workspace dependencies installed. The data collectors read the umbrella `.gitmodules`, `node_modules/@decaf-ts`, the sibling module source trees and the sibling `@decaf-ts/integrations` package to build the roster and the grounded API data.
+- To build or develop from source: a checkout of the `decaf-ts` umbrella workspace with this repository at `./web-page`, the sibling modules installed, and workspace dependencies installed. The data collectors read the umbrella `.gitmodules`, `node_modules/@decaf-ts`, the sibling module source trees and the sibling `@decaf-ts/integrations` package to build the roster and the grounded API data.
+- To build the Pages bundle alone: a standalone checkout of this repository is enough. When the sibling collector inputs are absent, `collect:data` preserves the committed roster assets and the other collectors keep the existing generated assets instead of regenerating them, so the build ships the last committed roster and grounded content.
 
 ```bash
 npm install
@@ -23,7 +24,7 @@ npm start
 | `npm run check:content` | Runs the content gates: `check:i18n` followed by `check:screenshots`. |
 | `npm run check:i18n` | Enforces 394-key parity between the EN/PT catalogues and the four shipped locale files, and rejects empty or placeholder strings. |
 | `npm run check:screenshots` | Enforces screenshot provenance across the manifest: the entry count matches `counts.total`, every entry carries status, provenance fields and `sha256`; no unmanifested image and no unmanifested `assets/brand/app/` reference. |
-| `npm run collect:data` | Regenerates `slogans.json` (with the authored `SloganPt` lines), `module-versions.json`, `modules.json`, `modules.auto.json`, `news.json` and `news-copy.json` from the installed `@decaf-ts` packages, the umbrella `.gitmodules` roster and public GitHub releases. |
+| `npm run collect:data` | Regenerates `slogans.json` (with the authored `SloganPt` lines), `module-versions.json`, `modules.json`, `modules.auto.json`, `news.json` and `news-copy.json` from the installed `@decaf-ts` packages, the umbrella `.gitmodules` roster and public GitHub releases. In a standalone checkout with no umbrella `.gitmodules` (the GitHub Pages build) it logs a fallback line and preserves the committed roster assets unchanged. |
 | `npm run collect:integrations` | Regenerates `integrations.json`, the grounded `@decaf-ts/integrations` catalogue, from the sibling package source at a pinned HEAD commit. |
 | `npm run collect:module-apis` | Regenerates `module-apis.json` and `gap-register.json` from the sibling module source at HEAD. Run explicitly when module source changes; not part of the `prebuild:*` chain. |
 | `npm run test:e2e` | Playwright end-to-end suite (`e2e.spec.ts` and `apps-slogans.spec.ts`). |
@@ -36,7 +37,7 @@ npm start
 | `npm run lint` | Runs ESLint across the repository. |
 | `npm run docs` | Regenerates `README.md` from `workdocs/Readme.md` and stages the documentation bundle. |
 
-`build:app`, `build:app:prod` and `build:gh:pages` run `collect:data`, `collect:integrations` and `check:content` first through their `prebuild:*` hooks, so a stale roster, an ungrounded integration, untranslated copy or an unmanifested capture fails the build before Angular runs. `collect:module-apis` is a separate, deterministic grounding step and must be run intentionally after the sibling module source changes.
+`build:app`, `build:app:prod` and `build:gh:pages` run `collect:data`, `collect:integrations` and `check:content` first through their `prebuild:*` hooks, so a stale roster, an ungrounded integration, untranslated copy or an unmanifested capture fails the build before Angular runs. The standalone Pages build is the exception: without the umbrella `.gitmodules`, `collect:data` preserves the committed roster rather than reconciling it. `collect:module-apis` is a separate, deterministic grounding step and must be run intentionally after the sibling module source changes.
 
 ### Project Structure
 
@@ -88,4 +89,4 @@ To reproduce the Pages build locally, run `BASE_HREF=/web-page/ npm run build:gh
 
 ### Deployment
 
-`.github/workflows/static.yml` deploys the site to GitHub Pages on every push to `master` and on manual dispatch. It installs from the lockfile, runs `npm run build:gh:pages` with `BASE_HREF=/web-page/`, asserts the emitted base href with `scripts/assert-base-href.cjs`, and uploads `www/` as the Pages artifact. The `/web-page/` base href is pinned independently of the repository folder name; change it only together with the Pages base path.
+`.github/workflows/static.yml` deploys the site to GitHub Pages on every push to `master` and on manual dispatch. It checks out only this repository, installs from the lockfile, runs `npm run build:gh:pages` with `BASE_HREF=/web-page/`, asserts the emitted base href with `scripts/assert-base-href.cjs`, and uploads `www/` as the Pages artifact. Because that checkout is standalone, the umbrella `.gitmodules` is absent and `collect:data` preserves the committed `src/assets/data/` roster assets (`modules.json`, `module-versions.json`, `slogans.json`, `modules.auto.json`) instead of regenerating them; to change the published roster, run `npm run collect:data` in the umbrella workspace and commit the regenerated assets. The `/web-page/` base href is pinned independently of the repository folder name; change it only together with the Pages base path.

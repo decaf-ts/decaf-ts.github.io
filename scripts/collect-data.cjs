@@ -10,8 +10,11 @@
  * order (prune non-roster modules, reorder, fill authored `modules.auto.json`
  * records, dedupe `links.githubPages`, attach a real example to every feature and
  * give every description markdown structure); and collects the latest GitHub
- * releases into `assets/data/news.json`. The pipeline is idempotent: running it
- * twice produces the same assets.
+ * releases into `assets/data/news.json`. When the umbrella `.gitmodules` is
+ * absent (a standalone `web-page` checkout, as on GitHub Pages), the committed
+ * roster assets are preserved unchanged and the roster-dependent pipeline is
+ * skipped instead of regenerating an empty roster. The pipeline is idempotent:
+ * running it twice produces the same assets.
  */
 'use strict';
 
@@ -24,6 +27,7 @@ const { globSync } = require('glob');
 
 const root = path.resolve(__dirname, '..');
 const workspaceRoot = path.resolve(root, '..');
+const gitmodulesFile = path.join(workspaceRoot, '.gitmodules');
 const scopeDir = path.join(root, 'node_modules', '@decaf-ts');
 const dataDir = path.join(root, 'src', 'assets', 'data');
 const slogansTarget = path.join(dataDir, 'slogans.json');
@@ -61,6 +65,24 @@ const newsRules = { ...NEWS_COPY_DEFAULTS, ...((newsCopy && newsCopy.editorialRu
 // its PT pool from this catalogue and attaches each string to the same-index
 // English entry as `SloganPt`.
 const slogansPt = readJson(slogansPtTarget, {});
+
+// Standalone/Pages builds check out only `decaf-ts/web-page`, so the umbrella
+// `.gitmodules` that defines the canonical roster is absent. In that case the
+// committed roster assets are the source of truth: never regenerate them from an
+// empty roster (which would ship `modules.json = []` and blank the site). Preserve
+// the committed `modules.json`, `module-versions.json`, `slogans.json` and
+// `modules.auto.json` unchanged and skip the roster-dependent pipeline.
+if (!fs.existsSync(gitmodulesFile)) {
+  const committedRoster = readJson(modulesTarget, null);
+  const committedCount = Array.isArray(committedRoster) ? committedRoster.length : 'unknown';
+  console.log(
+    `[collect-data] fallback: ${path.relative(root, gitmodulesFile)} not found ` +
+      '(standalone checkout); preserving committed roster assets ' +
+      `(modules.json ${committedCount} module(s), module-versions.json, slogans.json, modules.auto.json) ` +
+      'and skipping roster regeneration.'
+  );
+  process.exit(0);
+}
 
 // Workspace-only repos that are not published documentation modules: the site
 // itself, the template/tooling, and the untracked company app. The roster is
@@ -413,7 +435,7 @@ function readJson(file, fallback) {
  * order of the generated modules asset.
  */
 function readGitmodules() {
-  const file = path.join(workspaceRoot, '.gitmodules');
+  const file = gitmodulesFile;
   const modules = [];
   if (!fs.existsSync(file)) return modules;
   try {
